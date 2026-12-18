@@ -29,6 +29,7 @@ $onPage = e($navigation->label('sections'));
 $heading = $packages ? $onPage : e($navigation->title($section));
 $emailDemo = $emailDemo ?? null;
 $sections = $article->getSections();
+$toc = $this->partial('partials.toc', ['sections' => $sections]);
 $emailDemoSection = null;
 foreach ($sections as $anchor => $part) {
     foreach ($part->getBlocks() as $block) {
@@ -39,7 +40,6 @@ foreach ($sections as $anchor => $part) {
         }
     }
 }
-$toc = $this->partial('partials.toc', ['sections' => $sections]);
 ?>
 <main id="obsah" class="inside container reading<?= $manual ? ' manual' : '' ?>">
     <div class="row">
