@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 return [
-    'introduction' => 'A modular full-stack PHP framework for web applications, admin panels and APIs.',
+    'introduction' => 'A modular full-stack PHP framework for building web applications, admin panels and APIs.',
     'getting_started' => 'Your first application',
     'api_example' => 'API example',
     'copy_command' => 'Copy command',
-    'example_heading' => 'An API for articles',
+    'example_heading' => 'Articles API',
     'all_examples' => 'All examples',
-    'api_documentation' => 'JSON API documentation',
+    'api_documentation' => 'REST API documentation',
     'example_files' => 'Example files',
     'route' => 'Route',
     'service' => 'Service',
@@ -20,5 +20,21 @@ return [
     'all_chapters' => 'Full documentation',
     'packages_heading' => 'Packages',
     'all_packages' => 'All packages',
+    'catalog_screens' => 'See the catalog in Admin Platform',
     'catalog_demo' => 'Try it with a book catalog',
+
+    'documentation.installation' => 'Installing with Composer, configuring your web server and running the application for the first time.',
+    'documentation.project-structure' => 'What goes where and why only the public directory is exposed to the web.',
+    'documentation.configuration' => 'Where configuration comes from and which values take precedence.',
+    'documentation.dependency-injection' => 'How do I use a different price list for exports without touching the shopping cart?',
+    'documentation.routing' => 'Defining routes, working with URL parameters and generating links.',
+    'documentation.controllers' => 'From an incoming request to a controller action and the resulting response.',
+    'documentation.middleware' => 'The order in which middleware runs matters, too.',
+    'documentation.views-and-layouts' => 'Sharing a layout across pages, rendering templates and passing data between them.',
+    'documentation.json-api' => 'A simple API for managing articles.',
+    'documentation.migrations' => 'What happens if a migration fails halfway through?',
+    'documentation.forms' => 'Handling form submissions and reusing the same validation rules when importing data.',
+    'documentation.localization' => 'Translations, localized pages and switching between languages.',
+    'documentation.cli-and-cron' => 'Writing your own console commands and scheduling them with cron.',
+    'documentation.production-deployment' => 'What to watch out for when deploying a new version or rolling back to a previous one.',
 ];

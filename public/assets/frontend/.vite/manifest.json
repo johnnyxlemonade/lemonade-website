@@ -11,6 +11,12 @@
     "file": "js/segments-BcbW7jY_.js",
     "name": "segments"
   },
+  "node_modules/photoswipe/dist/photoswipe.esm.js": {
+    "file": "js/photoswipe.esm-C5Xh8Yzi.js",
+    "name": "photoswipe.esm",
+    "src": "node_modules/photoswipe/dist/photoswipe.esm.js",
+    "isDynamicEntry": true
+  },
   "source/frontend/fonts/dm-mono/DMMono_400Regular.woff2": {
     "file": "fonts/dm-mono/DMMono_400Regular-DsKHI8t-.woff2",
     "src": "source/frontend/fonts/dm-mono/DMMono_400Regular.woff2"
@@ -66,11 +72,20 @@
     "src": "source/frontend/js/components/manual-toc.js",
     "isDynamicEntry": true
   },
-  "source/frontend/js/components/package-screens.js": {
-    "file": "js/package-screens-BuR4yb9G.js",
-    "name": "package-screens",
-    "src": "source/frontend/js/components/package-screens.js",
-    "isDynamicEntry": true
+  "source/frontend/js/components/photo-gallery.js": {
+    "file": "js/photo-gallery-DFv_B0RI.js",
+    "name": "photo-gallery",
+    "src": "source/frontend/js/components/photo-gallery.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "source/frontend/js/entries/frontend.js"
+    ],
+    "dynamicImports": [
+      "node_modules/photoswipe/dist/photoswipe.esm.js"
+    ],
+    "css": [
+      "css/photo-gallery-DSBRMpAe.css"
+    ]
   },
   "source/frontend/js/components/runtime.js": {
     "file": "js/runtime-DzBmhQmp.js",
@@ -124,7 +139,7 @@
     ]
   },
   "source/frontend/js/entries/frontend.js": {
-    "file": "js/frontend-Bf43ZTmr.js",
+    "file": "js/frontend-Dic6CFn2.js",
     "name": "frontend",
     "src": "source/frontend/js/entries/frontend.js",
     "isEntry": true,
@@ -137,7 +152,7 @@
       "source/frontend/js/components/manual-toc.js",
       "source/frontend/js/components/runtime.js",
       "source/frontend/js/components/contact-project.js",
-      "source/frontend/js/components/package-screens.js",
+      "source/frontend/js/components/photo-gallery.js",
       "source/frontend/js/demos/article-api.js",
       "source/frontend/js/demos/publications.js",
       "source/frontend/js/demos/upload.js",
@@ -151,7 +166,7 @@
     "isEntry": true
   },
   "source/frontend/scss/entries/site.scss": {
-    "file": "css/site-Cbknxm5c.css",
+    "file": "css/site-CJZyEOzQ.css",
     "name": "site",
     "names": [
       "site.css"

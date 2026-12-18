@@ -1,0 +1,84 @@
+@use "../abstracts/tokens" as t;
+
+.pswp {
+  --pswp-bg: #{t.$night};
+  --pswp-icon-color: #{t.$inverse};
+  --pswp-icon-color-secondary: #{t.$night};
+  --pswp-icon-stroke-width: #{t.$icon-stroke};
+  --pswp-error-text-color: #{t.$inverse};
+}
+
+.pswp__img {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pswp__top-bar {
+  align-items: center;
+  gap: t.space(4);
+  height: t.space(60);
+  padding-inline: t.space(8);
+}
+
+.pswp__counter {
+  height: auto;
+  margin: 0;
+  padding: t.space(4) t.space(8);
+  color: t.$inverse;
+  font-size: t.$size-small;
+  line-height: t.$leading-compact;
+  opacity: .9;
+  text-shadow: none;
+}
+
+.pswp__button {
+  color: t.$inverse;
+  opacity: .88;
+
+  &:focus-visible {
+    outline: t.$rule-nav solid t.$inverse-focus;
+    outline-offset: t.$rule;
+    opacity: 1;
+  }
+}
+
+.pswp__button--close,
+.pswp__button--zoom,
+.pswp__button--autoplay {
+  width: t.space(48);
+  height: t.space(48);
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pswp__button--close .pswp__icn,
+.pswp__button--zoom .pswp__icn,
+.pswp__button--autoplay .pswp__icn {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pswp__button--autoplay {
+  --pswp-autoplay-countdown-color: #{t.$inverse};
+  --pswp-autoplay-countdown-track: color-mix(in srgb, #{t.$inverse} 25%, transparent);
+}
+
+.pswp__button--autoplay-countdown.is-counting[aria-pressed="true"]::after {
+  font-size: .625rem;
+}
+
+.pswp__autoplay-progress {
+  --pswp-autoplay-progress-color: #{t.$inverse-accent};
+  --pswp-autoplay-progress-track: color-mix(in srgb, #{t.$inverse} 20%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pswp__button:hover {
+    background: transparent;
+    opacity: 1;
+  }
+}

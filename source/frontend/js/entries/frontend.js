@@ -60,9 +60,9 @@ void initializeComponents([
         load: () => import("../components/contact-project.js"),
     },
     {
-        name: "package-screens",
-        selector: ".package-screens",
-        load: () => import("../components/package-screens.js"),
+        name: "photo-gallery",
+        selector: "[data-component-photo-gallery]",
+        load: () => import("../components/photo-gallery.js"),
     },
     {
         name: "article-api",

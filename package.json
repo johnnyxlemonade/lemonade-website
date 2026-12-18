@@ -8,8 +8,10 @@
     "test": "node scripts/rate-demo.test.mjs && node scripts/frontend-behavior.test.mjs"
   },
   "dependencies": {
+    "@johnnyxlemonade/photoswipe-autoplay": "0.1.3",
     "@popperjs/core": "2.11.8",
-    "bootstrap": "5.3.9"
+    "bootstrap": "5.3.9",
+    "photoswipe": "5.4.4"
   },
   "devDependencies": {
     "autoprefixer": "10.7.1",

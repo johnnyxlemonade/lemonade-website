@@ -247,23 +247,3 @@ article p, .prose p, .prose dd {
     }
   }
 }
-
-.package-screens {
-  margin-block: t.$article-block-gap t.space(32);
-
-  [role=group] {
-    margin-bottom: t.space(16);
-  }
-
-  button, [data-alt] {
-    color: t.$muted;
-    font-weight: t.$bold;
-    padding: t.space(6) 0;
-    border-bottom: t.$rule-active solid transparent;
-  }
-
-  button:hover, button[aria-pressed=true] {
-    color: t.$primary;
-    border-color: currentColor;
-  }
-}

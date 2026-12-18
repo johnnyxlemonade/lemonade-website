@@ -8,7 +8,7 @@ use App\Frontend\SitePageUrls;
 
 return static fn(SitePageUrls $urls, ExampleCodeLoader $examples, SiteAssets $assets): array => [
     'heading' => 'Profiler',
-    'intro' => 'Inspect the HTTP timeline, SQL queries and template rendering times. Compare repeated requests to the same route.',
+    'intro' => 'When a page takes longer than I expect to load, I want to know where the time went. Profiler shows me how long the request took, which SQL queries ran and how much time PHP spent rendering each template.',
     'links' => [
         [
             'https://github.com/johnnyxlemonade/profiler',
@@ -19,31 +19,42 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples, SiteAssets $as
         'lista-na-strance' => [
             'title' => 'On-page toolbar',
             'blocks' => [
-                '<p>The toolbar at the bottom of an HTML page shows response status, duration, peak PHP memory and query count. Open an individual query or inspect the complete request.</p><figure class="package-screens"><div class="d-flex flex-wrap gap-3" role="group" aria-label="Profiler screenshots"><a href="' . e($assets->getProfilerImage('toolbar')) . '" data-alt="Database query panel above the Profiler toolbar">Toolbar</a><a href="' . e($assets->getProfilerImage('history')) . '" data-alt="Request history filtered by status, method and time">History</a><a href="' . e($assets->getProfilerImage('detail')) . '" data-alt="Request timing compared with earlier calls">Details</a><a href="' . e($assets->getProfilerImage('detail-dark')) . '" data-alt="Request details in dark mode">Dark mode</a></div><a class="d-block" href="' . e($assets->getProfilerImage('toolbar')) . '"><img class="img-fluid" width="800" height="500" src="' . e($assets->getProfilerImage('toolbar')) . '" alt="Database query panel above the Profiler toolbar"></a></figure><p>The HTTP panel also shows subsequent <code>fetch</code> or <code>XMLHttpRequest</code> requests with their own profile and the same scheme, domain and port. The interface supports Czech and English.</p>',
+                '<p>I usually start with a quick look at the toolbar at the bottom of the page. It shows the HTTP status code, how long the request took, peak PHP memory usage and the number of SQL queries. From there I can open a single query or go straight to the full request profile.</p>'
+                . '<p>The HTTP panel also lists requests the page makes with <code>fetch</code> or <code>XMLHttpRequest</code> after the toolbar loads. Each request needs its own profile and must use the same scheme, host and port as the page.</p>'
+                . '<p>You can switch between English and Czech in the toolbar and on the Profiler pages.</p>',
             ],
         ],
         'casova-osa-a-sablony' => [
             'title' => 'Timeline and templates',
             'blocks' => [
-                '<p>Request details identify the matched route and controller. The timeline covers configuration loading, service registration, action execution and PHP template rendering.</p><p>Rendering times appear in milliseconds or microseconds. Overlapping spans can add up to more than the total request time.</p><p>Other panels cover sessions, server details, PHP and installed Composer packages.</p>',
+                '<p>Open a request to see which route matched and which controller handled it. The timeline shows how long it took to load the configuration, register services, run the controller action and render the templates.</p>'
+                . '<p>One thing to watch out for when reading the timings is that one template can render another. Say the book list takes 12 ms to render and the individual book templates account for 8 ms of that. The whole list still took 12 ms. Add up all the rows and you can easily end up with a figure higher than the time for the entire request.</p>'
+                . '<p>The rendering panel lists each call separately, with timings in milliseconds or microseconds. The other panels show session information, server and PHP settings, and the packages installed through Composer.</p>',
             ],
         ],
         'sql-a-opakovane-dotazy' => [
             'title' => 'SQL and repeated queries',
             'blocks' => [
-                '<p>Listing twenty books might trigger one list query followed by a separate author lookup for each book. The database panel shows the repetition count and call sites.</p><p>Profiler groups queries by structure, so different book IDs stay together. After three or more occurrences <code>SELECT</code> flags a possible N+1 query. The calling code determines whether you can combine them.</p><p>The detail view retains original SQL, parameter order, values and PHP types. It substitutes available values for readability without rerunning the query. The default slow query threshold is 100 ms.</p>',
+                '<p>I’m displaying 20 books on a page and the toolbar says I’ve run 21 SQL queries. Where did the other 20 come from? I fetched the books in one query, then looked up the author inside the loop, once for each book. The database panel shows me where that query came from and how many times it ran.</p>'
+                . '<p>Profiler groups queries that differ only in values such as an author ID. When a <code>SELECT</code> with the same structure runs at least three times, Profiler flags a possible N+1 problem. I still need to look at the loop to decide whether it makes sense to fetch all the authors in one go.</p>'
+                . '<p>Expand a query to see the original SQL and the parameters in the order the application passed them to the database. Each parameter includes its value and PHP type. Profiler also shows the SQL with the available values filled in so you can read it without matching up the placeholders yourself. It doesn’t run the query again.</p>'
+                . '<p>By default, Profiler marks a query as slow if it takes 100 ms or more.</p>',
             ],
         ],
         'historie-a-porovnani' => [
             'title' => 'History and comparisons',
             'blocks' => [
-                '<p>At <code>/_lemonade/profiler</code> search by route name, path pattern or controller. Filter by HTTP method, status and time. Each page shows up to 25 records.</p><p><code>/_lemonade/profiler/request/{id}</code> opens a saved profile. Once five earlier completed requests match the named route and HTTP method, you can compare the current request with their average.</p><p>Compare total duration, query count and database time. After changing a book list, check how fewer queries affected response time.</p>',
+                '<p>Open <code>/_lemonade/profiler</code> to browse the request history. You can search by route name, path pattern or controller and filter by HTTP method, status code and time. Each page lists up to 25 requests.</p>'
+                . '<p>Each saved profile has its own URL at <code>/_lemonade/profiler/request/{id}</code>. Once the history contains at least five earlier completed requests with the same route name and HTTP method, Profiler compares the current request with their average.</p>'
+                . '<p>After changing the code that loads the book list, I check how many queries I’ve saved and how much time the application now spends in the database. Then I look at the total request time. Did the page actually get any faster?</p>',
             ],
         ],
         'ukladani-a-limity' => [
             'title' => 'Storage and limits',
             'blocks' => [
-                '<p>By default Profiler retains up to 100 profiles for one hour, with 200 detailed SQL records and 200 rendering calls per request. SQL totals include queries beyond that cap.</p><p>A saved profile can reach 1 MiB. Profiler inspects HTML up to 2 MiB for toolbar insertion. Configure custom limits in the root container before kernel startup.</p>',
+                '<p>By default, Profiler keeps up to 100 profiles for one hour. For each request, it records details for up to 200 SQL queries and 200 template rendering calls. If the application runs 230 queries, you can inspect 200 of them individually. The query count and total SQL time still include all 230.</p>'
+                . '<p>A saved profile can be up to 1 MiB. Profiler checks HTML responses up to 2 MiB in size to see where it can insert the toolbar.</p>'
+                . '<p>To change these limits, register <code>ProfilerConfig</code> in the root container before the kernel starts. In this example I keep up to 250 profiles for two hours, raise the query detail limit to 300 per request and lower the slow query threshold to 50 ms.</p>',
                 [
                     'file' => 'Two hours of history and a 50 ms threshold',
                     'id' => 'sample4-2',
@@ -59,13 +70,16 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples, SiteAssets $as
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/profiler/instalace.txt'),
                 ],
-                '<p>Requires PHP 8.3 or later and Lemonade Framework <code>^2.0</code>. At the end of <code>app/Config/Providers.yaml</code> add <code>Lemonade\\Profiler\\ProfilerServiceProvider</code>. With a custom <code>Config.yaml</code> include <code>Providers</code> under <code>shared</code>.</p>',
+                '<p>Profiler requires PHP 8.3 or later and Lemonade Framework <code>^2.0</code>. Add <code>Lemonade\\Profiler\\ProfilerServiceProvider</code> at the end of the provider list in <code>app/Config/Providers.yaml</code>. If you use your own <code>app/Config/Config.yaml</code>, make sure <code>Providers</code> appears in the <code>shared</code> list.</p>',
                 [
                     'file' => 'app/Config/Providers.yaml',
                     'id' => 'sample5-2',
                     'code' => $examples->load('ecosystem/profiler/Providers.yaml.txt'),
                 ],
-                '<p>Registering the provider enables profiling even with <code>APP_DEBUG</code> off and in <code>production</code>. If installed only via <code>--dev</code>, omit the registration in environments using <code>composer install --no-dev</code>.</p><p>Stored profiles and the toolbar can expose full SQL and parameter values. Profiler has no sign-in of its own. Disable it on public sites or restrict profiled pages, storage and all paths under <code>/_lemonade/profiler</code> to authorized users. <a href="https://github.com/johnnyxlemonade/profiler/blob/main/docs/activation.md">Access configuration</a> covers reverse proxies too.</p><p>To keep the provider registered without collecting data, set <code>enabled: false</code> before kernel startup. Profiler won’t store requests, add the toolbar or serve its routes.</p>',
+                '<p><strong>Profiler still runs with <code>APP_DEBUG</code> turned off.</strong> Registering the provider enables profiling by default, even in <code>production</code>. If you added the package with <code>--dev</code> and deploy with <code>composer install --no-dev</code>, leave the provider out of that deployment’s configuration too.</p>'
+                . '<p>The toolbar and saved profiles can contain complete SQL queries, including parameter values. Profiler has no login of its own. On a public site, either turn profiling off or restrict access to the pages you profile, the profile storage directory, <code>/_lemonade/profiler</code> and all paths below it.</p>'
+                . '<p>I wouldn’t rely on route permissions here. The Profiler middleware handles these URLs before the application gets to routing. You can <a href="https://github.com/johnnyxlemonade/profiler/blob/main/docs/activation.md">restrict access at the reverse proxy</a> instead.</p>'
+                . '<p>To leave the provider registered and switch off profiling, set <code>enabled: false</code> in the root container before the kernel starts. Profiler will stop recording requests, adding its headers and toolbar to responses, and serving its own URLs.</p>',
                 [
                     'file' => 'Disabling profiling',
                     'id' => 'sample5-6',

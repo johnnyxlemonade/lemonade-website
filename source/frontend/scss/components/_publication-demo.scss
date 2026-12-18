@@ -6,6 +6,20 @@
   h2 {max-width: t.$measure-profile-heading;}
 }
 
+.front #modul .catalog-screens-link {
+  display: inline-block;
+  margin-top: t.space(24);
+  color: t.$inverse;
+  font-weight: t.$bold;
+}
+
+.front #modul {
+  background: t.$night;
+  h2 {color: t.$inverse; text-wrap: balance;}
+  .head p, noscript p {color: t.$inverse-body;}
+  .publication-demo {margin: t.$profile-padding 0 0;}
+}
+
 .publication-demo {
   margin-block: t.$profile-padding;
   padding: t.$profile-padding;
@@ -55,7 +69,8 @@
     &:hover {color: t.$primary;}
   }
   input {flex-shrink: 0; width: t.$icon-small; height: t.$icon-small; accent-color: t.$primary; cursor: pointer;}
-  code {margin-left: auto; font-size: t.$size-small; color: t.$muted;}
+  span {min-width: 0;}
+  code {flex-shrink: 0; margin-left: auto; font-size: t.$size-small; color: t.$muted;}
   input:checked ~ code {color: t.$inline-code;}
 }
 
@@ -71,7 +86,7 @@
 .grid-header {
   min-height: t.$target-height;
   h3 {margin: 0;}
-  .form-select {width: auto; font-size: t.$size-label; background-color: transparent; padding-left: 0;}
+  .form-select {width: auto; max-width: 100%; font-size: t.$size-label; background-color: transparent; padding-left: 0;}
 }
 
 #book-scroll {
@@ -106,6 +121,8 @@
   td span {display: block; max-width: t.$issue-select-width; white-space: normal; overflow-wrap: anywhere;}
   td:last-child, th:last-child {padding-right: 0;}
   button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-weight: t.$regular;
     color: t.$link;
     text-align: left;
@@ -118,11 +135,17 @@
     th:first-child {padding-left: t.space(12); box-shadow: inset t.$rule-nav 0 t.$primary;}
   }
 }
-
 .demo-meta {
   color: t.$muted;
   font-size: t.$size-label;
   button {min-height: t.$target-height;}
+}
+
+@include media.up(md) {
+  #book-table {
+    th:first-child {min-width: 12em;}
+    td span {width: max-content; max-width: min(18vw, t.$issue-select-width);}
+  }
 }
 
 @include media.down(lg) {
@@ -143,6 +166,7 @@
     padding: t.space(24) t.space(16);
     margin: t.space(24) (-1 * t.space(12)) t.space(32);
     h3 {margin-bottom: t.space(10);}
+    #editor-heading, .grid-header {padding-top: t.space(20); border-top: t.$rule solid t.$divider;}
     .grid-header, .demo-meta {margin-top: t.space(24);}
     .grid-header h3 {margin: 0;}
   }
@@ -152,10 +176,11 @@
     tbody, tr {display: block;}
     tr {padding: t.space(10) 0; border-top: t.$rule solid t.$divider;}
     th:first-child {display: block; position: static; max-width: none; padding: 0; border: 0;}
-    button {padding: t.space(6) 0; font-size: t.$size-body;}
+    button {min-height: t.$target-height; padding: t.space(6) 0; font-size: t.$size-body;}
     td {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      span {max-width: none;}
       align-items: baseline;
       padding: t.space(2) 0;
       gap: t.space(12);

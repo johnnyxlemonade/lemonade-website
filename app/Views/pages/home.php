@@ -18,6 +18,7 @@ use Lemonade\Framework\View\View;
  */
 
 $text = $this->langGroup('home', $locale);
+$catalog = $this->langGroup('architecture', $locale);
 ?>
 <main id="obsah">
     <div class="container">
@@ -91,7 +92,7 @@ $text = $this->langGroup('home', $locale);
             <?php foreach ($homeChapters as $position => $chapterId): ?>
                 <?= $this->partial('partials.catalog-item', [
                     'title' => $navigation->title($chapterId),
-                    'description' => $navigation->description($chapterId),
+                    'description' => $text[$chapterId] ?? $navigation->description($chapterId),
                     'url' => $navigation->urls->path($chapterId),
                     'catalogId' => $chapterId,
                     'listPosition' => $position + 1,
@@ -99,6 +100,20 @@ $text = $this->langGroup('home', $locale);
             <?php endforeach; ?>
         </div>
         <a href="<?= e($navigation->urls->path('documentation')) ?>"><?= e($text['all_chapters']) ?></a>
+        </div>
+    </section>
+    <section id="modul" aria-labelledby="module-title">
+        <div class="container">
+            <div class="row gy-3 align-items-center head mb-0">
+                <div class="col-lg-5">
+                    <h2 id="module-title"><?= e($catalog['demo_link']) ?></h2>
+                </div>
+                <div class="col-lg-7 prose">
+                    <p class="mb-0"><?= e($catalog['module_title_paragraph_3']) ?></p>
+                </div>
+            </div>
+            <?= $this->partial('partials.publication-demo', ['text' => $catalog]) ?>
+            <a class="catalog-screens-link" href="<?= e($navigation->urls->path('ecosystem.admin-platform')) ?>"><?= e($text['catalog_screens']) ?></a>
         </div>
     </section>
     <section tabindex="-1" id="balicky" itemscope itemtype="https://schema.org/ItemList">
