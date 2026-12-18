@@ -1,6 +1,6 @@
 $html = $emails
     ->create(
-        locale: 'cs',
+        locale: 'en',
         title: 'Order confirmation',
         preheader: 'We received order 1208.'
     )

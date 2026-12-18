@@ -7,7 +7,7 @@ use App\Frontend\SitePageUrls;
 
 return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
     'heading' => 'Email Generator',
-    'intro' => 'Translated HTML emails with responsive columns and Outlook support. Use one template on the web and in console commands.',
+    'intro' => 'I send an order confirmation as soon as a customer checks out. If they call to say they’ve accidentally deleted the email, I can resend it from the command line. I use the same template for both.',
     'links' => [
         [
             'https://github.com/johnnyxlemonade/email-generator',
@@ -18,31 +18,37 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'potvrzeni-objednavky' => [
             'title' => 'Order confirmation',
             'blocks' => [
-                '<p><code>create()</code> creates a document for a language. The <code>preheader</code> may appear in inbox previews. <code>title</code> sets the HTML document title. Set the email subject separately when composing the message.</p>',
+                '<p>I’m using <code>create()</code> to start an email in English. In their inbox, the customer might see “We received order 1208.” next to the subject line. That sentence comes from <code>preheader</code>. The <code>title</code> argument sets the title of the HTML document. I set the subject separately when I send the email.</p>',
                 [
                     'file' => 'Message body',
                     'id' => 'sample0-1',
                     'code' => $examples->load('ecosystem/email-generator/potvrzeni-objednavky-2.txt'),
                 ],
-                '<p>Each change returns a new document. Keep the common opening and build two different endings from it. Save the result of standalone calls.</p>',
+                '<p>What if the customer is picking up the order in person? The order number and the list of items stay the same. I’ll give them the shop address and opening hours in place of the tracking information.</p>'
+                . '<p>I keep the part both emails share in a variable and build each version from there. Every edit returns a new document. If I call <code>$email->text($text);</code> on its own, the paragraph won’t appear in the original document. Outside a method chain I write <code>$email = $email->text($text);</code>.</p>',
             ],
         ],
         'komponenty-a-spolecne-casti' => [
             'title' => 'Components and shared sections',
             'blocks' => [
-                '<p>Use <code>Table</code> for order items and <code>KeyValue</code> for name-value pairs. Add images, lists, button groups, quotes, signatures or addresses. <code>Columns</code> splits a section into responsive columns.</p><p>Combine recurring elements such as a signature and contact details with <code>CompositionInterface</code> and reuse them across messages. See the <a href="https://github.com/johnnyxlemonade/email-generator/blob/main/docs/api.md">API reference</a> for component options.</p>',
+                '<p>I use <code>Table</code> for the items in the order. For shipping and payment details I usually just need a label and a value, such as “Payment method” and “Bank transfer”. That’s where I use <code>KeyValue</code>. With <code>Columns</code> I can put the billing and shipping addresses side by side in responsive columns.</p>'
+                . '<p>I use the same signature and shop contact details when I reply to a warranty claim. I put them together in a class that implements <code>CompositionInterface</code> and use it in both emails.</p>'
+                . '<p>The <a href="https://github.com/johnnyxlemonade/email-generator/blob/main/docs/api.md">API reference</a> also covers images, lists, button groups, quotes and addresses.</p>',
             ],
         ],
         'preklady-a-formatovani' => [
             'title' => 'Translations and formatting',
             'blocks' => [
-                '<p><code>RichText</code> and <code>TextRun</code> can emphasize an order number or insert a link within a sentence. Use absolute HTTP or HTTPS URLs.</p><p><code>Translation</code> holds the translation key and replacements. Rendering uses the message’s language without changing the application locale.</p>',
+                '<p>I wrote the text in the example above in English. If I changed just the locale in <code>create()</code> to Czech, the heading would still read “Order 1208”.</p>'
+                . '<p>For a template that needs to work in both languages, I use <code>Translation</code>. I pass it the translation key and any values to insert, in this case the order number. The generator looks up the translation when it renders the email. That lets me send a Czech confirmation and an English one from the same command without changing the application locale.</p>'
+                . '<p>With <code>RichText</code> and <code>TextRun</code> I can make the order number bold or turn it into a link right in the middle of a sentence. Links need an absolute URL starting with <code>https://</code> or <code>http://</code>.</p>',
             ],
         ],
         'html-a-odeslani' => [
             'title' => 'HTML and delivery',
             'blocks' => [
-                '<p><code>render()</code> produces table-based HTML with inline styles and Outlook fallbacks. Appearance varies by email client.</p><p><code>AttachmentList</code> lists attachment details in the body. The application attaches the files when composing the MIME message and sets the recipient, subject and delivery method.</p>',
+                '<p>After <code>render()</code> returns, <code>$html</code> contains the email body. Email Generator uses tables for layout, writes styles inline and includes fallback markup for Outlook. I still check the result in the email clients my customers use.</p>'
+                . '<p>There’s one easy mistake to make with a PDF invoice. I can list the filename in the email body with <code>AttachmentList</code> and still forget to attach the PDF itself. I add the file when I build the MIME message. The application also sets the recipient and subject and handles delivery.</p>',
             ],
         ],
         'instalace' => [
@@ -53,7 +59,8 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/email-generator/instalace.txt'),
                 ],
-                '<p>In <code>app/Config/Providers.yaml</code> add <code>Lemonade\\EmailGenerator\\EmailServiceProvider</code>. For HTTP and console use, list <code>Providers</code> under <code>shared</code> in <code>Config.yaml</code>. If selecting providers manually keep <code>LocalizationServiceProvider</code> enabled too.</p><p>In the package repository run <code>composer examples</code> to generate <a href="https://github.com/johnnyxlemonade/email-generator/blob/main/examples/README.md">sample messages</a> under <code>examples/html/</code>.</p>',
+                '<p>Add <code>Lemonade\\EmailGenerator\\EmailServiceProvider</code> to <code>app/Config/Providers.yaml</code>. To use the same template on the web and from the command line, list <code>Providers</code> under <code>shared</code> in <code>app/Config/Config.yaml</code>. If you select providers individually, include <code>LocalizationServiceProvider</code> as well.</p>'
+                . '<p>Run <code>composer examples</code> in the package repository to generate the <a href="https://github.com/johnnyxlemonade/email-generator/blob/main/examples/README.md">sample emails</a>. You’ll find the HTML files in <code>examples/html/</code>.</p>',
             ],
         ],
     ],

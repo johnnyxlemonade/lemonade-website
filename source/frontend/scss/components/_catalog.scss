@@ -108,7 +108,7 @@
   padding: t.space(32) 0;
 }
 
-.packages .catalog-item:last-child {
+.catalog-item:last-of-type {
   border-bottom: 0;
 }
 

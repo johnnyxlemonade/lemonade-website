@@ -7,7 +7,7 @@ use App\Frontend\SitePageUrls;
 
 return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
     'heading' => 'CMS Core',
-    'intro' => 'Společná pravidla pro koncepty, publikování překladů a veřejné adresy stránek, aktualit i vlastních typů obsahu.',
+    'intro' => 'Českou verzi pozvánky na výstavu už můžu zveřejnit, na anglický překlad ještě čekám. U aktuality, stránky i knihy v katalogu řeším totéž. Pravidla pro práci s koncepty, zveřejňování překladů a přidělování adres jsem proto dal do CMS Core.',
     'links' => [
         [
             'https://github.com/johnnyxlemonade/cms-core',
@@ -18,25 +18,25 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'ktery-modul-obslouzi-adresu' => [
             'title' => 'Který modul obslouží adresu',
             'blocks' => [
-                '<p>Stránka i aktualita mohou mít stejný titulek. Pokud ale obě chtějí v češtině používat adresu <code>/vystavy</code>, může si ji v indexu kanonických URL rezervovat jen jeden záznam.</p><p>Při návštěvě stránky vyhodnotí <code>PublicCmsRouteResolver</code> jazyk, cestu a dostupnost příslušného modulu. Výsledek hledání sdílí v rámci požadavku s metodou <code>currentRoute()</code>.</p><p>Aplikace registruje pro každý obsluhovaný modul vlastní <code>PublicCmsRouteHandlerInterface</code>. Ten ověří dostupnost konkrétního překladu a předá data k vykreslení.</p>',
+                '<p>Na webu mám stránku „Výstavy“ s přehledem výstav na celý rok. Redaktor teď píše aktualitu se stejným titulkem. Titulek klidně necháme, ale českou adresu <code>/vystavy</code> už má v indexu kanonických URL rezervovanou stránka. Pro aktualitu vybereme jinou.</p><p>Když někdo otevře přehled výstav, <code>PublicCmsRouteResolver</code> podle jazyka a cesty dohledá, kterému modulu adresa patří, a ověří, jestli je modul dostupný. Pokud během stejného požadavku zavolám <code>currentRoute()</code>, dostanu výsledek tohohle hledání.</p><p>Pro každý modul, jehož obsah chci na webu zobrazit, zaregistruju vlastní implementaci <code>PublicCmsRouteHandlerInterface</code>. Ta ještě ověří, jestli je požadovaný překlad dostupný, a předá data k vykreslení.</p>',
             ],
         ],
         'koncept-preklad-a-publikace' => [
             'title' => 'Koncept, překlad a publikace',
             'blocks' => [
-                '<p>Záznam má vlastníka a historii změn. Redakce může český text zveřejnit a anglickou verzi zatím nechat jako koncept. <code>CmsContentReadModel</code> dodává editoru překlady, vlastníka i návrhy štítků.</p><p>Pro veřejný web určuje <code>PublishedContentScope</code>, které záznamy splňují podmínky zveřejnění. Přepínač jazyků může nabídnout jen dostupné překlady s vlastní kanonickou adresou.</p>',
+                '<p>Redaktor zveřejnil českou pozvánku. Anglickou už má rozepsanou, ale zatím ji uložil jako koncept. V editoru se může vrátit k oběma verzím. Překlady, údaje o vlastníkovi záznamu a návrhy štítků načítá editor přes <code>CmsContentReadModel</code>. U záznamu se vede i historie změn.</p><p>Na webu se zatím čtenář dostane jen k české pozvánce. Které záznamy splňují podmínky zveřejnění, určuje <code>PublishedContentScope</code>. Odkaz na anglickou verzi přidám do přepínače jazyků, až bude překlad zveřejněný a bude mít vlastní kanonickou adresu.</p>',
             ],
         ],
         'obsah-bez-vlastni-stranky' => [
             'title' => 'Obsah bez vlastní stránky',
             'blocks' => [
-                '<p>Například medailonek autora může být součástí detailu knihy, i když pro něj web nemá samostatnou stránku. Při nastavení <code>canonicalUrlEnabled: false</code> lze záznam zveřejnit bez vytvoření nové adresy.</p><p>Původní rezervace adres zůstanou zachované. Dokud je tato funkce vypnutá, nelze ručně měnit URL. Příklad adresy převzaté z jiného záznamu najdete u <a href="' . e($urls->path('ecosystem.cms-content-types')) . '#verejne-adresy">CMS Content Types</a>.</p>',
+                '<p>V katalogu chci pod anotací knihy zobrazit krátký medailonek autora. Redaktor ho má uložený jako samostatný záznam, ale na webu pro něj vlastní stránku nepotřebuju. U autorů proto nastavím <code>canonicalUrlEnabled: false</code>. Medailonek pak můžu zveřejnit, aniž by pro něj vznikla nová adresa.</p><p>Co když už někteří autoři vlastní adresu měli? Původní adresy zůstanou rezervované. Dokud je vytváření adres vypnuté, nemůžu je ani ručně upravovat. U <a href="' . e($urls->path('ecosystem.cms-content-types')) . '#verejne-adresy">CMS Content Types</a> ukazuju ještě jiný případ, kdy základ adresy knihy přebírám z adresy její edice.</p>',
             ],
         ],
         'vlastni-modul' => [
             'title' => 'Vlastní modul',
             'blocks' => [
-                '<p>V <code>CmsContentDefinition</code> modul určuje hlavní tabulku, překlady a základní cestu pro každý jazyk. Pokud několik typů používá stejnou tabulku, <code>rootScope()</code> omezí výběr na příslušné záznamy.</p><p>Vlastní pole se mohou ověřit a uložit přes <code>CmsContentValueWriter</code> ve stejné transakci jako zbytek záznamu. Pro dynamickou cestu lze dodat <code>CmsCanonicalRouteBaseProvider</code>. CMS Core ověří výslednou adresu a rezervuje ji.</p><p>Šablony mohou přes <code>PublishedContentInterface</code> číst ID, titulek, jazyk, URL a SEO údaje stejným způsobem u <a href="' . e($urls->path('ecosystem.cms-page')) . '">stránek</a>, <a href="' . e($urls->path('ecosystem.cms-news')) . '">aktualit</a> i <a href="' . e($urls->path('ecosystem.cms-content-types')) . '">vlastních typů</a>.</p>',
+                '<p>Když píšu vlastní modul pro katalog, v <code>CmsContentDefinition</code> určím hlavní tabulku, způsob ukládání překladů a základní cestu pro každý jazyk. Pokud mám knihy i autory v jedné tabulce, přes <code>rootScope()</code> omezím výběr jen na knihy.</p><p>ISBN a rok vydání můžu přes <code>CmsContentValueWriter</code> ověřit a uložit ve stejné transakci jako zbytek záznamu. Když se má základ adresy odvíjet od vybrané edice, dodám vlastní implementaci <code>CmsCanonicalRouteBaseProvider</code>. Výslednou adresu zkontroluje a rezervuje CMS Core.</p><p>V šabloně výsledků hledání potřebuju u každé položky titulek a odkaz. Přes <code>PublishedContentInterface</code> se k nim i k ID, jazyku a SEO údajům dostanu stejně u <a href="' . e($urls->path('ecosystem.cms-page')) . '">stránek</a>, <a href="' . e($urls->path('ecosystem.cms-news')) . '">aktualit</a> i <a href="' . e($urls->path('ecosystem.cms-content-types')) . '">vlastních typů obsahu</a>.</p>',
             ],
         ],
         'instalace' => [
@@ -47,7 +47,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/cms-core/instalace.txt'),
                 ],
-                '<p>V aplikaci zaregistrujte <code>CmsCoreServiceProvider</code>. Pro <code>PublicLocaleRegistryInterface</code> a <code>PublicModuleStateResolverInterface</code> připojte implementace, ze kterých CMS zjistí dostupné jazyky a stav modulů. Databázový index adres vznikne při <a href="' . e($urls->path('documentation.migrations')) . '">migraci</a>.</p>',
+                '<p>V aplikaci zaregistrujte <code>CmsCoreServiceProvider</code>. Přes <code>PublicLocaleRegistryInterface</code> si CMS zjistí, které jazyky web nabízí, a přes <code>PublicModuleStateResolverInterface</code> ověří stav modulů. Každému rozhraní přiřaďte v DI kontejneru odpovídající implementaci. Nakonec spusťte <a href="' . e($urls->path('documentation.migrations')) . '">migraci</a>, která v databázi vytvoří index kanonických adres.</p>',
             ],
         ],
     ],

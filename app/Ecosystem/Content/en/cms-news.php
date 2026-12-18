@@ -7,7 +7,7 @@ use App\Frontend\SitePageUrls;
 
 return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
     'heading' => 'CMS News',
-    'intro' => 'Schedule news posts, recommend articles and attach tags and media. Display recent news or a paginated archive.',
+    'intro' => 'I show the five latest stories on the home page. If we publish five more this week, the exhibition announcement drops off the page even though opening night is still a month away. That’s why I leave room for the editors’ picks alongside the latest news.',
     'links' => [
         [
             'https://github.com/johnnyxlemonade/admin-cms-news',
@@ -18,37 +18,37 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'vydani-clanku' => [
             'title' => 'Publishing an article',
             'blocks' => [
-                '<p>A Czech article scheduled for Monday at 8 a.m. stays out of public lists until then. Its English version can remain a draft. Each language needs a published translation, a release date that has arrived and an active canonical URL.</p><p>Editors can enter an introduction, article body, author and SEO information. The main image, gallery and downloads are available separately.</p>',
+                '<p>On Friday I write the announcement in the admin panel and schedule it for 8 a.m. on Monday. It won’t appear in the Czech news page until then. I can leave the English translation as a draft. For each language, CMS News checks the publication status, the scheduled date and time, and whether the translation has an active canonical URL.</p><p>I put the date and venue in the summary. Along with the article itself, I can fill in the author and SEO fields. I use the poster as the main image, attach the programme as a download and add photos to the gallery after opening night.</p>',
             ],
         ],
         'uvodni-stranka-a-souvisejici-zpravy' => [
             'title' => 'Home page and related stories',
             'blocks' => [
-                '<p>For the home page <code>latest()</code> fetches recent news without a count query. <code>recommended()</code> returns editor picks. Below an article use <code>others()</code> to exclude the story being read.</p>',
+                '<p>I use <code>latest()</code> to fetch the five most recent stories. It skips the extra query to count the articles, which I only need for pagination in the archive. Next to those stories I show up to three editors’ picks from <code>recommended()</code>. Below the announcement I want four more stories about exhibitions. I pass the tag to <code>others()</code> along with the ID of the announcement so it leaves out the story the reader just finished.</p>',
                 [
                     'file' => 'Short lists',
                     'id' => 'sample1-1',
                     'code' => $examples->load('ecosystem/cms-news/uvodni-stranka-a-souvisejici-zpravy.txt'),
                 ],
-                '<p>All three lists accept a tag filter. Using <code>latest()</code> with <code>recommended()</code> can show a newly featured article in both lists.</p>',
+                '<p>I can filter all three lists by tag. There’s one catch on the home page. If an editor recommends the announcement as soon as it goes live, both <code>latest()</code> and <code>recommended()</code> can return it.</p>',
             ],
         ],
         'archiv-aktualit' => [
             'title' => 'News archive',
             'blocks' => [
-                '<p>The paginated list from <code>PublishedNewsReadModel</code> supports publication date, tag, search and featured status. Here the archive selects 2026 articles, newest first.</p>',
+                '<p>The archive is where I need pagination. Here I use <code>PublishedNewsReadModel</code> to fetch articles published in 2026, newest first, twelve to a page. Readers can pick a tag and enter a search term. I can also limit the results to articles the editors have recommended.</p>',
                 [
                     'file' => 'Filtering by date and tag',
                     'id' => 'sample2-1',
                     'code' => $examples->load('ecosystem/cms-news/archiv-aktualit.txt'),
                 ],
-                '<p>Parameters in <code>getPagination()</code> preserve the selected tag and search term across pages. <code>$page-&gt;getItems()</code> returns records for the current page.</p>',
+                '<p>If I select the “Exhibitions” tag and search for “Děčín”, I still want to see exhibitions in Děčín when I go to page two. I pass the tag and search term to <code>getPagination()</code> so both end up in the pagination links. I get the articles for the current page from <code>$page-&gt;getItems()</code>.</p>',
             ],
         ],
         'detail-a-jazykove-verze' => [
             'title' => 'Article details and translations',
             'blocks' => [
-                '<p><code>record($articleId, $locale)</code> returns a published article or <code>null</code>. Templates can respect editor preferences for author, date, main image, reading time, tags and sharing.</p><p><code>languageAlternatives()</code> supplies translation URLs. For the sitemap <code>sitemapEntries()</code> returns public URLs with modification times.</p>',
+                '<p>After 8 a.m. on Monday, <code>record($articleId, $locale)</code> returns the announcement in Czech. For English it returns <code>null</code> while the translation is still a draft. In the template I use the article settings to decide whether to show the author, publication date, main image, reading time, tags and sharing buttons.</p><p>I get the links for the language switcher from <code>languageAlternatives()</code>. Once the editors publish the English translation, I can link straight to it. For the sitemap I use <code>sitemapEntries()</code> to get each public URL and the time it was last modified.</p>',
             ],
         ],
         'instalace' => [
@@ -59,7 +59,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/cms-news/instalace.txt'),
                 ],
-                '<p>Run migrations and synchronize permissions after installation. Once you <a href="' . e($urls->path('ecosystem.admin-platform')) . '#instalace">publish the admin assets</a> and assign permissions, editors can manage news at <code>&lt;admin-base&gt;/cms/news</code>.</p>',
+                '<p>After installing the package, run the migrations, sync permissions and <a href="' . e($urls->path('ecosystem.admin-platform')) . '#instalace">publish the admin assets</a>. Then give your editors permission to manage news. They’ll find the module at <code>&lt;admin-base&gt;/cms/news</code>.</p>',
             ],
         ],
     ],
