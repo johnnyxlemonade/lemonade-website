@@ -44,8 +44,8 @@ final readonly class ExampleCatalog
             }
 
             $routes[$id] = [
-                'cs' => "/ukazky/$slug/",
-                'en' => "/en/examples/$slug/",
+                'cs' => "/ukazky/$slug",
+                'en' => "/en/examples/$slug",
             ];
         }
 

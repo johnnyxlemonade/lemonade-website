@@ -50,7 +50,7 @@ final readonly class LocalizedSitemapController
         $basePath = $this->basePath();
         foreach ($this->generator->urls() as $url) {
             $path = $this->relativePath($url, $basePath);
-            $english = str_starts_with($path, '/en/');
+            $english = $path === '/en' || str_starts_with($path, '/en/');
 
             if (($locale === 'en') === $english) {
                 yield $url;

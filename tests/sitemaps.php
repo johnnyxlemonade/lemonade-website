@@ -80,7 +80,7 @@ $intersection = array_intersect($locations['cs'], $locations['en']);
 if ($intersection !== [] || count(array_unique([...$locations['cs'], ...$locations['en']])) !== 236) {
     throw new RuntimeException('Localized sitemaps overlap or do not cover every canonical page.');
 }
-if (!in_array($baseUrl . '/', $locations['cs'], true) || !in_array($baseUrl . '/en/', $locations['en'], true)) {
+if (!in_array($baseUrl . '/', $locations['cs'], true) || !in_array($baseUrl . '/en', $locations['en'], true)) {
     throw new RuntimeException('Localized sitemaps are missing their home pages.');
 }
 foreach ($bodies as $name => $body) {

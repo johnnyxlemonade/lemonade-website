@@ -78,8 +78,8 @@ final readonly class FeatureRegistry
         foreach (self::topics() as $topic) {
             $slug = $topic->getSlug();
             $routes[$topic->getId()] = [
-                'cs' => "/funkce/$slug/",
-                'en' => "/en/features/$slug/",
+                'cs' => "/funkce/$slug",
+                'en' => "/en/features/$slug",
             ];
         }
 

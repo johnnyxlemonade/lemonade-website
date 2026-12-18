@@ -24,8 +24,6 @@ final readonly class SitePageUrls
 
         $path = rtrim($this->urls->route("$locale.$id"), '/');
 
-        return $id === 'documentation' || str_starts_with($id, 'documentation.')
-            ? $path
-            : $path . '/';
+        return $path === '' ? '/' : $path;
     }
 }

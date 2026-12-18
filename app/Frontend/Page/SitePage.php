@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Frontend\Page;
 
-use Lemonade\Framework\Http\Exception\NotFoundHttpException;
 use Lemonade\Framework\Routing\RouteMatch;
 use Lemonade\Framework\Routing\RouteRequestAttributes;
 use LogicException;
@@ -29,11 +28,6 @@ final readonly class SitePage
         }
 
         [$locale, $id] = explode('.', $match->name(), 2);
-        if (($id === 'documentation' || str_starts_with($id, 'documentation.'))
-            && str_ends_with($request->getUri()->getPath(), '/')) {
-            throw NotFoundHttpException::create('Documentation URL must not end with a slash.');
-        }
-
         return new self(id: $id, locale: $locale);
     }
 }

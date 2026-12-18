@@ -80,6 +80,7 @@ $total = 0;
 foreach ($routes as $id => $pair) {
     $missing = $id === 'missing';
     foreach ($pair as $lang => $path) {
+        check($path === '/' || !str_ends_with($path, '/'), "Trailing slash in route map at $path");
         $other = $pair[$lang === 'cs' ? 'en' : 'cs'];
         $html = $read($path, $missing ? 404 : 200);
         check(str_contains($html, '<html class="no-js" lang="' . $lang . '">'), "Wrong language at $path");
@@ -184,7 +185,7 @@ foreach (['/' => 'cs', '/en/' => 'en'] as $prefix => $lang) {
     $error = $read($prefix . 'test/missing', 404);
     check(str_contains($error, '<html class="no-js" lang="' . $lang . '">'), "Wrong 404 language $lang");
     $manifest = json_decode($read($prefix . 'manifest.webmanifest'), true, flags: JSON_THROW_ON_ERROR);
-    check($manifest['start_url'] === $prefix, "Manifest start URL $lang");
+    check($manifest['start_url'] === $routes['home'][$lang], "Manifest start URL $lang");
     foreach ($manifest['icons'] as $icon) {
         check(is_file($root . '/public' . $icon['src']), 'Missing icon ' . $icon['src']);
     }

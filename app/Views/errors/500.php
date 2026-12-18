@@ -28,5 +28,5 @@ $en = ($lang ?? 'cs') === 'en'; ?>
     <body>
         <main class="container py-5">
             <h1><?= $en ? 'Server error' : 'Chyba serveru' ?></h1>
-            <a href="<?= $en ? '/en/' : '/' ?>"><?= $en ? 'Home' : 'Zpět na úvod' ?></a>
+            <a href="<?= $en ? '/en' : '/' ?>"><?= $en ? 'Home' : 'Zpět na úvod' ?></a>
 </main></body></html>

@@ -47,7 +47,7 @@ $check(array_keys($expected) === FeatureRegistry::ids(), 'Feature IDs or orderin
 $check(count($expected) === 21, 'Expected 21 feature topics.');
 
 $overviews = [];
-foreach (['cs' => '/funkce/', 'en' => '/en/features/'] as $locale => $path) {
+foreach (['cs' => '/funkce', 'en' => '/en/features'] as $locale => $path) {
     [$status, $html] = $request($path);
     $check($status === 200, "Feature overview returned $status at $path");
     $check(substr_count($html, '<h1') === 1, "Feature overview must have one H1 at $path");
@@ -64,8 +64,8 @@ foreach ($expected as $id => $topic) {
     $check($registered->getArchitectureAnchor() === ($topic['architectureAnchor'] ?? null), "Architecture anchor differs for $id");
 
     $pair = [
-        'cs' => '/funkce/' . $topic['slug'] . '/',
-        'en' => '/en/features/' . $topic['slug'] . '/',
+        'cs' => '/funkce/' . $topic['slug'],
+        'en' => '/en/features/' . $topic['slug'],
     ];
     $check($routes[$id] === $pair, "Routes differ for $id");
 
@@ -88,7 +88,7 @@ foreach ($expected as $id => $topic) {
         $graph = json_decode($json[1] ?? '', true, flags: JSON_THROW_ON_ERROR);
         $breadcrumbs = $graph['@graph'][2]['breadcrumb']['itemListElement'];
         $check(count($breadcrumbs) === 3, "Breadcrumb count differs at $path");
-        $check(parse_url($breadcrumbs[1]['item'], PHP_URL_PATH) === ($locale === 'cs' ? '/funkce/' : '/en/features/'), "Feature breadcrumb parent differs at $path");
+        $check(parse_url($breadcrumbs[1]['item'], PHP_URL_PATH) === ($locale === 'cs' ? '/funkce' : '/en/features'), "Feature breadcrumb parent differs at $path");
         $check(parse_url($breadcrumbs[2]['item'], PHP_URL_PATH) === $path, "Feature breadcrumb destination differs at $path");
 
         foreach ($topic['related'] as $related) {
@@ -105,20 +105,20 @@ foreach ($expected as $id => $topic) {
 }
 
 foreach ([
-    '/funkce/upload/' => ['upload-demo', 'offset'],
-    '/en/features/upload/' => ['upload-demo', 'offset'],
-    '/funkce/rate-limiter/' => ['limit-demo', 'window'],
-    '/en/features/rate-limiter/' => ['limit-demo', 'window'],
-    '/funkce/error-handling/' => ['chyba-web', 'boundary'],
-    '/en/features/error-handling/' => ['chyba-web', 'boundary'],
+    '/funkce/upload' => ['upload-demo', 'offset'],
+    '/en/features/upload' => ['upload-demo', 'offset'],
+    '/funkce/rate-limiter' => ['limit-demo', 'window'],
+    '/en/features/rate-limiter' => ['limit-demo', 'window'],
+    '/funkce/error-handling' => ['chyba-web', 'boundary'],
+    '/en/features/error-handling' => ['chyba-web', 'boundary'],
 ] as $path => [$demo, $section]) {
     [, $html] = $request($path);
     $check(str_contains($html, 'id="' . $demo . '"'), "Demo $demo is missing at $path");
     $check(str_contains($html, 'id="' . $section . '"'), "Demo section $section is missing at $path");
 }
-[, $plainFeature] = $request('/funkce/http/');
+[, $plainFeature] = $request('/funkce/http');
 $check(!str_contains($plainFeature, 'id="upload-demo"') && !str_contains($plainFeature, 'id="limit-demo"'), 'Plain feature contains an unrelated demo.');
-[, $databaseFeature] = $request('/funkce/database/');
+[, $databaseFeature] = $request('/funkce/database');
 $check(str_contains($databaseFeature, 'firstOrCreate'), 'Feature code sample was not loaded.');
 
 foreach (['/funkce/unknown/', '/en/features/unknown/'] as $path) {
@@ -142,7 +142,7 @@ foreach ($expectedExamples as $id => $pair) {
 }
 $check($changedExamplePaths === 8, 'Expected eight retired Czech example paths.');
 
-foreach (['/ukazky/' => 'cs', '/en/examples/' => 'en'] as $path => $locale) {
+foreach (['/ukazky' => 'cs', '/en/examples' => 'en'] as $path => $locale) {
     [$status, $html] = $request($path);
     $check($status === 200, "Example overview returned $status at $path");
     $check(!str_contains($html, 'sample-select') && !str_contains($html, 'data-preview') && !str_contains($html, '?tema='), "Example overview still uses client-side switching at $path");

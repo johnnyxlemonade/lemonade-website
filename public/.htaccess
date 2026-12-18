@@ -80,11 +80,19 @@ FileETag None
     # Serve the conventional favicon from the Vite asset tree
     RewriteRule ^favicon\.ico$ assets/frontend/favicon/favicon.ico [END]
 
+    # Public page URLs are canonical without a trailing slash
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,END,NE]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,END,NE]
+
     # Existing public files and directories bypass the application
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [END]
 
-    # Application routes keep their registered trailing-slash policy
+    # Application routes use the canonical paths registered by the router
     RewriteRule ^ index.php [END,QSA]
 </IfModule>

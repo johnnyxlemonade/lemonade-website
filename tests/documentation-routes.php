@@ -134,11 +134,12 @@ if (count(array_unique($validPaths)) !== 134) {
     throw new RuntimeException('Documentation route map contains a URL collision.');
 }
 
-foreach ($validPaths as $path) {
-    $retiredPaths[$path . '/'] = str_starts_with($path, '/en/') ? 'en' : 'cs';
+foreach (array_keys($retiredPaths) as $path) {
+    if (in_array(rtrim($path, '/'), $validPaths, true)) {
+        unset($retiredPaths[$path]);
+    }
 }
-$retiredPaths['/dokumentace/'] = 'cs';
-$retiredPaths['/en/documentation/'] = 'en';
+
 foreach ($retiredPaths as $path => $locale) {
     $response = $kernel->run(new ServerRequest('GET', 'http://localhost' . $path));
     if ($response->getStatusCode() !== 404 || $response->getHeaderLine('Content-Language') !== $locale) {
