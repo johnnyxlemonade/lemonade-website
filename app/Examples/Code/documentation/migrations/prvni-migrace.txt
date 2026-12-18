@@ -1,0 +1,12 @@
+use Lemonade\Framework\Container\ContainerInterface;
+use Lemonade\Framework\Core\BootableServiceProviderInterface;
+use Lemonade\Framework\Database\Migration\MigrationRegistry;
+use App\Database\Migrations\CreateUsersTable;
+
+final class AppMigrationProvider implements BootableServiceProviderInterface
+{
+    public function boot(ContainerInterface $container): void
+    {
+        $container->get(MigrationRegistry::class)->register(CreateUsersTable::class);
+    }
+}

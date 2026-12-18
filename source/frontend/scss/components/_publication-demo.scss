@@ -1,0 +1,174 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+#modul {
+  scroll-margin-top: t.space(12);
+  h2 {max-width: t.$measure-profile-heading;}
+}
+
+.publication-demo {
+  margin-block: t.$profile-padding;
+  padding: t.$profile-padding;
+  background: t.$surface;
+
+  h3 {margin-bottom: t.space(18);}
+  label {font-size: t.$size-label; font-weight: t.$bold; margin-bottom: t.space(6); overflow-wrap: anywhere;}
+  .form-control, .form-select {
+    border: 0;
+    border-radius: 0;
+    border-bottom: t.$rule solid t.$field-border;
+    min-height: t.$target-height;
+  }
+  .form-control:focus, .form-select:focus {
+    border-bottom-color: t.$primary;
+    box-shadow: inset 0 (-1 * t.$rule) t.$primary;
+  }
+  summary, .demo-meta button {
+    color: t.$link;
+    font-weight: t.$bold;
+    text-underline-offset: t.$underline-offset;
+    &:hover {text-decoration: underline;}
+  }
+  summary {
+    list-style: none;
+    width: fit-content;
+    padding-block: t.space(10);
+    &::-webkit-details-marker {display: none;}
+    &::before {content: "+"; display: inline-block; font: t.$regular t.$size-item t.$font-code; width: t.space(28);}
+  }
+  details {margin-top: t.space(10);}
+  details[open] summary::before {content: "−";}
+  form label {margin-top: t.space(12);}
+  form button {margin-top: t.space(16); padding: t.space(10) t.space(18);}
+}
+
+#field-options {
+  label {
+    display: flex;
+    gap: t.space(12);
+    align-items: center;
+    font-size: t.$size-body;
+    margin: 0;
+    font-weight: t.$regular;
+    min-height: t.$target-height;
+    cursor: pointer;
+    &:hover {color: t.$primary;}
+  }
+  input {flex-shrink: 0; width: t.$icon-small; height: t.$icon-small; accent-color: t.$primary; cursor: pointer;}
+  code {margin-left: auto; font-size: t.$size-small; color: t.$muted;}
+  input:checked ~ code {color: t.$inline-code;}
+}
+
+.grid-header, .demo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.space(8) t.space(16);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: t.space(36);
+}
+
+.grid-header {
+  min-height: t.$target-height;
+  h3 {margin: 0;}
+  .form-select {width: auto; font-size: t.$size-label; background-color: transparent; padding-left: 0;}
+}
+
+#book-scroll {
+  overflow-x: auto;
+  margin-top: t.space(10);
+  scrollbar-color: t.$separator transparent;
+}
+
+#book-table {
+  position: relative;
+  width: 100%;
+  color: t.$body;
+  font-size: t.$size-label;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  border-collapse: separate;
+  border-spacing: 0;
+  th, td {
+    padding: t.space(12) t.space(16) t.space(12) 0;
+    border-bottom: t.$rule solid t.$divider;
+    white-space: nowrap;
+  }
+  thead th {font-size: t.$size-small; color: t.$secondary;}
+  th:first-child {
+    position: sticky;
+    left: 0;
+    background-color: t.$surface;
+    max-width: t.$issue-select-width;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  td span {display: block; max-width: t.$issue-select-width; white-space: normal; overflow-wrap: anywhere;}
+  td:last-child, th:last-child {padding-right: 0;}
+  button {
+    font-weight: t.$regular;
+    color: t.$link;
+    text-align: left;
+    text-underline-offset: t.$underline-offset;
+    &:hover {text-decoration: underline;}
+    &:focus-visible {outline-offset: 0;}
+  }
+  .is-current {
+    &, button {font-weight: t.$bold; color: t.$ink;}
+    th:first-child {padding-left: t.space(12); box-shadow: inset t.$rule-nav 0 t.$primary;}
+  }
+}
+
+.demo-meta {
+  color: t.$muted;
+  font-size: t.$size-label;
+  button {min-height: t.$target-height;}
+}
+
+@include media.down(lg) {
+  #modul {scroll-margin-top: t.space(88);}
+  #modul h2 {max-width: none;}
+  #field-options {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: t.space(32);
+    label {flex: 0 0 calc(50% - #{t.space(16)}); min-width: 0;}
+  }
+  .publication-demo {padding: t.space(28);}
+}
+
+@include media.down(md) {
+  #field-options label {flex-basis: 100%;}
+  .publication-demo {
+    padding: t.space(24) t.space(16);
+    margin: t.space(24) (-1 * t.space(12)) t.space(32);
+    h3 {margin-bottom: t.space(10);}
+    .grid-header, .demo-meta {margin-top: t.space(24);}
+    .grid-header h3 {margin: 0;}
+  }
+  #book-table {
+    display: block;
+    thead {position: absolute; clip-path: inset(50%); width: t.$rule; height: t.$rule; overflow: hidden;}
+    tbody, tr {display: block;}
+    tr {padding: t.space(10) 0; border-top: t.$rule solid t.$divider;}
+    th:first-child {display: block; position: static; max-width: none; padding: 0; border: 0;}
+    button {padding: t.space(6) 0; font-size: t.$size-body;}
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: t.space(2) 0;
+      gap: t.space(12);
+      border: 0;
+      white-space: normal;
+      text-align: right;
+      &::before {
+        content: attr(data-label);
+        overflow-wrap: anywhere;
+        text-align: left;
+        font-weight: t.$regular;
+        color: t.$muted;
+      }
+    }
+  }
+}

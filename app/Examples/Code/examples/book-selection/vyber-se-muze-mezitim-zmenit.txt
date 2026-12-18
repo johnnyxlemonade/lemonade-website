@@ -1,0 +1,8 @@
+$page = $published->orderBy('title')->orderBy('id')
+    ->getArray(20, 0);
+
+$ids = [42, 57];
+$rows = $ids === [] ? [] : $published
+    ->whereIn('id', $ids)
+    ->orderBy('id')
+    ->getArray();

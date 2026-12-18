@@ -1,0 +1,11 @@
+$body = $request->getParsedBody();
+$check = $this->validator->field('email', 'E-mail')
+    ->required()
+    ->email()
+    ->validate(is_array($body) ? $body : []);
+
+if (!$check->isValid()) {
+    return $this->responses->json(['errors' => $check->errors()], 422);
+}
+
+$values = $check->validated();

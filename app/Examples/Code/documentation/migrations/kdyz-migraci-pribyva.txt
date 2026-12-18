@@ -1,0 +1,6 @@
+$registrar = new \Lemonade\Framework\Database\Migration\MigrationDirectoryRegistrar();
+$registrar->registerDirectory(
+    $container->get(\Lemonade\Framework\Database\Migration\MigrationRegistry::class),
+    __DIR__ . '/../Database/Migrations',
+    'App\\Database\\Migrations'
+);

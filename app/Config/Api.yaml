@@ -1,0 +1,10 @@
+module: api
+config:
+  enabled: true
+  prefix: /api
+  endpoint_providers:
+    - App\Documentation\DocumentationSearchEndpointProvider
+  framework:
+    enabled: false
+    health:
+      enabled: true

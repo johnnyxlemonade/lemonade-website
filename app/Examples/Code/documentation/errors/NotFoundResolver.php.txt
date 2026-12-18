@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http;
+
+use Lemonade\Framework\Http\Error\ExceptionResponseResolverInterface;
+use Lemonade\Framework\Http\Exception\NotFoundHttpException;
+use Lemonade\Framework\Routing\Exception\RouteNotFoundException;
+use Lemonade\Framework\View\ViewRendererInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Throwable;
+
+final readonly class NotFoundResolver implements ExceptionResponseResolverInterface
+{
+    public function __construct(
+        private ExceptionResponseResolverInterface $framework,
+        private ViewRendererInterface $views,
+    ) {}
+
+    public function resolve(
+        Throwable $exception,
+        ServerRequestInterface $request,
+    ): ?ResponseInterface {
+        $response = $this->framework->resolve($exception, $request);
+
+        if ($response !== null) {
+            return $response;
+        }
+
+        if (!$exception instanceof RouteNotFoundException && !$exception instanceof NotFoundHttpException) {
+            return null;
+        }
+
+        $path = $request->getUri()->getPath();
+        $locale = $path === '/en' || str_starts_with($path, '/en/') ? 'en' : 'cs';
+
+        return $this->views->render('errors.404', ['locale' => $locale], 404)
+            ->withHeader('Content-Language', $locale);
+    }
+}

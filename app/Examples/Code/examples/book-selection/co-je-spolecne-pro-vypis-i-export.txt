@@ -1,0 +1,3 @@
+$published = $books->query()
+    ->select(['id', 'title'])
+    ->where('published', 1);

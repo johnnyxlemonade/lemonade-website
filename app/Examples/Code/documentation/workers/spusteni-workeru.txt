@@ -1,0 +1,1 @@
+vendor/bin/lemonade queue:work default database 20 500

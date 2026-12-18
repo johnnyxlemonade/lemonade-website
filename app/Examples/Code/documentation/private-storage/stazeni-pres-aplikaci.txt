@@ -1,0 +1,5 @@
+return $this->responses->download(
+    $file->storedPath(),
+    'publikace.pdf',
+    $file->mimeType()
+);

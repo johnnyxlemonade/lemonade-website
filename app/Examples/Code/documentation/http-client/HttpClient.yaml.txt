@@ -1,0 +1,5 @@
+module: http_client
+config:
+  timeout: 10
+  connect_timeout: 5
+  verify_ssl: true

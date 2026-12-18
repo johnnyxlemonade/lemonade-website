@@ -1,0 +1,8 @@
+$builder->decorate(
+    PriceList::class,
+    static fn(
+        \Lemonade\Framework\Container\ContainerInterface $container,
+        PriceList $inner
+    ): PriceList => new \App\Services\CountingPrices($inner),
+    priority: 100,
+);

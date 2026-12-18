@@ -1,0 +1,5 @@
+protected function scopePublished(
+    \Lemonade\Framework\Database\QueryBuilder $query
+): \Lemonade\Framework\Database\QueryBuilder {
+    return $query->where('published', 1);
+}

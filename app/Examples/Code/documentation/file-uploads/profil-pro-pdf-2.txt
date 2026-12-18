@@ -1,0 +1,6 @@
+$file = $this->uploads->upload('attachment', 'publication');
+
+return $this->responses->json([
+    'bytes' => $file->sizeBytes(),
+    'mime' => $file->mimeType(),
+], 201);

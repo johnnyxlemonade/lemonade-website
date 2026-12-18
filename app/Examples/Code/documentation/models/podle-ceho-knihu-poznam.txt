@@ -1,0 +1,4 @@
+$id = $books->insert([
+    'source_id' => 'B-10',
+    'title' => 'Za řekou',
+]);

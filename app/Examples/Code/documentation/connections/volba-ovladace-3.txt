@@ -1,0 +1,13 @@
+module: database
+config:
+  default: default
+  connections:
+    default:
+      driver: mysql
+      host: 127.0.0.1
+      port: 3306
+      database: app
+      username: catalog
+      password:
+        $env: DB_PASSWORD
+        type: string

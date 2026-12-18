@@ -1,0 +1,7 @@
+$trail = $components->breadcrumb()
+    ->empty()
+    ->add('Home', $urls->route('home'))
+    ->add('Books', $urls->route('books.index'))
+    ->add($book['title'], $urls->route('books.detail', [
+        'id' => $book['id'],
+    ]));

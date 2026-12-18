@@ -1,0 +1,6 @@
+module: app
+config:
+  base_url:
+    $env: APP_BASE_URL
+    type: string
+    default: http://127.0.0.1:8000

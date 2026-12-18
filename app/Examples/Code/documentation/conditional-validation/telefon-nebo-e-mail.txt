@@ -1,0 +1,6 @@
+$result = $validator
+    ->field('email', 'E-mail')
+        ->requiredWithout('phone')->email()
+    ->field('phone', 'Telefon')
+        ->phone()
+    ->validate($payload);

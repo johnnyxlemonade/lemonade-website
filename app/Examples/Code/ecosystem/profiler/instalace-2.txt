@@ -1,0 +1,5 @@
+use Lemonade\Profiler\ProfilerConfig;
+
+$container->singleton(ProfilerConfig::class, new ProfilerConfig(
+    enabled: false,
+));

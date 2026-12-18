@@ -1,0 +1,12 @@
+$result = $validator
+    ->field('type', 'Account type')->required()->inList(['person', 'company'])
+    ->field('name', 'Company name')
+        ->requiredIf('type', 'company')
+        ->skipUnless('type', 'company')
+        ->maxLength(200)
+    ->validate($payload);
+
+if ($result->isValid()) {
+    $data = $result->validated();
+    $companyName = $data['type'] === 'company' ? $data['name'] : null;
+}

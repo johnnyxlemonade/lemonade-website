@@ -1,0 +1,23 @@
+<?php
+namespace App\Controllers;
+
+use Lemonade\Framework\Core\Http\RequestData;
+use Lemonade\Framework\Http\Response\Responses;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class PreviewController
+{
+    public function __construct(
+        private RequestData $input,
+        private Responses $responses
+    ) {}
+
+    public function show(): ResponseInterface
+    {
+        $title = $this->input->jsonPayload()['title'] ?? null;
+        if (!is_string($title) || trim($title) === '') {
+            return $this->responses->json(['error' => 'Title required'], 422);
+        }
+        return $this->responses->json(['title' => trim($title)]);
+    }
+}

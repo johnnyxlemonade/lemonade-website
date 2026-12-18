@@ -1,0 +1,4 @@
+$result = $books->save([
+    'id' => 42,
+    'title' => 'Město na Labi',
+]);

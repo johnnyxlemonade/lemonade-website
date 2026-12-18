@@ -1,0 +1,7 @@
+$result = $validator
+    ->field('copies', 'Number of copies')
+        ->required()
+        ->integer()
+        ->greaterThanOrEqualTo(1)
+        ->lessThanOrEqualTo(10)
+    ->validate($payload);

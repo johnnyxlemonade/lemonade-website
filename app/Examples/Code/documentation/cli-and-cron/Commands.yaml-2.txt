@@ -1,0 +1,6 @@
+module: commands
+config:
+  commands:
+    - name: app:hello
+      class: App\Console\HelloCommand
+      description: Print a greeting.

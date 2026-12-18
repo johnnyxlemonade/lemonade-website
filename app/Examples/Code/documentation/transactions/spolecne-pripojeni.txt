@@ -1,0 +1,10 @@
+$database->transaction(function ($db) use ($bookId, $publisherId) {
+    $db->statement(
+        'UPDATE books SET publisher_id = ? WHERE id = ?',
+        [$publisherId, $bookId]
+    );
+    $db->statement(
+        'INSERT INTO book_history (book_id, publisher_id) VALUES (?, ?)',
+        [$bookId, $publisherId]
+    );
+});

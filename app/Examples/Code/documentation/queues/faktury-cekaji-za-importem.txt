@@ -1,0 +1,5 @@
+$queue->dispatch(
+    new \App\Message\SendInvoice($invoiceId),
+    transport: 'database',
+    queue: 'invoices',
+);

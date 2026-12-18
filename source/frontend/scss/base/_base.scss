@@ -1,0 +1,224 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+@media (min-width: t.$viewport-scale-start) {
+  html {
+    font-size: clamp(100%, .625vw, 800%);
+  }
+
+  .container {
+    max-width: t.$container-ultrawide;
+  }
+}
+
+:root, [data-bs-theme="light"] {
+  color-scheme: light;
+  --lf-paper: #{t.$light-paper};
+  --lf-ink: #{t.$light-ink};
+  --lf-primary: #{t.$light-primary};
+  --lf-primary-hover: #{t.$light-primary-hover};
+  --lf-link: #{t.$light-link};
+  --lf-link-hover: #{t.$light-link-hover};
+  --lf-body: #{t.$light-body};
+  --lf-secondary: #{t.$light-secondary};
+  --lf-muted: #{t.$light-muted};
+  --lf-quiet: #{t.$light-quiet};
+  --lf-surface: #{t.$light-surface};
+  --lf-divider: #{t.$light-divider};
+  --lf-field-border: #{t.$light-field-border};
+  --lf-separator: #{t.$light-separator};
+  --lf-focus: #{t.$light-focus};
+  --lf-hover: #{t.$light-hover};
+  --lf-scrollbar: #{t.$light-scrollbar};
+  --lf-diagram-line: #{t.$light-diagram-line};
+  --lf-night: #{t.$light-night};
+  --lf-inline-code: #{t.$light-inline-code};
+  --lf-inverse: #{t.$inverse-value};
+  --lf-inverse-body: #{t.$inverse-body-value};
+  --lf-inverse-muted: #{t.$inverse-muted-value};
+  --lf-inverse-label: #{t.$inverse-label-value};
+  --lf-inverse-border: #{t.$inverse-border-value};
+  --lf-inverse-accent: #{t.$inverse-accent-value};
+  --lf-inverse-focus: #{t.$inverse-focus-value};
+  --lf-inverse-scrollbar: #{t.$inverse-scrollbar-value};
+  --lf-code-keyword: #{t.$code-keyword-value};
+  --lf-code-variable: #{t.$code-variable-value};
+  --lf-code-string: #{t.$code-string-value};
+  --bs-body-color: var(--lf-ink);
+  --bs-body-bg: var(--lf-paper);
+  --bs-border-color: var(--lf-divider);
+  --bs-link-color: var(--lf-link);
+  --bs-link-hover-color: var(--lf-link-hover);
+  --bs-link-color-rgb: 31, 63, 218;
+  --bs-link-hover-color-rgb: 11, 33, 157;
+}
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --lf-paper: #{t.$dark-paper};
+  --lf-ink: #{t.$dark-ink};
+  --lf-primary: #{t.$dark-primary};
+  --lf-primary-hover: #{t.$dark-primary-hover};
+  --lf-link: #{t.$dark-link};
+  --lf-link-hover: #{t.$dark-link-hover};
+  --lf-body: #{t.$dark-body};
+  --lf-secondary: #{t.$dark-secondary};
+  --lf-muted: #{t.$dark-muted};
+  --lf-quiet: #{t.$dark-quiet};
+  --lf-surface: #{t.$dark-surface};
+  --lf-divider: #{t.$dark-divider};
+  --lf-field-border: #{t.$dark-field-border};
+  --lf-separator: #{t.$dark-separator};
+  --lf-focus: #{t.$dark-focus};
+  --lf-hover: #{t.$dark-hover};
+  --lf-scrollbar: #{t.$dark-scrollbar};
+  --lf-diagram-line: #{t.$dark-diagram-line};
+  --lf-night: #{t.$dark-night};
+  --lf-inline-code: #{t.$dark-inline-code};
+  --lf-inverse: #{t.$inverse-value};
+  --lf-inverse-body: #{t.$inverse-body-value};
+  --lf-inverse-muted: #{t.$inverse-muted-value};
+  --lf-inverse-label: #{t.$inverse-label-value};
+  --lf-inverse-border: #{t.$inverse-border-value};
+  --lf-inverse-accent: #{t.$inverse-accent-value};
+  --lf-inverse-focus: #{t.$inverse-focus-value};
+  --lf-inverse-scrollbar: #{t.$inverse-scrollbar-value};
+  --lf-code-keyword: #{t.$code-keyword-value};
+  --lf-code-variable: #{t.$code-variable-value};
+  --lf-code-string: #{t.$code-string-value};
+  --bs-body-color: var(--lf-ink);
+  --bs-body-bg: var(--lf-paper);
+  --bs-border-color: var(--lf-divider);
+  --bs-link-color: var(--lf-link);
+  --bs-link-hover-color: var(--lf-link-hover);
+  --bs-link-color-rgb: 146, 172, 255;
+  --bs-link-hover-color-rgb: 189, 202, 255;
+}
+
+body {
+  min-width: t.$viewport-min;
+  letter-spacing: t.$tracking-body;
+}
+
+.no-js [data-theme-control] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js body,
+  .js header,
+  .js .site-navigation,
+  .js .site-footer {
+    transition: color t.$motion-fast, background-color t.$motion-fast, border-color t.$motion-fast;
+  }
+}
+
+a {
+  text-underline-offset: t.$underline-offset;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.navbar-brand:hover, .btn:hover, .nav-link:hover {
+  text-decoration: none;
+}
+
+button, input {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: t.$rule-active solid t.$focus;
+  outline-offset: t.$focus-offset;
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  transform: translateY(-110%);
+  background: t.$paper;
+  padding: t.space(12);
+  z-index: 4;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+section {
+  padding-block: t.$section-space;
+}
+
+h2 {
+  font-size: t.$size-section;
+  line-height: t.$leading-title;
+  letter-spacing: t.$tracking-heading;
+  margin-bottom: t.space(28);
+}
+
+input {
+  min-width: 0;
+}
+
+h3 {
+  font-size: t.$size-subtitle;
+  letter-spacing: t.$tracking-subtitle;
+  margin-bottom: t.space(10);
+}
+
+#message:not(:empty) {
+  position: fixed;
+  bottom: t.space(16);
+  left: 50%;
+  transform: translateX(-50%);
+  background: t.$ink;
+  color: t.$paper;
+  padding: t.space(12) t.space(20);
+  outline: t.$rule solid t.$inverse-muted;
+  text-align: center;
+}
+
+@include media.down(xl) {
+  .container {
+    max-width: t.$container-narrow;
+  }
+}
+
+@include media.only(xl, xxl) {
+  .container {
+    max-width: t.$container-wide;
+  }
+}
+
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+code {
+  color: inherit;
+}
+
+[data-bs-theme="dark"] .art img,
+[data-bs-theme="dark"] .drawing {
+  filter: invert(1) hue-rotate(180deg) brightness(1.08);
+}

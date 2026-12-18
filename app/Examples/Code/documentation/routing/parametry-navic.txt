@@ -1,0 +1,5 @@
+$url = $urls->route('article.show', [
+    'id' => 42,
+    'preview' => 1,
+]);
+// /clanky/42?preview=1

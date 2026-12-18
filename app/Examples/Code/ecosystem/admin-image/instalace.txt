@@ -1,0 +1,1 @@
+composer require johnnyxlemonade/admin-image:^1.0

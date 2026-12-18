@@ -1,0 +1,8 @@
+module: cache
+config:
+  default: file
+  stores:
+    file:
+      path: cache/framework
+      prefix: lemonade
+      ttl: 300

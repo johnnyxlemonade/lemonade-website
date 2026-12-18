@@ -1,0 +1,16 @@
+<?php
+namespace App\Console;
+
+use Lemonade\Framework\Cli\CommandInterface;
+
+final class HelloCommand implements CommandInterface
+{
+    public function name(): string { return 'app:hello'; }
+    public function description(): string { return 'Vypíše pozdrav.'; }
+
+    public function run(array $args): int
+    {
+        echo "Ahoj!\n";
+        return 0;
+    }
+}

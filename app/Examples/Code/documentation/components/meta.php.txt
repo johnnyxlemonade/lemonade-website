@@ -1,0 +1,19 @@
+<?php
+
+/** @var \Lemonade\Framework\Component\Meta\MetaData $data */
+
+use App\Frontend\Meta\DocumentSection;
+use Lemonade\Framework\Component\Meta\Sections\Meta;
+use Lemonade\Framework\Component\Meta\Sections\Dc;
+use Lemonade\Framework\Component\Meta\Sections\Facebook;
+use Lemonade\Framework\Component\Meta\Sections\Twitter;
+
+$meta = $component->meta();
+$factory = $meta->make($data)
+    ->removeEntity(Meta::class)
+    ->removeEntity(Dc::class)
+    ->addEntity(new DocumentSection($data), 10);
+if ($status === 404) {
+    $factory->removeEntity(Facebook::class)->removeEntity(Twitter::class);
+}
+echo $meta->render($factory);

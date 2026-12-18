@@ -1,0 +1,9 @@
+$response = $client->sendRequest($request);
+
+if ($response->getStatusCode() !== 200) {
+    throw new \RuntimeException('Katalog není dostupný.');
+}
+
+$rows = json_decode(
+    (string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR
+);

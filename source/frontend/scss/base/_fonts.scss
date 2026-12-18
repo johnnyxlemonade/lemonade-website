@@ -1,0 +1,27 @@
+@use "../abstracts/tokens" as t;
+
+@font-face {
+  font-family: Sans;
+  src: url(../../fonts/dm-sans/DMSans_400Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Sans;
+  src: url(../../fonts/dm-sans/DMSans_700Bold.woff2) format("woff2");
+  font-weight: t.$bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Mono;
+  src: url(../../fonts/dm-mono/DMMono_400Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Grotesk;
+  src: url(../../fonts/space-grotesk/SpaceGrotesk_700Bold.woff2) format("woff2");
+  font-weight: t.$bold;
+  font-display: swap;
+}

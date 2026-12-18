@@ -1,0 +1,5 @@
+return $this->responses->download(
+    $filePath,
+    'katalog.pdf',
+    'application/pdf'
+);

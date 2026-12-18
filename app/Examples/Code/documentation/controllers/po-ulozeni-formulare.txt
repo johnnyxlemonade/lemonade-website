@@ -1,0 +1,2 @@
+$url = $this->urls->route('article.show', ['id' => $id]);
+return $this->responses->redirect($url, 303);

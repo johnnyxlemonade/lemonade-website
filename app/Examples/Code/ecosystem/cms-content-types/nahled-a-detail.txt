@@ -1,0 +1,10 @@
+use Lemonade\Cms\ContentTypes\Public\PublishedRecordProjection;
+
+$books = $records->items(
+    typeCode: 'publication',
+    locale: $locale,
+    projection: new PublishedRecordProjection(
+        ['year', 'annotation'], thumbnail: true
+    ),
+    limit: 3,
+);

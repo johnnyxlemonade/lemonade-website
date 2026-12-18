@@ -1,0 +1,3 @@
+curl -fsS -H "Authorization: Bearer $API_TOKEN" \
+  "$BASE_URL/api/framework/openapi.json" |
+  jq -e '.paths["/articles/preview"].post'

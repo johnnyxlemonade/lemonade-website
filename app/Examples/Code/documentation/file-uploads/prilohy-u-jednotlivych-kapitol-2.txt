@@ -1,0 +1,3 @@
+$files = $request->getUploadedFiles();
+$uploader = $uploads->file('publication');
+$pdf = $uploader->upload($files['chapters'][$chapterId] ?? null);

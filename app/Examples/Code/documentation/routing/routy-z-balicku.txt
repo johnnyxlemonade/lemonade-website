@@ -1,0 +1,5 @@
+$builder->singletonTagged(
+    ImportRoutes::class,
+    ImportRoutes::class,
+    \Lemonade\Framework\Routing\RouteRegistrarInterface::class
+);

@@ -1,0 +1,6 @@
+$books->setActorId($editorId);
+try {
+    $ok = $books->update(42, ['title' => 'Město na Labi']);
+} finally {
+    $books->setActorId(null);
+}

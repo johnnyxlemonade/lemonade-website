@@ -1,0 +1,2 @@
+$session = $chunks->append($uploadId, $offset, $request->getBody());
+return $this->responses->json(['offset' => $session->currentOffset()]);

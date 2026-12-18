@@ -1,0 +1,151 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.manual-list {
+  h2 {font-size: t.$size-subtitle; line-height: t.$leading-item; margin: 0;}
+  .links {font-size: t.$size-detail;}
+  .links a {color: t.$link;}
+  .docrow:last-of-type {border-bottom: 0;}
+}
+
+.documentation-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: t.space(20);
+  margin-block: t.space(20) t.space(32);
+  strong, small {display: block;}
+  small {color: t.$muted; margin-top: t.space(2);}
+  p {margin: t.space(6) 0 0;}
+}
+
+.manual {
+  h1 {font-size: t.$manual-title;}
+  h2 {font-size: t.$manual-heading; text-wrap: balance;}
+  .book {max-height: t.$manual-nav-height;}
+  .book .find {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: t.$paper;
+  }
+  .side-heading {font-size: t.$size-item;}
+  .manual-tree {margin-top: t.space(20);}
+  .side-group {
+    margin-top: 0;
+    summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: t.$bold;
+      padding: t.space(8) t.space(4) t.space(8) 0;
+      line-height: t.$leading-item;
+      gap: t.space(12);
+      &::-webkit-details-marker {display: none;}
+      &:hover {color: t.$link;}
+      &::after {
+        content: '';
+        width: t.$chevron;
+        height: t.$chevron;
+        flex-shrink: 0;
+        border: solid t.$muted;
+        border-width: 0 t.$icon-stroke t.$icon-stroke 0;
+        transform: rotate(45deg) translateY(-30%);
+      }
+    }
+    &[open] summary::after {transform: rotate(225deg);}
+    a {font-size: t.$size-label; padding: t.space(6) t.space(8) t.space(6) t.$manual-nav-gap;}
+    a:last-child {margin-bottom: t.space(12);}
+  }
+  .field-types {
+    font-size: t.$size-detail;
+    gap: t.space(10) t.space(20);
+    dt {flex-basis: calc(38% - #{t.space(10)});}
+    dd {flex-basis: calc(62% - #{t.space(10)});}
+    code {overflow-wrap: anywhere;}
+  }
+  .manual-more {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: t.space(32);
+    font-size: t.$size-label;
+    gap: t.space(8) t.space(24);
+    font-weight: t.$bold;
+  }
+  .paging {margin-top: t.space(40);}
+  .manual-toc, .inline-toc, .mini-toc {
+    font-size: t.$size-label;
+    a {
+      display: block;
+      color: t.$muted;
+      line-height: t.$leading-compact;
+      padding-block: t.space(6);
+      text-decoration: none;
+      &:hover {text-decoration: underline;}
+      &[aria-current] {color: t.$primary; font-weight: t.$bold;}
+    }
+    strong, summary {display: block; margin-bottom: t.space(8); font-weight: t.$bold;}
+  }
+  .manual-toc {
+    position: sticky;
+    top: t.$sidebar-offset;
+    max-height: t.$manual-nav-height;
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: t.space(8) 0 t.space(12) t.space(8);
+  }
+  .mini-toc {margin-top: t.space(24);}
+  .inline-toc {margin-top: t.space(20);}
+  .inline-toc summary {color: t.$primary; display: list-item;}
+  .file-set {
+    min-width: 0;
+    margin-block: t.space(24) t.space(32);
+    .snippet {margin: 0;}
+    .snippet pre {max-height: min(60vh, 32rem);}
+    .file-tabs:not([hidden]) ~ div .file {
+      justify-content: flex-end;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      code {display: none;}
+    }
+    .file-tabs:not([hidden]) ~ div .snippet {padding-top: t.space(4);}
+  }
+  .file-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: t.space(20);
+    row-gap: t.space(4);
+    padding: t.space(8) t.$snippet-padding 0;
+    background: t.$night;
+    border-bottom: t.$rule solid t.$inverse-border;
+    button {
+      font-family: t.$font-code;
+      font-size: t.$size-small;
+      line-height: t.$leading-compact;
+      color: t.$inverse-muted;
+      padding: t.space(10) 0;
+      overflow-wrap: anywhere;
+      border-bottom: t.$rule-active solid transparent;
+      min-height: t.$target-height;
+      min-width: 0;
+      &:hover, &[aria-pressed=true] {color: t.$inverse; border-color: t.$inverse-accent;}
+    }
+  }
+  @include media.up(xl) {
+    article {padding-inline: t.space(24);}
+  }
+  @include media.down(lg) {
+    .book {max-height: none;}
+    #side {padding-bottom: t.space(16);}
+  }
+  @include media.down(sm) {
+    h1 {font-size: t.$size-page-mobile;}
+    .field-types {
+      gap: t.space(2) 0;
+      dt, dd {flex-basis: 100%;}
+      dd + dt {margin-top: t.space(12);}
+    }
+    .paging {flex-direction: column; gap: t.space(20);}
+    .paging a[rel=next] {margin-left: 0;}
+  }
+}

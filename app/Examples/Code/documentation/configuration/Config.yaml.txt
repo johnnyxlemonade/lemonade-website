@@ -1,0 +1,7 @@
+shared:
+  - App
+  - Providers
+cli:
+  - Commands
+http:
+  - HtmlMinify

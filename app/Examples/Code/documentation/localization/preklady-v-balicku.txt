@@ -1,0 +1,2 @@
+$container->get(\Lemonade\Framework\Localization\TranslationResourceRegistry::class)
+    ->register(__DIR__ . '/Resources/lang');

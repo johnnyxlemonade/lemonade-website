@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+final class CachedPrices implements PriceList
+{
+    private array $prices = [];
+
+    public function __construct(private readonly PriceList $inner)
+    {
+    }
+
+    public function amountInCents(string $sku): int
+    {
+        return $this->prices[$sku] ??= $this->inner->amountInCents($sku);
+    }
+}

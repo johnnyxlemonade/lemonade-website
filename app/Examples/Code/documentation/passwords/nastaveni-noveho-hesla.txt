@@ -1,0 +1,4 @@
+$result = $validator
+    ->field('password', 'Heslo')->required()->password()
+    ->field('confirmation', 'Potvrzení')->required()->matches('password')
+    ->validate($payload);

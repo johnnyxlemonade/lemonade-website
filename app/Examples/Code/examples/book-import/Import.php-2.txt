@@ -1,0 +1,4 @@
+$book = $books->updateOrCreate(
+    ['source_id' => 'A-42'],
+    ['title' => 'Město na Labbi']
+);

@@ -1,0 +1,154 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.feature-index {
+  .find {
+    position: sticky;
+    top: 0;
+    background: t.$paper;
+    margin-top: 0;
+  }
+  .side-group {
+    margin-top: t.space(16);
+    a {padding-block: t.space(4); font-size: t.$size-label;}
+  }
+  .book {scroll-padding-top: t.space(60);}
+}
+
+.feature-index + article {
+  h2 {
+    margin-top: t.$feature-section-gap;
+    scroll-margin-top: t.space(32);
+    text-wrap: balance;
+  }
+  h3 {margin-top: t.space(28); line-height: t.$leading-item;}
+  .related, .feature-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.space(8) t.space(24);
+    font-weight: t.$bold;
+    margin-top: t.space(20);
+  }
+  .related {font-size: t.$size-label;}
+  .feature-jumps {margin-top: t.space(24);}
+  .feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.space(10) t.space(24);
+    margin-block: t.space(24);
+    dt {
+      flex: 0 0 calc(#{t.$catalog-label} - #{t.space(12)});
+      color: t.$inline-code;
+      font-family: t.$font-code;
+      font-size: t.$size-label;
+      line-height: t.$leading-detail;
+      font-weight: t.$regular;
+      overflow-wrap: anywhere;
+    }
+    dd {flex: 0 0 calc(100% - #{t.$catalog-label} - #{t.space(12)}); color: t.$body; margin: 0;}
+  }
+}
+
+.feature-demo {
+  margin-block: t.space(32);
+  background: t.$surface;
+  padding: t.$snippet-padding;
+  .feature-index + article & h3 {margin-top: 0;}
+  p {font-size: t.$size-body; line-height: t.$leading-detail; margin-bottom: t.space(20);}
+  .demo-settings, .demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: t.space(16) t.space(20);
+  }
+  .demo-actions {align-items: center; gap: t.space(8) t.space(20);}
+  label {font-size: t.$size-label; color: t.$body; min-width: t.$feature-select-width;}
+  .form-select {
+    margin-top: t.space(6);
+    min-height: t.$target-height;
+    border-color: t.$field-border;
+    border-radius: t.$button-radius;
+  }
+  button {min-height: t.$target-height; font-weight: t.$bold;}
+  .btn {padding: t.space(8) t.space(16);}
+  .demo-reset {color: t.$link; font-size: t.$size-label;}
+  .demo-reset:hover {text-decoration: underline;}
+  .demo-readout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: t.space(6) t.space(16);
+    margin-block: t.space(24) t.space(10);
+    font-size: t.$size-label;
+    font-variant-numeric: tabular-nums;
+    strong {color: t.$link;}
+  }
+  .chunk-track {
+    display: flex;
+    height: t.$feature-track;
+    gap: t.$feature-gap;
+    span {flex: 1; background: t.$diagram-line;}
+    .done {background: t.$primary;}
+    .pending {background: t.$inverse-accent;}
+    .retry {background: repeating-linear-gradient(120deg, t.$ink 0 t.space(4), t.$diagram-line t.space(4) t.space(8));}
+  }
+  .demo-note {color: t.$body; margin-top: t.space(12); line-height: t.$leading-detail; font-size: t.$size-label;}
+}
+
+@include media.down(lg) {
+  .feature-index {
+    position: sticky;
+    top: 0;
+    background: t.$paper;
+    z-index: 3;
+    margin-bottom: t.space(16);
+    #side {
+      max-height: t.$feature-index-height;
+      overflow-y: auto;
+      margin-bottom: 0;
+      overscroll-behavior: contain;
+    }
+  }
+  .feature-index + article h2 {scroll-margin-top: t.space(60);}
+}
+@include media.down(md) {
+  .feature-index + article .feature-list {
+    gap: t.space(2) 0;
+    dt, dd {flex-basis: 100%;}
+    dd + dt {margin-top: t.space(12);}
+  }
+  .feature-demo {
+    label {flex: 1 1 auto; min-width: 0;}
+    .demo-actions {width: 100%;}
+    .demo-readout {margin-top: t.space(16);}
+    .chunk-track {gap: t.$rule;}
+  }
+}
+
+.failure-example {
+  .runtime-switch {
+    flex-wrap: wrap;
+    gap: t.space(4) t.$tabs-gap;
+    margin-top: t.space(20);
+    button {
+      font-size: t.$size-prose;
+      min-height: t.$target-height;
+    }
+  }
+  .feature-index + article & h3 {margin-top: t.space(20);}
+}
+
+#limit-demo {
+  .demo-settings {gap: t.space(12) t.space(16);}
+  .demo-actions {gap: t.space(4) t.space(16);}
+  button:disabled {color: t.$muted; cursor: default; text-decoration: none;}
+  #limit-log {
+    margin: t.space(16) 0 0;
+    font-size: t.$size-small; line-height: t.$leading-detail; font-family: t.$font-code;
+    list-style: none;
+    padding: 0;
+    color: t.$body;
+    &:empty {display: none;}
+    li + li {margin-top: t.space(4);}
+  }
+}

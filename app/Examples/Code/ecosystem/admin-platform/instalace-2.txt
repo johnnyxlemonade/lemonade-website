@@ -1,0 +1,3 @@
+npm --prefix vendor/johnnyxlemonade/admin-platform ci
+npm --prefix vendor/johnnyxlemonade/admin-platform run build
+php vendor/bin/lemonade admin:assets:publish

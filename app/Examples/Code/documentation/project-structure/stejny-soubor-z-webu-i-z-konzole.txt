@@ -1,0 +1,4 @@
+$source = $context->configPath('Database.yaml');
+$report = $context->resolveWritablePath('import.csv');
+$log = $context->resolveLogPath('import.log');
+$cover = $context->resolveUploadPath('covers/42.jpg');

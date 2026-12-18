@@ -1,0 +1,1 @@
+composer require johnnyxlemonade/cms-core:^1.1

@@ -1,0 +1,9 @@
+$database->transaction(function ($db) use ($books, $bookId, $title) {
+    if (!$books->update($bookId, ['title' => $title])) {
+        throw new \RuntimeException('Zápis názvu selhal.');
+    }
+    $db->statement(
+        'INSERT INTO title_history (book_id, title) VALUES (?, ?)',
+        [$bookId, $title]
+    );
+});

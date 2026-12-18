@@ -1,0 +1,14 @@
+use Lemonade\Framework\Container\ScopeKind;
+
+$states = [];
+foreach ([1, 2] as $job) {
+    $scope = $scopeFactory->beginScope(ScopeKind::Job);
+    try {
+        $states[$job] = $scope->get(ImportState::class);
+        assert($states[$job] === $scope->get(ImportState::class));
+    } finally {
+        $scope->close();
+    }
+}
+
+assert($states[1] !== $states[2]);

@@ -1,0 +1,10 @@
+$html = $emails
+    ->create(
+        locale: 'cs',
+        title: 'Order confirmation',
+        preheader: 'We received order 1208.'
+    )
+    ->heading('Order 1208')
+    ->text('We will email a tracking link as soon as the carrier picks up your order.')
+    ->button('View order', 'https://example.com/objednavky/1208')
+    ->render();

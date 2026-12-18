@@ -1,0 +1,4 @@
+$options = $database->table('publishers')
+    ->orderBy('name')
+    ->pluck('name', 'id');
+// For example [7 => 'North', 12 => 'Elbe']

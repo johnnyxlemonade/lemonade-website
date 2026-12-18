@@ -1,0 +1,7 @@
+<?php $this->extend('layouts.site'); ?>
+<?php $this->start('content'); ?>
+<article>
+    <h1><?= e($title) ?></h1>
+    <p><?= e($body) ?></p>
+</article>
+<?php $this->end(); ?>

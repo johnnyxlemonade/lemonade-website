@@ -1,0 +1,43 @@
+@use "../abstracts/tokens" as t;
+
+.copy {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: t.$copy-size;
+  height: t.$copy-size;
+  color: inherit;
+}
+
+.copy:hover {
+  background: t.$hover;
+}
+
+.copy:before, .copy:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: t.$copy-sheet-width;
+  height: t.$copy-sheet-height;
+  border: t.$icon-stroke solid;
+  border-radius: t.$radius-sm;
+  transform: translate(calc(-50% + #{t.$copy-offset-front}), calc(-50% + #{t.$copy-offset-front}));
+}
+
+.copy:after {
+  transform: translate(calc(-50% + #{t.$copy-offset-back}), calc(-50% + #{t.$copy-offset-back}));
+  clip-path: polygon(0 0,100% 0,100% 20%,22% 20%,22% 100%,0 100%);
+}
+
+#empty button {
+  color: t.$primary;
+  text-decoration: underline;
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: #{t.$primary-hover};
+  --bs-btn-hover-border-color: #{t.$primary-hover};
+}

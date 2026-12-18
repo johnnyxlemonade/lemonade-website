@@ -1,0 +1,10 @@
+protected array $beforeInsert = ['trimTitle'];
+protected array $beforeUpdate = ['trimTitle'];
+
+protected function trimTitle(array $event): array
+{
+    if (isset($event['data']['title'])) {
+        $event['data']['title'] = trim($event['data']['title']);
+    }
+    return $event;
+}

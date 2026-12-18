@@ -1,0 +1,3 @@
+$page = max(1, $input->inputInt('page', 1));
+$compact = $input->inputBool('compact', false);
+$term = trim($input->inputString('q'));

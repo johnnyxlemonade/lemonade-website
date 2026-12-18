@@ -1,0 +1,2 @@
+$root = dirname(__DIR__);
+$context = $factory->fromGlobals($root);

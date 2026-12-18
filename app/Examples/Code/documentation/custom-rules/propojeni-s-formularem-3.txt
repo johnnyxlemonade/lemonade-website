@@ -1,0 +1,5 @@
+$result = $validator
+    ->field('slug', 'URL slug')
+        ->required()
+        ->custom('slug', message: 'Use only lowercase letters, digits and hyphens in the slug.')
+    ->validate($payload);

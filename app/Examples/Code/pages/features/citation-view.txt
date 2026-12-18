@@ -1,0 +1,3 @@
+return $this->views->render('publications::citation', [
+    'citation' => $this->citations->format($title, $year),
+]);

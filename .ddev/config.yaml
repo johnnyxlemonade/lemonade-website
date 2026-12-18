@@ -1,0 +1,9 @@
+name: lemonadeframework
+type: php
+docroot: public
+php_version: "8.6"
+webserver_type: apache-fpm
+xdebug_enabled: false
+composer_version: "2"
+additional_hostnames:
+  - docs.lemonadeframework

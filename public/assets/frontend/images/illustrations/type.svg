@@ -1,0 +1,30 @@
+<svg viewBox="0 0 660 570" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="engrave" patternUnits="userSpaceOnUse" width="4.6" height="4.6">
+<path d="M1 0V5" stroke="#1c41ee" stroke-width="1.45"/>
+</pattern>
+<pattern id="cut" patternUnits="userSpaceOnUse" width="5.6" height="5.6">
+<path d="M0 1H6" stroke="#214af8" stroke-width="1.3"/>
+</pattern>
+<g id="face"><path d="M0 0H82V223H222V300H0Z M112 0H360V74H194V106H311V165H194V200H112Z"/></g>
+<path id="cross" d="M-5 0H5M0 -5V5" stroke="#4360db" stroke-width="1.3"/>
+</defs>
+<g transform="translate(193 198) skewY(-18)">
+<g stroke="#c5cff1" fill="none" stroke-width=".92">
+<path d="M-186 0H450M-176 300H445M-186 223H375M-34 74H453M67 165H380M-105 106H424M0 -180V353M360 -47V389M82 -138V353M112 -167V354M222 136V398M311 37V380"/>
+<path d="M-92 -136V334M-10 -160V290M20 -173V267M268 -78V212M-185 -78H357M-170 146H270M-160 222H335" stroke-dasharray="4 5"/>
+<path d="M-162 -137L60 51M-49 -136L178 56M244 -98L435 64M-168 158L55 347M113 131L298 288M-10 -78L345 223M-139 106L144 345M196 86L379 241M299 22L394 103"/>
+</g>
+<g fill="#f7f9ff" stroke="#2149fa" stroke-width="1.35" stroke-linejoin="round">
+<path d="M0 0L-92 -78H-10L82 0ZM0 0L-92 -78V222L0 300ZM82 223V145H130L222 223Z"/>
+<path d="M112 0L20 -78H268L360 0Z M20 -78V122L112 200V0Z M194 106V74H273L311 106Z"/>
+<path fill="url(#engrave)" d="M0 0L-92 -78H-10L82 0Z M82 223V145H130L222 223Z M112 0L20 -78H268L360 0Z M194 106V74H273L311 106Z"/>
+<path fill="url(#cut)" d="M0 0L-92 -78V222L0 300Z M20 -78V122L112 200V0Z"/>
+</g>
+<use href="#face" fill="#244aff" stroke="#244aff" stroke-width="1.5"/>
+<g transform="translate(0 0)" stroke="#d8e1ff" stroke-width="1" stroke-dasharray="4 4" opacity=".66" fill="none">
+<path d="M0 222H82M130 223L130 222H0M130 222L222 300M112 122H194M268 0V74M269 0L355 73"/>
+</g>
+<g transform="translate(-92 -78)"><use href="#cross" x="-54"/><use href="#cross" x="360" y="300"/></g>
+<use href="#cross" x="-148" y="300"/><use href="#cross" x="360" y="300"/><use href="#cross" x="415" y="0"/><use href="#cross" x="82" y="332"/>
+</g></svg>

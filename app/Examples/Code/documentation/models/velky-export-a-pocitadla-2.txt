@@ -1,0 +1,3 @@
+$books->chunk(200, function (array $rows, int $page) use ($export) {
+    return $export->write($page, $rows);
+});

@@ -1,0 +1,9 @@
+$session = $chunks->start(
+    'file', 'publication', $filename, $sizeBytes,
+    ['owner' => $ownerId]
+);
+return $this->responses->json([
+    'id' => $session->uploadId(),
+    'offset' => $session->currentOffset(),
+    'chunkBytes' => $chunks->chunkBytes(),
+], 201);

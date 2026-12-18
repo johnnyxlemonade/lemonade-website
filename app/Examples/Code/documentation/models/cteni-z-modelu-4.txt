@@ -1,0 +1,5 @@
+$rows = $books->query()
+    ->where('published', 1)
+    ->orderBy('title')
+    ->orderBy('id')
+    ->getArray(20);

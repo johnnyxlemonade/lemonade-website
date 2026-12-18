@@ -1,0 +1,9 @@
+$rows = $database->table('books AS b')
+    ->select(['b.id', 'b.title', 'p.name'])
+    ->joinRaw(
+        'publishers AS p',
+        'p.id = b.publisher_id AND p.active = ?',
+        [1], 'LEFT'
+    )
+    ->where('b.published', 1)
+    ->getArray();

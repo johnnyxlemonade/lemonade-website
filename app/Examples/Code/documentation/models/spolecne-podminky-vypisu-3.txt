@@ -1,0 +1,2 @@
+$query = $books->query()->where('publisher_id', 7);
+$rows = $books->applyScope($query, 'published')->getArray();

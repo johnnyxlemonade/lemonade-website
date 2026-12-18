@@ -1,0 +1,7 @@
+module: meta
+config:
+  website_name: Lemonade Framework
+  charset: UTF-8
+  viewport: "width=device-width, initial-scale=1"
+  title_separator: " — "
+  rating: General

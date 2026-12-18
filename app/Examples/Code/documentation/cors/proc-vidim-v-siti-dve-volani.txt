@@ -1,0 +1,4 @@
+curl -i -X OPTIONS http://127.0.0.1:8000/api/knihy \
+  -H 'Origin: https://katalog.example.org' \
+  -H 'Access-Control-Request-Method: GET' \
+  -H 'Access-Control-Request-Headers: Authorization'

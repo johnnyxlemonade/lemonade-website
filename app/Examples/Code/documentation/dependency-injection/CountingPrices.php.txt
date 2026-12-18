@@ -1,0 +1,20 @@
+<?php
+namespace App\Services;
+
+final class CountingPrices implements PriceList
+{
+    private int $calls = 0;
+
+    public function __construct(private PriceList $inner) {}
+
+    public function amountInCents(string $sku): int
+    {
+        ++$this->calls;
+        return $this->inner->amountInCents($sku);
+    }
+
+    public function calls(): int
+    {
+        return $this->calls;
+    }
+}

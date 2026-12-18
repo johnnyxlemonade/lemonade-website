@@ -1,0 +1,10 @@
+app/
+  Config/         Konfigurace a routy
+  Controllers/    HTTP actions
+  Language/       Translations
+  Providers/      Service registrations
+  Views/          Pages, layouts and partials
+public/
+  index.php       Web entry point
+storage/          Cache, relace a logy
+vendor/           Composer dependencies

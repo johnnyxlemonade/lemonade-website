@@ -1,0 +1,6 @@
+$rows = [
+    ['source_id' => 'A-42', 'title' => 'City on the Elbe'],
+    ['source_id' => 'B-10', 'title' => 'Across the River'],
+];
+
+$ok = $database->table('books')->upsert($rows, ['title']);

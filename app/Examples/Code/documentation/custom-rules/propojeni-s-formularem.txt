@@ -1,0 +1,2 @@
+$container->get(\Lemonade\Framework\Validation\Rule\RuleRegistry::class)
+    ->addRule('slug', \App\Validation\SlugRule::class);

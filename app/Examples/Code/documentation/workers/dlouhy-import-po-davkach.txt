@@ -1,0 +1,4 @@
+foreach ($this->reader->batches(100) as $books) {
+    $this->lease->renew();
+    $this->importer->saveBatch($books);
+}

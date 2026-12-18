@@ -1,0 +1,1 @@
+function e(e,t){let n=Array.from({length:t},()=>document.createElement(`span`));return e.replaceChildren(...n),n}export{e as t};

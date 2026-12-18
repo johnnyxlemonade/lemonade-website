@@ -1,0 +1,3 @@
+$known = $books->exists(['source_id' => 'A-42']);
+$total = $books->countAll();
+$visible = $books->countWhere(['published' => 1]);

@@ -1,0 +1,2 @@
+$book = $books->firstOrCreate($key, $data);
+// City on the Elbe

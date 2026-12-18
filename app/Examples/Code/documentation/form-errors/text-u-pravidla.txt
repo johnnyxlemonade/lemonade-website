@@ -1,0 +1,5 @@
+$result = $validator
+    ->field('email', 'E-mail')
+        ->required('E-mail je povinný.')
+        ->email('Zadejte platný e-mail.')
+    ->validate($payload);

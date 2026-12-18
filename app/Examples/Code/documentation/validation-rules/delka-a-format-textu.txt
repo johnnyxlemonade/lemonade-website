@@ -1,0 +1,10 @@
+$result = $validator
+    ->field('title', 'Název')
+        ->required()
+        ->minLength(2)
+        ->maxLength(200)
+    ->field('code', 'Kód')
+        ->required()
+        ->exactLength(6)
+        ->regex('/^[A-Z]-[0-9]{4}$/D', 'Použijte tvar A-0042.')
+    ->validate($payload);

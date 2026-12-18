@@ -1,0 +1,7 @@
+<?php
+namespace App\Services;
+
+interface PriceList
+{
+    public function amountInCents(string $sku): int;
+}

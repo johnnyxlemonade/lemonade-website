@@ -1,0 +1,6 @@
+$router->localizedGroup(static function (Router $router): void {
+    $router->getNamed(
+        'articles', '/articles',
+        ControllerAction::for(ArticleController::class, 'index')
+    );
+});

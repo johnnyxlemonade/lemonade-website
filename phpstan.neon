@@ -1,0 +1,16 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    phpVersion: 80300
+    level: 8
+    paths:
+        - app
+        - tests
+    excludePaths:
+        analyse:
+            - app/Examples/Code
+    tmpDir: build/phpstan
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    checkUninitializedProperties: true

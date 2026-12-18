@@ -1,0 +1,6 @@
+$books->setActorId($editorId);
+try {
+    $ok = $books->update(42, ['title' => 'City on the Elbe']);
+} finally {
+    $books->setActorId(null);
+}

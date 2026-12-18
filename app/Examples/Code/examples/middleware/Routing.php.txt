@@ -1,0 +1,4 @@
+$router->getNamed(
+    'article.show', '/clanky/{id}',
+    ControllerAction::for(ArticleController::class, 'show')
+);

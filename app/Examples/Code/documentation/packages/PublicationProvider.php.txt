@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+
+namespace Demo\Publications;
+
+use Lemonade\Framework\Container\ContainerBuilderInterface;
+use Lemonade\Framework\Container\ContainerInterface;
+use Lemonade\Framework\Core\BootableServiceProviderInterface;
+use Lemonade\Framework\Core\ServiceProviderInterface;
+use Lemonade\Framework\View\ViewResourceRegistry;
+
+final class PublicationProvider implements
+    ServiceProviderInterface,
+    BootableServiceProviderInterface
+{
+    public function register(ContainerBuilderInterface $builder): void
+    {
+        $builder->singleton(
+            CitationFormatter::class,
+            CitationFormatter::class
+        );
+    }
+
+    public function boot(ContainerInterface $container): void
+    {
+        $container->get(ViewResourceRegistry::class)->register(
+            'publications',
+            __DIR__ . '/../views'
+        );
+    }
+}

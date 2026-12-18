@@ -1,0 +1,270 @@
+@use "sass:map";
+
+// Zdrojové palety. Komponenty používají níže uvedené barevné role přes CSS custom properties.
+$light-paper: #fff;
+$light-ink: #10121c;
+$light-primary: #2348f7;
+$light-primary-hover: #1a35ca;
+$light-link: #1f3fda;
+$light-link-hover: #0b219d;
+$light-body: #30384c;
+$light-secondary: #444d62;
+$light-muted: #515c72;
+$light-quiet: #667085;
+$light-surface: #f2f4fa;
+$light-divider: #e0e3ed;
+$light-field-border: #8992aa;
+$light-separator: #9099b0;
+$light-focus: #547fff;
+$light-hover: #858bb924;
+$light-scrollbar: #d4d8e4;
+$light-diagram-line: #b8c0d0;
+
+$dark-paper: #111522;
+$dark-ink: #f5f7ff;
+$dark-primary: #789aff;
+$dark-primary-hover: #95a7ff;
+$dark-link: #92acff;
+$dark-link-hover: #bdcaff;
+$dark-body: #d2d7e4;
+$dark-secondary: #c5cbda;
+$dark-muted: #bac2d5;
+$dark-quiet: #9da8bf;
+$dark-surface: #181d2b;
+$dark-divider: #343949;
+$dark-field-border: #7d89a4;
+$dark-separator: #7a869f;
+$dark-focus: #95a7ff;
+$dark-hover: #95a7ff24;
+$dark-scrollbar: #606e89;
+$dark-diagram-line: #56627a;
+
+// Tmavé plochy, patička a zvýraznění syntaxe
+$light-night: #111522;
+$dark-night: #0c101b;
+$inverse-value: #f5f7ff;
+$inverse-body-value: #d2d7e4;
+$inverse-muted-value: #bac2d5;
+$inverse-label-value: #b1bad3;
+$inverse-border-value: #343949;
+$inverse-accent-value: #789aff;
+$inverse-focus-value: #95a7ff;
+$inverse-scrollbar-value: #606e89;
+$light-inline-code: #2548bf;
+$dark-inline-code: #98b1ff;
+$code-keyword-value: #adadff;
+$code-variable-value: #98cdff;
+$code-string-value: #a7e6cc;
+
+$paper: var(--lf-paper);
+$ink: var(--lf-ink);
+$primary: var(--lf-primary);
+$primary-hover: var(--lf-primary-hover);
+$link: var(--lf-link);
+$link-hover: var(--lf-link-hover);
+$body: var(--lf-body);
+$secondary: var(--lf-secondary);
+$muted: var(--lf-muted);
+$quiet: var(--lf-quiet);
+$surface: var(--lf-surface);
+$divider: var(--lf-divider);
+$field-border: var(--lf-field-border);
+$separator: var(--lf-separator);
+$focus: var(--lf-focus);
+$hover: var(--lf-hover);
+$scrollbar: var(--lf-scrollbar);
+$diagram-line: var(--lf-diagram-line);
+$night: var(--lf-night);
+$inverse: var(--lf-inverse);
+$inverse-body: var(--lf-inverse-body);
+$inverse-muted: var(--lf-inverse-muted);
+$inverse-label: var(--lf-inverse-label);
+$inverse-border: var(--lf-inverse-border);
+$inverse-accent: var(--lf-inverse-accent);
+$inverse-focus: var(--lf-inverse-focus);
+$inverse-scrollbar: var(--lf-inverse-scrollbar);
+$inline-code: var(--lf-inline-code);
+$code-keyword: var(--lf-code-keyword);
+$code-variable: var(--lf-code-variable);
+$code-string: var(--lf-code-string);
+
+// Klíče odpovídají px při výchozích 16 px. Výstup respektuje velikost písma prohlížeče.
+$unit: .25rem;
+$spaces: (
+  0: 0, 2: $unit * .5, 4: $unit, 6: $unit * 1.5,
+  8: $unit * 2, 10: $unit * 2.5, 12: $unit * 3, 14: $unit * 3.5,
+  16: $unit * 4, 18: $unit * 4.5, 20: $unit * 5, 24: $unit * 6,
+  28: $unit * 7, 32: $unit * 8, 36: $unit * 9, 40: $unit * 10,
+  44: $unit * 11, 48: $unit * 12, 52: $unit * 13, 56: $unit * 14,
+  60: $unit * 15, 64: $unit * 16, 72: $unit * 18, 88: $unit * 22,
+  112: $unit * 28, 116: $unit * 29
+);
+
+@function space($key) {
+  @if not map.has-key($spaces, $key) {
+    @error "Neznámý rozestup #{$key}. Použijte hodnotu z $spaces.";
+  }
+  @return map.get($spaces, $key);
+}
+
+// Bootstrap 5 zachovává význam p-3, gap-4, gy-5 atd.
+$spacers: (0: 0, 1: space(4), 2: space(8), 3: space(16), 4: space(24), 5: space(48));
+$gutter: space(24);
+$breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+$containers: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px);
+$container-wide: 90%;
+$container-narrow: 92%;
+$container-ultrawide: 90rem;
+$viewport-min: 320px;
+$viewport-scale-start: 160em;
+$compact-breakpoints: (choices: 481px, actions: 381px, legal: 366px, tiny: 351px, footer: 1300px);
+
+// Rytmus stránky
+$section-space: clamp(space(64), 6.8vw, space(116));
+$hero-top: clamp(space(44), 4vw, space(88));
+$hero-bottom: clamp(space(56), 5.4vw, space(112));
+$trail-bottom: clamp(space(36), 3.55vw, space(60));
+$page-head-gap: clamp(space(40), 4vw, space(72));
+$article-heading-gap: space(52);
+$article-block-gap: space(24);
+$catalog-gap: space(60);
+$catalog-gap-mobile: space(40);
+$header-space: space(20);
+$header-space-mobile: space(12);
+$nav-link-space: space(28);
+$footer-padding: space(52) space(40);
+$footer-padding-mobile: space(40) space(32);
+$search-padding: space(12);
+$search-gap: space(12);
+$hero-padding-mobile: space(16) space(40);
+$article-heading-gap-mobile: space(40);
+$article-bottom: space(60);
+$article-nav-inset: space(24);
+$catalog-padding: space(20);
+$nav-gap: clamp(space(2), .8vw, space(16));
+$nav-inset: 1.2vw;
+$tabs-gap: clamp(space(20), 2.4vw, space(44));
+$snippet-padding: clamp(space(16), 2vw, space(28));
+$footer-links-gap: clamp(space(16), 1.56vw, space(32));
+$footer-meta-gap: clamp(space(16), 1.65vw, space(40));
+$profile-padding: clamp(space(32), 4vw, space(64));
+$profile-space: clamp(space(40), 4.8vw, space(88));
+$example-space: clamp(space(10), 1.8vw, space(32));
+$runtime-padding: clamp(space(44), 5vw, space(72));
+
+// Písmo a typografické role
+$font-body: Sans, Arial, sans-serif;
+$font-heading: Grotesk, Sans, sans-serif;
+$font-code: Mono, monospace;
+$regular: 400;
+$bold: 700;
+$size-small: .875rem;
+$size-label: .9375rem;
+$size-body: 1rem;
+$size-detail: 1.0625rem;
+$size-prose: 1.125rem;
+$size-item: 1.25rem;
+$size-subtitle: 1.375rem;
+$size-brand: 1.625rem;
+$size-heading-small: 1.875rem;
+$size-hero: clamp(4.5rem, 7.6vw, 7.35rem);
+$size-hero-tablet: 8.6vw;
+$size-hero-mobile: clamp(3rem, 15.2vw, 5.7rem);
+$size-page: clamp(2.625rem, 6.2vw, 5.6rem);
+$size-page-mobile: clamp(2.125rem, 10vw, 3.8rem);
+$size-article: clamp(2.55rem, 4.7vw, 4.65rem);
+$size-section: clamp(2.2rem, 4vw, 4.4rem);
+$size-section-inner: clamp(1.6875rem, 2.35vw, 2.25rem);
+$size-catalog: clamp(1.6875rem, 2.4vw, 2.2rem);
+$size-package: clamp(1.4375rem, 2vw, 1.875rem);
+$size-intro: clamp($size-prose, 1.45vw, 1.4375rem);
+$size-lead: clamp(1.1875rem, 1.57vw, $size-subtitle);
+$size-profile-lead: clamp($size-item, 1.75vw, $size-brand);
+$size-profile-heading: clamp(2rem, 3.35vw, 3.6rem);
+$size-email: clamp(1.6rem, 2.7vw, 2.625rem);
+$size-email-mobile: clamp($size-body, 5vw, 2.35rem);
+$size-picker: clamp($size-item, 1.65vw, 1.6875rem);
+$size-code: clamp($size-small, 1.09vw, 1.025rem);
+$size-inline-code: .94em;
+$size-divider: .9em;
+$leading-hero: .96;
+$leading-title: 1.06;
+$leading-heading: 1.18;
+$leading-item: 1.35;
+$leading-compact: 1.45;
+$leading-intro: 1.5;
+$leading-body: 1.55;
+$leading-detail: 1.6;
+$leading-prose: 1.725;
+$tracking-body: -.014em;
+$tracking-intro: -.025em;
+$tracking-item: -.03em;
+$tracking-subtitle: -.04em;
+$tracking-heading: -.05em;
+$tracking-brand: -.06em;
+$tracking-title: -.066em;
+
+// Rozměry komponent a délky řádků
+$measure-hero: 24em;
+$measure-hero-mobile: 29em;
+$measure-note: 21em;
+$measure-note-tablet: 36em;
+$measure-article: 43em;
+$measure-intro: 40em;
+$measure-profile: 34em;
+$measure-profile-lead: 27em;
+$measure-profile-heading: 13em;
+$measure-contact: 22em;
+$sidebar-offset: space(32);
+$preview-height: 24rem;
+$preview-height-mobile: 19rem;
+$issue-select-width: 17rem;
+$map-width: 28.75rem;
+$catalog-label: 34%;
+$art-mobile: min(65vw, 16.25rem);
+$town-width: 34rem;
+$mark-width: 29rem;
+$mark-tablet: 20rem;
+$mark-mobile: 67%;
+$brand-icon: 2.125rem;
+$footer-icon: 2.25rem;
+$footer-icon-small: 1.875rem;
+$icon: 1.3125rem;
+$icon-small: 1.125rem;
+$icon-large: 1.4375rem;
+$copy-size: 2.5rem;
+$copy-offset-front: 2px;
+$copy-offset-back: -3px;
+$copy-sheet-width: .8125rem;
+$copy-sheet-height: 1rem;
+$target-height: 2.75rem;
+$chevron: .5rem;
+$button-radius: .25rem;
+$button-x: space(24);
+$button-y: space(14);
+$button-x-compact: space(16);
+$button-y-compact: space(12);
+$radius-sm: .125rem;
+$rule: 1px;
+$rule-active: 2px;
+$rule-nav: 3px;
+$icon-stroke: 1.5px;
+$focus-offset: 5px;
+$underline-offset: .28em;
+$diagram-stroke: 1.8;
+$diagram-active: 3;
+$motion-fast-duration: 180ms;
+$motion-fast: $motion-fast-duration ease;
+
+// Obsah a ukázky na stránce Funkce
+$feature-index-height: 65dvh;
+$feature-select-width: 8rem;
+$feature-track: space(14);
+$feature-gap: space(2);
+$feature-section-gap: clamp(space(44), 4.5vw, space(72));
+
+// Příručka
+$manual-title: clamp(2.2rem, 3.6vw, 3.65rem);
+$manual-heading: clamp(1.625rem, 2.15vw, 2rem);
+$manual-nav-gap: space(14);
+$manual-nav-height: calc(100dvh - 2 * #{$sidebar-offset});

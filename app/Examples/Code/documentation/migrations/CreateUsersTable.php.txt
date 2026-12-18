@@ -1,0 +1,20 @@
+namespace App\Database\Migrations;
+
+use Lemonade\Framework\Database\Migration\MigrationInterface;
+use Lemonade\Framework\Database\Schema\Schema;
+
+final class CreateUsersTable implements MigrationInterface
+{
+    public static function identifier(): string
+    {
+        return '20260908090000_create_users';
+    }
+
+    public function up(Schema $schema): void
+    {
+        $schema->create('users', static function ($table): void {
+            $table->id();
+            $table->string('email', 191)->unique();
+        });
+    }
+}

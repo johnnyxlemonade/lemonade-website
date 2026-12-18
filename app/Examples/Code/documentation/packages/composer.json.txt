@@ -1,0 +1,10 @@
+{
+    "name": "demo/publications",
+    "type": "library",
+    "require": {
+        "johnnyxlemonade/framework": "^1.0"
+    },
+    "autoload": {
+        "psr-4": { "Demo\\Publications\\": "src/" }
+    }
+}

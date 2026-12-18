@@ -1,0 +1,1 @@
+$ok = $books->update(42, ['title' => 'City on the Elbe']);

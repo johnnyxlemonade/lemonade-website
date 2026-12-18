@@ -1,0 +1,1 @@
+function e(e){return document.getElementById(e)}export{e as t};

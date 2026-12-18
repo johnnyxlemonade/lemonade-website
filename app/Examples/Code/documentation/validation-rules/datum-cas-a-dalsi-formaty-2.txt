@@ -1,0 +1,4 @@
+$result = $validator
+    ->field('starts_at', 'Start')
+        ->required()->hour('24H')
+    ->validate($payload);

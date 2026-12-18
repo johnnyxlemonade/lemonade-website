@@ -1,0 +1,12 @@
+use Lemonade\Framework\Image\Value\ImageBackground;
+use Lemonade\Framework\Image\Value\ImageDimensions;
+use Lemonade\Framework\Image\Value\ImageFormat;
+use Lemonade\Framework\Image\Value\ImageQuality;
+use Lemonade\Framework\Image\Value\ImageVariantDefinition;
+
+$registry->register('card', new ImageVariantDefinition(
+    new ImageDimensions(320, 180),
+    ImageFormat::Webp,
+    ImageQuality::fromInt(82),
+    ImageBackground::color('#ffffff'),
+));

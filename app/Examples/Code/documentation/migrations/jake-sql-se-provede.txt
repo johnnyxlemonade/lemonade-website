@@ -1,0 +1,6 @@
+$sql = $schema->compileCreateStatements('books', static function ($table): void {
+    $table->id();
+    $table->string('source_id', 64)->unique();
+    $table->string('title', 200);
+    $table->timestamps();
+});

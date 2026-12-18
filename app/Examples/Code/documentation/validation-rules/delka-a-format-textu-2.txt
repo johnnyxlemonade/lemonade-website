@@ -1,0 +1,10 @@
+$result = $validator
+    ->field('title', 'Title')
+        ->required()
+        ->minLength(2)
+        ->maxLength(200)
+    ->field('code', 'Code')
+        ->required()
+        ->exactLength(6)
+        ->regex('/^[A-Z]-[0-9]{4}$/D', 'Use the format A-0042.')
+    ->validate($payload);

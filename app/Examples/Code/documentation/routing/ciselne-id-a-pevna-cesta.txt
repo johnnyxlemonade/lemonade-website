@@ -1,0 +1,6 @@
+$router->getNamed(
+    'article.show', '/clanky/{id}',
+    ControllerAction::for(ArticleController::class, 'detail')
+)->constrainParameterUsing(
+    'id', static fn(string $id): bool => ctype_digit($id)
+);

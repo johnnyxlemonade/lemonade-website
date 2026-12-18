@@ -1,0 +1,2 @@
+$locale = $session->get('catalog.locale', 'cs');
+$notice = $flash->pull('notice');

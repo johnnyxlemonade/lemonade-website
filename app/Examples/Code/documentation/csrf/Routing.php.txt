@@ -1,0 +1,8 @@
+$router->getNamed(
+    'signup.form', '/odber',
+    ControllerAction::for(SignupController::class, 'form')
+);
+$router->postNamed(
+    'signup.check', '/odber',
+    ControllerAction::for(SignupController::class, 'check')
+)->middleware(\Lemonade\Framework\Security\Csrf\CsrfMiddleware::class);

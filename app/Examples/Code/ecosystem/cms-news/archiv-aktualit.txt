@@ -1,0 +1,14 @@
+$page = $news->collection(
+    locale: $locale,
+    page: $pageNumber,
+    perPage: 12,
+    tag: $tag,
+    search: $query,
+    publishedAt: ['from' => '2026-01-01', 'to' => '2026-12-31'],
+    sortBy: 'publishedAt',
+    sortDirection: 'desc',
+);
+
+$links = $page->getPagination('/aktuality', query: [
+    'tag' => $tag, 'q' => $query,
+]);

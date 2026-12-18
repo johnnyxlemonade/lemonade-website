@@ -1,0 +1,4 @@
+<?php
+$url = $this->localizedUrl('books.detail', ['id' => $book['id']], 'en');
+?>
+<a href="<?= e($url) ?>" hreflang="en" lang="en">English</a>

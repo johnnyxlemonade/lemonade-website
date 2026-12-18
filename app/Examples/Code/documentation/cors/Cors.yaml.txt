@@ -1,0 +1,7 @@
+module: cors
+config:
+  enabled: true
+  allowed_origins: ['https://katalog.example.org']
+  allowed_methods: ['GET']
+  allowed_headers: ['Authorization']
+  allow_credentials: false

@@ -1,0 +1,192 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.profile .introtext {
+  max-width: t.$measure-profile-lead;
+  margin-block: t.space(24) t.space(18);
+  font-size: t.$size-profile-lead;
+  color: t.$ink;
+  line-height: t.$leading-compact;
+  letter-spacing: t.$tracking-intro;
+}
+
+.profile-top .prose > p:not(.introtext) {
+  max-width: t.$measure-profile;
+}
+
+.profile .drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.profile .monogram {
+  max-width: t.$mark-width;
+}
+
+.profile-row {
+  position: relative;
+  padding-top: t.$profile-padding;
+  margin-top: t.$profile-space;
+}
+
+.profile-row:before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(.5 * var(--bs-gutter-x)) auto;
+  width: auto;
+  border-top: t.$rule solid t.$divider;
+}
+
+.profile-row h2 {
+  font-size: t.$size-profile-heading;
+  margin: 0;
+  max-width: t.$measure-profile-heading;
+}
+
+.profile-row .prose > a, .issue-links a, .source-links a {
+  font-size: t.$size-detail;
+  font-weight: t.$bold;
+}
+
+.source-links, .issue-links {
+  gap: t.space(16) t.space(32);
+  margin-top: t.space(28);
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.source-links a + a {
+  color: t.$secondary;
+  font-weight: t.$regular;
+}
+
+.about .introtext a {
+  white-space: nowrap;
+}
+
+.contact .introtext {
+  max-width: t.$measure-contact;
+}
+
+.contact address {
+  font-size: t.$size-detail;
+  margin: t.space(32) 0 0;
+  color: t.$muted;
+  line-height: t.$leading-detail;
+}
+
+.contact address a {
+  color: t.$ink;
+  font-weight: t.$bold;
+  text-decoration: none;
+}
+
+.address a {
+  font-weight: t.$bold;
+  font-size: t.$size-email;
+  line-height: t.$leading-heading;
+  font-family: t.$font-heading;
+  letter-spacing: t.$tracking-heading;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.address a:hover, .contact address a:hover {
+  text-decoration: underline;
+}
+
+.address .copy {
+  color: t.$secondary;
+}
+
+.issue-links .form-select {
+  border: 0;
+  border-bottom: t.$rule solid t.$field-border;
+  border-radius: 0;
+  width: t.$issue-select-width;
+  max-width: 100%;
+  padding: t.space(10) t.space(32) t.space(10) 0;
+  background-position: right t.space(4) center;
+  font-weight: t.$bold;
+  font-size: t.$size-prose;
+}
+
+@include media.down(lg) {
+  .profile .town {
+    max-width: t.$town-width;
+  }
+
+  .profile .monogram {
+    max-width: t.$mark-tablet;
+  }
+
+  .profile-row {
+    padding-top: t.space(20);
+    margin-top: t.space(32);
+  }
+
+  .profile-top .prose > p:not(.introtext) {
+    max-width: t.$measure-article;
+  }
+
+  .profile-row h2 {
+    max-width: none;
+  }
+
+  .profile-row h2 br {
+    display: none;
+  }
+
+  .address a {
+    font-size: t.$size-email-mobile;
+  }
+
+  .source-links, .issue-links {
+    margin-top: t.space(20);
+  }
+}
+
+@include media.down(sm) {
+  .profile .introtext {
+    margin-top: t.space(16);
+    font-size: t.$size-prose;
+  }
+
+  .profile .monogram {
+    width: t.$mark-mobile;
+  }
+
+  .contact address {
+    margin-top: t.space(16);
+  }
+
+  .profile-row h2 {
+    font-size: t.$size-heading-small;
+  }
+
+  .issue-links .form-select {
+    width: 100%;
+  }
+}
+
+.profile .author-signoff {
+  font: t.$bold t.$size-item t.$font-heading;
+  line-height: t.$leading-heading;
+  margin: t.space(32) 0 0;
+  letter-spacing: t.$tracking-item;
+  color: t.$ink;
+}
+
+.missing {
+  .find {max-width: t.$measure-profile-lead; margin-top: t.space(32);}
+  .drawing {max-width: t.$mark-width;}
+  .profile-top:has(#short-index[hidden]) {
+    > div:last-child {display: none;}
+  }
+  .manual-list {margin-top: t.space(24);}
+}

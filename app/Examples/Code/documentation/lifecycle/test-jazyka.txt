@@ -1,0 +1,4 @@
+404 en /en/out-of-print
+404 cs /enough
+404 cs /missing?next=/en/
+404 en /en/out-of-print

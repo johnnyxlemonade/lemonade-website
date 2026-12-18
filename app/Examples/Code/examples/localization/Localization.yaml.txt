@@ -1,0 +1,7 @@
+module: localization
+config:
+  default_locale: cs
+  fallback_locale: cs
+  supported_locales: [cs, en]
+  url:
+    enabled: true

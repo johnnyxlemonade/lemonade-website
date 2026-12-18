@@ -1,0 +1,14 @@
+$page = $records->collection(
+    typeCode: 'publication',
+    locale: $locale,
+    page: 1,
+    perPage: 12,
+    search: $query,
+    searchFields: ['annotation'],
+    searchRelations: ['authors'],
+    ranges: ['year' => ['from' => '2020', 'to' => '2025']],
+    sortBy: 'year',
+    sortDirection: 'desc',
+);
+
+$links = $page->getPagination('/publikace', query: ['q' => $query]);

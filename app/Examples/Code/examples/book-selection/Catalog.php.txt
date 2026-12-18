@@ -1,0 +1,2 @@
+$ids = [];
+$rows = $published->whereIn('id', $ids)->getArray();

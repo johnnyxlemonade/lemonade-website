@@ -1,0 +1,1 @@
+composer require johnnyxlemonade/admin-cms-content-types:^1.2

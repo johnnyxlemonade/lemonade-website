@@ -1,0 +1,9 @@
+<ol>
+<?php foreach ($trail->items() as $item): ?>
+    <?php if ($item->url() === null): ?>
+        <li aria-current="page"><?= e($item->label()) ?></li>
+    <?php else: ?>
+        <li><a href="<?= e($item->url()) ?>"><?= e($item->label()) ?></a></li>
+    <?php endif ?>
+<?php endforeach ?>
+</ol>

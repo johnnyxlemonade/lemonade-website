@@ -1,0 +1,5 @@
+$router->getNamed(
+    'article.category',
+    '/rubrika/{category}',
+    ControllerAction::for(ArticleController::class, 'category')
+)->constrainParameter('category', ['novinky', 'navody']);

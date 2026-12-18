@@ -1,0 +1,7 @@
+module: events
+config:
+  listeners:
+    App\Event\InvoicePaid:
+      - listener: App\Listener\SendInvoiceReceipt
+        method: __invoke
+        priority: 0

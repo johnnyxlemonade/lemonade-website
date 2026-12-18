@@ -1,0 +1,24 @@
+<?php
+namespace App\Queue;
+
+use App\Message\SendInvoice;
+use Lemonade\Framework\Queue\MessageCodecInterface;
+
+final class SendInvoiceCodec implements MessageCodecInterface
+{
+    public function encode(object $message): array
+    {
+        if (!$message instanceof SendInvoice) {
+            throw new \InvalidArgumentException();
+        }
+        return ['id' => $message->id];
+    }
+
+    public function decode(array $payload): SendInvoice
+    {
+        if (!is_int($payload['id'] ?? null)) {
+            throw new \UnexpectedValueException();
+        }
+        return new SendInvoice($payload['id']);
+    }
+}

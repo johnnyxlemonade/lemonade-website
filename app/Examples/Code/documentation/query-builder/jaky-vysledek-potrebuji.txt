@@ -1,0 +1,2 @@
+$book = $query->where('id', 42)->first();
+// Pole s knihou, nebo null.

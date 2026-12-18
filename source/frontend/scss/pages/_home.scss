@@ -1,0 +1,295 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.hero {
+  padding-block: t.$hero-top t.$hero-bottom;
+}
+
+h1 {
+  font-size: t.$size-hero;
+  line-height: t.$leading-hero;
+  letter-spacing: t.$tracking-title;
+  margin: 0 0 0 t.$tracking-heading;
+}
+
+.intro p {
+  font-size: t.$size-intro;
+  margin-block: t.space(32);
+  color: t.$secondary;
+  max-width: t.$measure-hero;
+  line-height: t.$leading-body;
+}
+
+.actions {
+  gap: t.space(20) t.space(32);
+  font-weight: t.$bold;
+}
+
+.actions > a:not(.btn) {
+  color: inherit;
+}
+
+.art img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.install {
+  border-top: t.$rule solid t.$divider;
+  padding-block: t.space(20);
+  gap: t.space(8) t.space(32);
+}
+
+.install code {
+  font-size: t.$size-label;
+  overflow-wrap: anywhere;
+}
+
+.install code:before {
+  content: '$ ';
+  color: t.$primary;
+}
+
+.install span {
+  color: t.$secondary;
+  font-size: t.$size-label;
+  font-family: t.$font-code;
+}
+
+#priklad {
+  background: t.$night;
+  color: t.$inverse;
+}
+
+#priklad a {
+  color: inherit;
+}
+
+.story p:first-of-type {
+  font-size: t.$size-detail;
+  line-height: t.$leading-detail;
+  font-family: t.$font-code;
+  color: t.$code-variable;
+}
+
+#note {
+  max-width: t.$measure-note;
+  color: t.$inverse-body;
+  font-size: t.$size-prose;
+  margin: t.space(20) t.space(16) t.space(40) 0;
+}
+
+.choices {
+  gap: 0 t.$tabs-gap;
+  border-bottom: t.$rule solid t.$inverse-border;
+}
+
+.choices button, #responses button {
+  color: t.$inverse-label;
+  padding: t.space(10) 0 t.space(14);
+  border-bottom: t.$rule-active solid transparent;
+}
+
+.choices button[aria-pressed=true], #responses button[aria-pressed=true] {
+  color: t.$inverse;
+  border-color: t.$inverse-accent;
+}
+
+.choices button:hover, #responses button:hover {
+  color: t.$inverse;
+}
+
+#responses button {
+  margin: 0 t.space(24) t.space(16) 0;
+}
+
+.head {
+  margin-bottom: t.space(40);
+}
+
+.head h2 {
+  margin-bottom: 0;
+}
+
+.head label svg {
+  width: t.$icon-large;
+  height: t.$icon-large;
+}
+
+.head label {
+  display: flex;
+  gap: t.$search-gap;
+  border-bottom: t.$rule solid t.$field-border;
+  padding: t.$search-padding 0;
+  align-items: center;
+  max-width: 100%;
+}
+
+#chapters {
+  margin-bottom: t.space(40);
+}
+
+.docrow {
+  padding-block: t.space(24);
+  border-bottom: t.$rule solid t.$divider;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.space(10) t.space(28);
+}
+
+.links a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.links a:hover {
+  color: t.$primary;
+  text-decoration: underline;
+}
+
+.front #balicky {
+  background: t.$surface;
+}
+
+@include media.down(xl) {
+  .hero .actions {
+    gap: t.space(16) t.space(20);
+  }
+
+  .btn-primary {
+    padding: t.$button-y-compact t.$button-x-compact;
+  }
+}
+
+@include media.down(lg) {
+  h1 {
+    font-size: t.$size-hero-tablet;
+  }
+
+  .intro p {
+    font-size: t.$size-detail;
+    margin-block: t.space(20);
+  }
+
+  .actions a {
+    font-size: t.$size-label;
+  }
+
+  .install span {
+    font-size: t.$size-small;
+  }
+
+  #note {
+    max-width: t.$measure-note-tablet;
+    margin: t.space(12) 0 t.space(20);
+  }
+
+  .install code {
+    font-size: t.$size-small;
+  }
+
+  #priklad .col-lg-7 {
+    margin-top: t.space(32);
+  }
+}
+
+@include media.down(md) {
+  .art {
+    order: -1;
+  }
+
+  .art img {
+    width: t.$art-mobile;
+    margin: 0 auto t.space(24);
+  }
+
+  .hero {
+    padding-block: t.$hero-padding-mobile;
+  }
+
+  h1 {
+    font-size: t.$size-hero-mobile;
+  }
+
+  .intro p {
+    max-width: t.$measure-hero-mobile;
+  }
+
+  .actions a {
+    font-size: t.$size-label;
+  }
+
+  .install {
+    padding-block: t.space(16);
+  }
+
+  .install > div {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .install code {
+    font-size: t.$size-small;
+  }
+
+  .install span {
+    font-family: t.$font-body;
+    font-size: t.$size-label;
+  }
+
+  .choices {
+    gap: t.space(4) t.space(18);
+  }
+
+  .choices button {
+    font-size: t.$size-label;
+    padding-block: t.space(10);
+  }
+
+  pre {
+    padding-bottom: t.space(18);
+  }
+
+  .head label {
+    width: 100%;
+  }
+
+  .head input {
+    width: 100%;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: start;
+    gap: t.space(14);
+  }
+}
+
+@include media.down(actions) {
+  .hero .actions {
+    gap: t.space(18);
+  }
+}
+
+@include media.down(choices) {
+  .choices {
+    column-gap: 0;
+    justify-content: space-between;
+  }
+
+  .choices button {
+    font-size: t.$size-small;
+    letter-spacing: t.$tracking-item;
+  }
+}
+
+@include media.down(tiny) {
+  .choices {
+    column-gap: t.space(12);
+    justify-content: flex-start;
+  }
+}

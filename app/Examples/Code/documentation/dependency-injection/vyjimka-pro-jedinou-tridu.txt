@@ -1,0 +1,3 @@
+$builder->when(CatalogExport::class)
+    ->needs(PriceList::class)
+    ->give(SupplierPrices::class);

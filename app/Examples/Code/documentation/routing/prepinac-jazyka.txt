@@ -1,0 +1,7 @@
+use Lemonade\Framework\Routing\RouteRequestAttributes;
+
+$match = $request->getAttribute(RouteRequestAttributes::MATCH);
+[$lang, $id] = explode('.', $match->name(), 2);
+
+$other = $lang === 'cs' ? 'en' : 'cs';
+return $urls->route("$other.$id");

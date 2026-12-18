@@ -1,0 +1,5 @@
+$attachment = [
+    'path' => $file->storedRelativePath(),
+    'mime' => $file->mimeType(),
+    'bytes' => $file->sizeBytes(),
+];

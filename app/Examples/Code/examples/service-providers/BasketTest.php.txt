@@ -1,0 +1,6 @@
+$prices = new class implements PriceList {
+    public function amountInCents(string $sku): int {
+        return 1250;
+    }
+};
+$total = (new Basket($prices))->subtotal('A-42', 3);

@@ -1,0 +1,8 @@
+module: database
+config:
+  default: default
+  connections:
+    default:
+      driver: pdo
+      dialect: sqlite
+      dsn: sqlite:/absolute/path/database.sqlite

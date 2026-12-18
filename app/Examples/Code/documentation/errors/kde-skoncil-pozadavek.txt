@@ -1,0 +1,5 @@
+$book = $books->find($id);
+if ($book === null) {
+    return $responses->json(['error' => 'Kniha nebyla nalezena.'], 404);
+}
+return $responses->json(['data' => $book]);

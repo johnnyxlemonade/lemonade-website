@@ -1,0 +1,8 @@
+module: upload
+config:
+  files:
+    publication:
+      target_directory: documents
+      max_bytes: 64MB
+      allowed_extensions:
+        - pdf

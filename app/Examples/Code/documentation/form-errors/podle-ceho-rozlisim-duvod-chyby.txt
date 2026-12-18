@@ -1,0 +1,7 @@
+use Lemonade\Framework\Validation\ValidationRuleName;
+
+if ($result->failedOnlyOnRule('email', ValidationRuleName::EMAIL)) {
+    $invalidAddress = $result->getValueIfFailedOnlyOnRule(
+        'email', ValidationRuleName::EMAIL
+    );
+}

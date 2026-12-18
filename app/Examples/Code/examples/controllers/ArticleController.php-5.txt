@@ -1,0 +1,25 @@
+<?php
+namespace App\Controllers;
+
+use App\Services\Articles;
+use Lemonade\Framework\Http\Response\Responses;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class ArticleController
+{
+    public function __construct(
+        private Articles $articles,
+        private Responses $responses
+    ) {}
+
+    public function show(int $id): ResponseInterface
+    {
+        $item = $this->articles->find($id);
+        if ($item === null) {
+            return $this->responses->json(
+                ['error' => 'Not found'], 404
+            );
+        }
+        return $this->responses->json(['data' => $item]);
+    }
+}

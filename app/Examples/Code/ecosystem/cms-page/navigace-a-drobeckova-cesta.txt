@@ -1,0 +1,13 @@
+$page = $pages->record($route->getEntityId(), $locale);
+if ($page === null) {
+    return null;
+}
+
+return [
+    'page' => $page,
+    'ancestors' => $pages->ancestors($page, $locale),
+    'children' => $pages->children($page->getId(), $locale),
+    'languages' => $pages->languageAlternativeUrls(
+        $page->getId(), $locale
+    ),
+];

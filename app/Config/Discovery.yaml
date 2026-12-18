@@ -1,0 +1,20 @@
+module: discovery
+config:
+  robots:
+    enabled: true
+    route: /robots.txt
+    header:
+      enabled: false
+    rules:
+      '*':
+        allow:
+          - /
+    sitemaps:
+      - /sitemap.xml
+      - /en/sitemap.xml
+  sitemap:
+    enabled: false
+    cli_output: false
+    deduplicate: true
+    providers:
+      - App\Discovery\SiteSitemapProvider

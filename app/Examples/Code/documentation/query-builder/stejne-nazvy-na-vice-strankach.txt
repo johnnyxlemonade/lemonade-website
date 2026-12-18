@@ -1,0 +1,8 @@
+$page = 2;
+$size = 20;
+$total = $query->countAllResults();
+$rows = $query->select(['id', 'title'])
+    ->orderBy('title')
+    ->orderBy('id')
+    ->limit($size, ($page - 1) * $size)
+    ->getArray();

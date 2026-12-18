@@ -1,0 +1,10 @@
+$payload['current'] = $accountEmail;
+
+$result = $validator
+    ->field('email', 'New email address')
+        ->required()->email()
+        ->differs('current', 'You entered your current email address.')
+    ->field('confirm', 'Zopakujte e-mail')
+        ->required()
+        ->matches('email', 'The email addresses do not match.')
+    ->validate($payload);

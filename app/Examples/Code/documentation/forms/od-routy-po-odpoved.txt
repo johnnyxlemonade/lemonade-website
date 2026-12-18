@@ -1,0 +1,15 @@
+public function check(ServerRequestInterface $request): ResponseInterface
+{
+    $body = $request->getParsedBody();
+    $result = $this->validator->field('email', 'E-mail')
+        ->required()
+        ->email()
+        ->maxLength(150)
+        ->validate(is_array($body) ? $body : []);
+
+    if (!$result->isValid()) {
+        return $this->responses->json(['errors' => $result->errors()], 422);
+    }
+
+    return $this->responses->json(['valid' => true]);
+}

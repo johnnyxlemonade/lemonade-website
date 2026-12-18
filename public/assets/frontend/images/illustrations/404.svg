@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 460">
+<defs>
+  <pattern id="top" patternUnits="userSpaceOnUse" width="4.6" height="4.6"><path d="M1 0V5" stroke="#1c41ee" stroke-width="1.45"/></pattern>
+  <pattern id="edge" patternUnits="userSpaceOnUse" width="5.6" height="5.6"><path d="M0 1H6" stroke="#214af8" stroke-width="1.3"/></pattern>
+  <path id="mark" d="M-5 0H5M0 -5V5" stroke="#4360db" stroke-width="1.3"/>
+  <g id="four" stroke="#2149fa" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M0 124L-42 89 30 -35H86L128 0 81 96H150L192 131V168H128V210H78L36 175V133H-42V89Z" fill="#f7f9ff"/>
+    <path d="M0 124L-42 89 30 -35 72 0ZM0 168L-42 133V89L0 124ZM78 210L36 175V133H78Z" fill="url(#edge)"/>
+    <path d="M72 0L30 -35H86L128 0ZM128 131V96H150L192 131Z" fill="url(#top)"/>
+    <path d="M0 124L72 0H128V131H192V168H128V210H78V168H0ZM78 131V65L41 131Z" fill-rule="evenodd" fill="#244aff"/>
+    <path d="M41 131L78 65V131Z" fill="url(#edge)"/>
+  </g>
+</defs>
+<g transform="translate(113 211) skewY(-18) scale(.88)">
+ <g fill="none" stroke="#bbc9f5" stroke-width="1">
+   <path d="M-120 0H610M-116 210H612M-85 131H595M-93 168H559M-24 65H612M0 -93V272M128 -85V295M78 -143V272M204 -115V287M370 -85V296M382 -69V265M510 -61V288M574 -23V264"/>
+   <path d="M-88 -35H611M-98 96H580M-76 175H592M-42 -152V209M162 -114V244M328 -96V270M468 -68V284" stroke-dasharray="4 5"/>
+   <path d="M-106 36L173 269M-78 -125L326 212M75 -98L476 236M272 -81L609 200M29 -35L-100 187M411 -35L247 247"/>
+ </g>
+ <use href="#four"/>
+ <g transform="translate(204)" stroke="#2149fa" stroke-width="1.35" stroke-linejoin="round">
+   <path d="M0 172L-42 137V3L-4 -35H86L128 0 166 38V172L128 210H38Z" fill="#f7f9ff"/>
+   <path d="M0 172L-42 137V3L0 38ZM51 51H115V163L73 128H51Z" fill="url(#edge)"/>
+   <path d="M0 38L-42 3 -4 -35H86L128 0H38ZM51 128H73L115 163H51Z" fill="url(#top)"/>
+   <path d="M0 38L38 0H128L166 38V172L128 210H38L0 172ZM51 55L62 44H104L115 55V155L104 166H62L51 155Z" fill-rule="evenodd" fill="#244aff"/>
+ </g>
+ <use href="#four" x="382"/>
+ <use href="#mark" y="210"/><use href="#mark" x="204" y="210"/><use href="#mark" x="370"/><use href="#mark" x="574" y="210"/><use href="#mark" x="574"/><use href="#mark" x="78" y="-35"/><use href="#mark" x="510" y="-35"/>
+</g></svg>

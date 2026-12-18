@@ -1,0 +1,21 @@
+<?php
+namespace App\Console;
+
+use Lemonade\Framework\Cli\CommandInterface;
+use Lemonade\Framework\Cli\CommandOutput;
+
+final readonly class VersionCommand implements CommandInterface
+{
+    public function __construct(private CommandOutput $output) {}
+
+    public function name(): string { return 'app:version'; }
+    public function description(): string { return 'Verze PHP pro CLI'; }
+
+    public function run(array $args): int
+    {
+        $this->output->writeln(PHP_BINARY);
+        $this->output->writeln(PHP_VERSION);
+        $this->output->writeln((string) getcwd());
+        return 0;
+    }
+}

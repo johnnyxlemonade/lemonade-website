@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use Demo\Publications\CitationFormatter;
+use Lemonade\Framework\View\ViewRendererInterface;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class HomeController
+{
+    public function __construct(
+        private ViewRendererInterface $views,
+        private CitationFormatter $citations,
+    ) {}
+
+    public function index(): ResponseInterface
+    {
+        $title = 'Město na Labi';
+        $year = 2024;
+
+        return $this->views->render('publications::citation', [
+            'citation' => $this->citations->format($title, $year),
+        ]);
+    }
+}

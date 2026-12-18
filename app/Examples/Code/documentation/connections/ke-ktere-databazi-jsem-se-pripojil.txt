@@ -1,0 +1,5 @@
+$version = $database->serverVersion();
+$hasBooks = $database->tableExists('books');
+$rows = $hasBooks
+    ? $database->select('SELECT COUNT(*) AS total FROM books')
+    : [];

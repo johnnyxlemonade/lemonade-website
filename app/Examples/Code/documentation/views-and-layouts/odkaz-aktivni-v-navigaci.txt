@@ -1,0 +1,4 @@
+<a href="<?= e($this->url('books.index')) ?>"
+   <?= $this->isRouteActive('books.index') ? 'aria-current="page"' : '' ?>>
+    Knihy
+</a>

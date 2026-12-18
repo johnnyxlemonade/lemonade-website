@@ -1,0 +1,12 @@
+async function transfer(file, session, sendPart) {
+    let offset = session.offset;
+    while (offset < file.size) {
+        const part = file.slice(offset, offset + session.chunkBytes);
+        const result = await sendPart(session.id, offset, part);
+        if (result.offset !== offset + part.size) {
+            throw new Error('Server potvrdil jinou pozici.');
+        }
+        offset = result.offset;
+    }
+    return offset;
+}

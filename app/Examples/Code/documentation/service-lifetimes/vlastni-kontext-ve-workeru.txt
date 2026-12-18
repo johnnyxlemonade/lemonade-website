@@ -1,0 +1,9 @@
+$scope = $scopeFactory->beginScope(
+    \Lemonade\Framework\Container\ScopeKind::Job
+);
+try {
+    $scope->bindScopedInstance(ImportContext::class, $context);
+    $scope->get(ImportHandler::class)->run();
+} finally {
+    $scope->close();
+}

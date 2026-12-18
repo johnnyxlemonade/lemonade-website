@@ -1,0 +1,4 @@
+$logger->info('Import katalogu dokončen.', [
+    'import_id' => $batchId,
+    'count' => $count,
+]);

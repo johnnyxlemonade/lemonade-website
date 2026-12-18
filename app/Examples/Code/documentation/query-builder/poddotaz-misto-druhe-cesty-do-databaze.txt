@@ -1,0 +1,6 @@
+$ids = $query->select('publisher_id')
+    ->whereNotNull('publisher_id');
+
+$names = $database->table('publishers')
+    ->whereInSubquery('id', $ids)
+    ->pluck('name');

@@ -1,0 +1,11 @@
+$result = $validator
+    ->field('copies', 'Počet výtisků')
+        ->required()->integer()
+        ->greaterThanOrEqualTo(1)->lessThanOrEqualTo(10)
+    ->validate($payload);
+
+if (!$result->isValid()) {
+    return $this->responses->json(['errors' => $result->errors()], 422);
+}
+
+$copies = (int) $result->validated()['copies'];

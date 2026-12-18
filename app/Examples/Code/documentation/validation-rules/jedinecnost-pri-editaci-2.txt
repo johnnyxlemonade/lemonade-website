@@ -1,0 +1,7 @@
+$payload['id'] = $articleId;
+
+$result = $validator
+    ->field('slug', 'Article URL')
+        ->required()
+        ->isUniqueExcept('articles.slug.id')
+    ->validate($payload);

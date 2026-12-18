@@ -1,0 +1,8 @@
+$result = $validator
+    ->field('email', 'E-mail')
+        ->required('Enter your email.')
+        ->email('Zkontrolujte e-mailovou adresu.')
+        ->maxLength(150)
+    ->field('website', 'Web')
+        ->url()
+    ->validate($payload);

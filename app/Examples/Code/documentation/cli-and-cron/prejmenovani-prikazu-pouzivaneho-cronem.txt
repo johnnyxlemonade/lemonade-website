@@ -1,0 +1,4 @@
+- name: catalog:hello
+  aliases: [app:hello]
+  class: App\Console\HelloCommand
+  description: Vypíše pozdrav.

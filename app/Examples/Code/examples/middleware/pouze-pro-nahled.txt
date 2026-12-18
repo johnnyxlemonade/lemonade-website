@@ -1,0 +1,5 @@
+$router->getNamed(
+    'article.preview',
+    '/nahled/{id}',
+    ControllerAction::for(ArticleController::class, 'show')
+)->middleware(\App\Http\PreviewHeaders::class);

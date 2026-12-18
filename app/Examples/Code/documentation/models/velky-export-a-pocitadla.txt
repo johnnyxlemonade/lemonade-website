@@ -1,0 +1,3 @@
+foreach ($books->cursor() as $book) {
+    fputcsv($stream, [$book['source_id'], $book['title']], ',', '"', '');
+}

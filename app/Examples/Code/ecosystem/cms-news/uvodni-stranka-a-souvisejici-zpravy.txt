@@ -1,0 +1,3 @@
+$latest = $news->latest($locale, limit: 5);
+$featured = $news->recommended($locale, limit: 3);
+$more = $news->others($articleId, $locale, limit: 4, tag: $tag);

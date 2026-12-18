@@ -1,0 +1,11 @@
+$result = $validator
+    ->field('email', 'E-mail')
+        ->required()
+        ->email()
+        ->maxLength(150)
+    ->field('type', 'Typ účtu')
+        ->required()
+        ->inList(['person', 'company'])
+    ->field('company_name', 'Název firmy')
+        ->requiredIf('type', 'company')
+    ->validate($payload);

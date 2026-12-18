@@ -1,0 +1,6 @@
+framework:
+  openapi:
+    access: protected
+  docs:
+    enabled: true
+    access: protected

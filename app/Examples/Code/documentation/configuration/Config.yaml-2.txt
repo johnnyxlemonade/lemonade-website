@@ -1,0 +1,8 @@
+shared:
+  - App
+  - Database
+  - Providers
+http:
+  - Upload
+cli:
+  - Commands

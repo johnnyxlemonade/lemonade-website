@@ -1,0 +1,10 @@
+public function detail(
+    int $id,
+    \Psr\Http\Message\ServerRequestInterface $request
+): \Psr\Http\Message\ResponseInterface {
+    $bookmarks = $request->getQueryParams()['bookmarks'] ?? null;
+    return $this->responses->json([
+        'id' => $id,
+        'bookmarks' => $bookmarks === '1',
+    ]);
+}

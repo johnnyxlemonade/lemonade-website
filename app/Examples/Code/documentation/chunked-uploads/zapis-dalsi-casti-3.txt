@@ -1,0 +1,2 @@
+$file = $chunks->complete($uploadId);
+$path = $file->storedRelativePath();

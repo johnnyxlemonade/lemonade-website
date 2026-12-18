@@ -1,0 +1,7 @@
+$counts = $query->whereNotNull('publisher_id')
+    ->select('publisher_id')
+    ->selectRaw('COUNT(*) AS total')
+    ->groupBy('publisher_id')
+    ->havingRaw('COUNT(*) >= ?', [5]);
+
+$rows = $counts->orderBy('total', 'DESC')->getArray();

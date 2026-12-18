@@ -1,0 +1,4 @@
+return $this->views->render('articles.detail', [
+    'title' => 'Změna jízdního řádu',
+    'body'  => 'Od pondělí jezdí ranní spoj o deset minut dříve.',
+]);

@@ -1,0 +1,3 @@
+<a href="<?= e($this->localizedUrl('articles')) ?>">
+    <?= e($this->lang('navigation.articles')) ?>
+</a>

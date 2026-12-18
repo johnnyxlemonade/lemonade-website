@@ -1,0 +1,1 @@
+composer require johnnyxlemonade/email-generator:^1.0

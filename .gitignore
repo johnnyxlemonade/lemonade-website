@@ -1,0 +1,8 @@
+/.env
+/vendor/
+/node_modules/
+/build/
+/storage/*
+!/storage/.gitignore
+/.idea/
+.DS_Store

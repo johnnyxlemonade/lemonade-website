@@ -1,0 +1,2 @@
+protected bool $useTimestamps = true;
+protected bool $useUserTracking = true;

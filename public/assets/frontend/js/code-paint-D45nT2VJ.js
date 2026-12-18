@@ -1,0 +1,1 @@
+import{t as e}from"./paint-DfUHG3si.js";var t=new WeakMap;function n(n){let r=n.textContent??``;t.get(n)!==r&&(e(n,r),t.set(n,r))}export{n as initialize};

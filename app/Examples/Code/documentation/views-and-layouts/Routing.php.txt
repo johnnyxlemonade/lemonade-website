@@ -1,0 +1,5 @@
+use App\Controllers\CatalogController;
+use Lemonade\Framework\Routing\ControllerAction;
+
+$router->getNamed('catalog.index', '/catalogue', ControllerAction::for(CatalogController::class, 'index'));
+$router->getNamed('catalog.book', '/catalogue/atlas', ControllerAction::for(CatalogController::class, 'book'));

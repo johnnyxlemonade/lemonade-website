@@ -1,0 +1,122 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.doc-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.space(12) t.space(28);
+  font-weight: t.$bold;
+  margin: (-1 * t.space(10)) 0 t.space(48);
+}
+
+.starter-link {
+  display: inline-block;
+  margin-top: t.space(24);
+  font-weight: t.$bold;
+  font-size: t.$size-prose;
+}
+
+.playground {
+  margin-top: t.$example-space;
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.picker button, .picker a {
+  color: t.$secondary;
+  font-weight: t.$bold;
+  font-size: t.$size-item;
+  line-height: t.$leading-compact;
+  font-family: t.$font-heading;
+  letter-spacing: t.$tracking-subtitle;
+  text-align: left;
+  padding: t.space(8) t.space(12) t.space(8) 0;
+}
+
+.picker button[aria-pressed=true], .picker button:hover {
+  color: t.$primary;
+}
+
+.picker button[aria-pressed=true] {
+  text-decoration: underline;
+  text-underline-offset: t.$underline-offset;
+  text-decoration-thickness: t.$rule-active;
+}
+
+.preview-area p {
+  color: t.$body;
+  font-size: t.$size-intro;
+  margin: t.space(8) 0 0;
+  text-wrap: pretty;
+}
+
+.preview-area .snippet {
+  margin-block: t.$article-block-gap;
+}
+
+.preview-area pre {
+  max-height: t.$preview-height;
+}
+
+.preview-area a {
+  font-size: t.$size-prose;
+  font-weight: t.$bold;
+}
+
+@include media.down(lg) {
+  .playground {
+    margin-top: t.space(2);
+  }
+
+  .preview-area p {
+    margin: 0;
+  }
+
+  .preview-area pre {
+    max-height: t.$preview-height-mobile;
+  }
+}
+
+@include media.down(md) {
+  .doc-resources {
+    margin: 0 0 t.space(40);
+    gap: t.space(12) t.space(20);
+  }
+
+}
+
+.preview-area h2 {
+  font-size: t.$size-section-inner;
+  line-height: t.$leading-heading;
+  margin: t.space(6) 0 t.space(16);
+  text-wrap: balance;
+}
+.case-switch {
+  margin-block: t.space(24);
+  .runtime-switch {
+    flex-wrap: wrap;
+    gap: t.space(4) t.space(24);
+    margin-bottom: t.space(12);
+    button {
+      font-size: t.$size-detail;
+      min-height: t.$target-height;
+    }
+  }
+  .snippet {margin-block: 0 t.space(16);}
+  p.case-result {
+    font-size: t.$size-detail;
+    line-height: t.$leading-detail;
+    margin-block: 0 t.space(16);
+  }
+  .case-result code {overflow-wrap: anywhere;}
+}
+.case-links {
+  display: flex;
+  gap: t.space(8) t.space(24);
+  flex-wrap: wrap;
+  a {font-size: t.$size-detail;}
+}

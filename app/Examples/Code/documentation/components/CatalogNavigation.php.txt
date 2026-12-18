@@ -1,0 +1,9 @@
+public function bookTrail(string $title): BreadcrumbTrail
+{
+    $trail = $this->breadcrumbs->empty();
+    $trail->add('Home', '/');
+    $trail->add('Books', '/en/books');
+    $trail->add($title);
+
+    return $trail;
+}

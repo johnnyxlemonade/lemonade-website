@@ -1,0 +1,6 @@
+$query = $database->table('books')
+    ->where('published', 1)
+    ->when(
+        $publisherId !== null,
+        fn($q) => $q->where('publisher_id', $publisherId)
+    );

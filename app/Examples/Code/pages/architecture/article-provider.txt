@@ -1,0 +1,23 @@
+<?php
+namespace App\Providers;
+
+use App\Services\ArticleStore;
+use App\Services\ArticleStoreInterface;
+use Lemonade\Framework\Container\ContainerBuilderInterface;
+use Lemonade\Framework\Core\ServiceProviderInterface;
+
+final class ArticleProvider implements ServiceProviderInterface
+{
+    public function register(
+        ContainerBuilderInterface $builder
+    ): void {
+        $builder->scoped(
+            ArticleStore::class,
+            ArticleStore::class
+        );
+        $builder->alias(
+            ArticleStoreInterface::class,
+            ArticleStore::class
+        );
+    }
+}

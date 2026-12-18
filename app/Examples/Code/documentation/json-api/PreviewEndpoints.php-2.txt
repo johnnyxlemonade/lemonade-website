@@ -1,0 +1,25 @@
+<?php
+namespace App\Api;
+
+use App\Controllers\PreviewController;
+use Lemonade\Framework\Api\Endpoint\ApiAccess;
+use Lemonade\Framework\Api\Endpoint\ApiEndpointProviderInterface;
+use Lemonade\Framework\Api\Endpoint\ApiEndpointRegistry;
+use Lemonade\Framework\Routing\ControllerAction;
+
+final class PreviewEndpoints implements ApiEndpointProviderInterface
+{
+    public function register(ApiEndpointRegistry $registry): void
+    {
+        $registry->post(
+            path: '/articles/preview',
+            controllerAction: ControllerAction::for(
+                PreviewController::class, 'show'
+            ),
+            name: 'articles.preview',
+            summary: 'Title preview',
+            description: 'Return the normalized title without saving.',
+            access: ApiAccess::Public,
+        );
+    }
+}

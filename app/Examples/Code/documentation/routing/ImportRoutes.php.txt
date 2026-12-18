@@ -1,0 +1,17 @@
+use Lemonade\Framework\Routing\ControllerAction;
+use Lemonade\Framework\Routing\RouteRegistrarInterface;
+use Lemonade\Framework\Routing\Router;
+
+final class ImportRoutes implements RouteRegistrarInterface
+{
+    public function id(): string { return 'catalog.import'; }
+    public function priority(): int { return 100; }
+
+    public function registerRoutes(Router $router): void
+    {
+        $router->getNamed(
+            'catalog.import', '/katalog/import',
+            ControllerAction::for(ImportController::class, 'form')
+        );
+    }
+}

@@ -1,0 +1,3 @@
+<a href="<?= e($this->url('article.show', ['id' => 42])) ?>">
+    Číst článek
+</a>

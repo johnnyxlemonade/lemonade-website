@@ -1,0 +1,4 @@
+$router->getNamed(
+    'article.show', '/magazin/{id}',
+    ControllerAction::for(ArticleController::class, 'show')
+);

@@ -1,0 +1,8 @@
+public function urls(): iterable
+{
+    foreach ($this->books->published() as $book) {
+        yield \Lemonade\Framework\Discovery\Sitemap\SitemapUrl::create(
+            loc: '/knihy/' . $book->slug
+        );
+    }
+}

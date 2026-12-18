@@ -1,0 +1,6 @@
+module: providers
+config:
+  providers:
+    - App\Providers\AssetsServiceProvider
+    - App\Providers\FrontendServiceProvider
+    - App\Providers\DiscoveryServiceProvider

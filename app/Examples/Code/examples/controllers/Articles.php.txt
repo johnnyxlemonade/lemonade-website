@@ -1,0 +1,12 @@
+<?php
+namespace App\Services;
+
+final class Articles
+{
+    public function find(int $id): ?array
+    {
+        return $id === 42
+            ? ['id' => 42, 'title' => 'Nový jízdní řád']
+            : null;
+    }
+}

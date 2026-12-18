@@ -1,0 +1,4 @@
+$item = $this->articles->find(99);
+if ($item === null) {
+    return $this->responses->json(['error' => 'Not found'], 404);
+}

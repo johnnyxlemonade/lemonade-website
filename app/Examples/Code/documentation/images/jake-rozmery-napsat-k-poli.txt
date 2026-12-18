@@ -1,0 +1,8 @@
+$options = $uploads->imageOptions('cover');
+
+$limits = [
+    'extensions' => $options->allowedExtensions(),
+    'bytes' => $options->maxBytes(),
+    'width' => [$options->minWidth(), $options->maxWidth()],
+    'height' => [$options->minHeight(), $options->maxHeight()],
+];

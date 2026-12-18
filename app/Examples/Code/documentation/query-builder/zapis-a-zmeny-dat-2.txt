@@ -1,0 +1,4 @@
+$ok = $database->table('books')
+    ->where('id', 42)
+    ->set(['title' => 'Město na Labi'])
+    ->update();

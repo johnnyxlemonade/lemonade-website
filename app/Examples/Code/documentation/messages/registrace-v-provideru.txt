@@ -1,0 +1,7 @@
+$container->get(\Lemonade\Framework\Queue\MessageCodecRegistry::class)
+    ->register(
+        alias: 'invoice.send',
+        messageClass: \App\Message\SendInvoice::class,
+        codec: new \App\Queue\SendInvoiceCodec(),
+        version: 1
+    );

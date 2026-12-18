@@ -1,0 +1,2 @@
+$session->regenerate(true);
+$session->set('reader.id', $readerId);

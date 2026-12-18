@@ -1,0 +1,16 @@
+<?php
+namespace App\Controllers;
+
+use Psr\Http\Message\ResponseInterface;
+use Lemonade\Framework\View\ViewRendererInterface;
+
+final readonly class ArticleController
+{
+    public function __construct(private ViewRendererInterface $views) {}
+
+    public function detail(string $id): ResponseInterface
+    {
+        $data = ['id' => $id];
+        return $this->views->render('articles.detail', $data);
+    }
+}

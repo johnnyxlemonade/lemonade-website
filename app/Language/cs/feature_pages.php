@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'heading' => 'Funkce',
+    'intro' => 'Co se stane, když se v půlce nahrávání přeruší spojení? A co má přijít čtenářům, když redaktor po vydání článku ještě změní titulek? Na podobných situacích se mi nejlíp vysvětluje, proč jsem v Lemonade některé věci navrhl právě takhle.',
+    'summary' => 'Nahrávání souborů, práce s daty, přihlášení i provoz aplikace v konkrétních příkladech.',
+    'all' => 'Všechny funkce',
+    'search' => 'Hledat funkci',
+    'empty' => 'Takovou funkci jsem nenašel.',
+    'previous' => 'Předchozí',
+    'next' => 'Další',
+    'documentation' => 'Dokumentace',
+    'examples' => 'Ukázky kódu',
+    'ecosystem' => 'Ekosystém',
+    'architecture' => 'Architektura',
+    'related' => 'Kam dál',
+    'copy' => 'Kopírovat kód',
+    'demos' => [
+        'upload' => [
+            'upload_title' => 'Simulace přenosu',
+            'description' => 'Spusťte přenos a zkuste ho přerušit. Vše probíhá v prohlížeči bez odesílání souboru.',
+            'upload_size' => 'Velikost souboru',
+            'upload_action' => 'Spustit přenos',
+            'upload_reset' => 'Vynulovat přenos',
+            'aria_label' => 'Přenesená data',
+        ],
+        'limit' => [
+            'limit_title' => 'Simulace požadavků na API',
+            'description' => 'Požadavky můžete posílat po jednom nebo spustit celou sérii. Ta začne s prázdným počítadlem, překročí limit a po jeho obnovení zopakuje odmítnutý požadavek.',
+            'limit_max' => 'Limit požadavků',
+            'limit_seconds' => 'Časové okno',
+            'limit_series' => 'Spustit sérii',
+            'limit_action' => 'Odeslat požadavek',
+            'limit_reset' => 'Vynulovat',
+            'aria_label' => 'Poslední odpovědi API',
+        ],
+        'errors' => [
+            'web_title' => 'Čtenář otevře detail knihy',
+            'web_html' => 'Neošetřená výjimka v controlleru skončí chybovou stránkou se stavem <code>HTTP 500</code>. V produkci s vypnutým laděním dostane čtenář obecnou zprávu. Podrobnosti o výjimce najdete v chybovém logu.',
+            'api_title' => 'Jiný web načítá katalog přes API',
+            'api_html' => 'Registrovaný endpoint vrátí <code>HTTP 500</code> a tělo ve formátu <code>application/problem+json</code>. Podrobnosti o neočekávané výjimce zůstávají v logu i při zapnutém ladění. Klient se tak může řídit stavovým kódem a formátem Problem Details.',
+            'cli_title' => 'Cron spustí import publikací',
+            'cli_html' => 'Pokud výjimka projde až do jádra konzole, jádro ji zaznamená do logu, vypíše chybu na <code>stderr</code> a vrátí kód <code>1</code>. Skript, který import spustil, tak může přeskočit navazující export neúplných dat.',
+            'queue_title' => 'Worker zpracovává dávku publikací',
+            'queue_html' => 'Když obsluha úlohy vyhodí výjimku, databázová fronta označí úlohu za neúspěšnou. Samotná výjimka další pokus nenaplánuje.',
+            'aria_label' => 'Kde došlo k výjimce',
+            'web' => 'Web',
+            'api' => 'API',
+            'cli' => 'CLI',
+            'queue' => 'Fronta',
+            'queue_retry' => 'Jiná situace nastane, když se proces přeruší bez potvrzení výsledku. Po vypršení rezervace může dávku převzít jiný worker, pokud zbývá další pokus. Proto se při importu hodí vyhledat knihu podle stálého identifikátoru ze zdroje, aby při opakovaném zpracování nevznikla dvakrát.',
+        ],
+    ],
+];

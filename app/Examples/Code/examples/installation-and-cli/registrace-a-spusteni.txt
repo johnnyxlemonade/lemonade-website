@@ -1,0 +1,2 @@
+vendor/bin/lemonade list
+vendor/bin/lemonade app:version

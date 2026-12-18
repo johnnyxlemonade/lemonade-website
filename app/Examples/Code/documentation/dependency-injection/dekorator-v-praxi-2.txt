@@ -1,0 +1,11 @@
+use App\Services\Basket;
+use App\Services\CountingPrices;
+use App\Services\PriceList;
+
+$basket = $scope->get(Basket::class);
+$basket->subtotal('A-42', 3);
+$basket->subtotal('A-42', 1);
+
+$prices = $scope->get(PriceList::class);
+assert($prices instanceof CountingPrices);
+assert($prices->calls() === 2);

@@ -1,0 +1,74 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.file {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: t.$inverse-label;
+  margin-block: t.space(16);
+}
+
+.file code {
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  line-height: t.$leading-prose;
+  font-size: t.$size-code;
+  tab-size: 2;
+  scrollbar-color: t.$inverse-scrollbar transparent;
+}
+
+pre b {
+  font-weight: t.$regular;
+  color: t.$code-keyword;
+}
+
+pre em {
+  font-style: normal;
+  color: t.$code-variable;
+}
+
+pre span {
+  color: t.$code-string;
+}
+
+.snippet {
+  margin-block: t.$article-block-gap t.space(32);
+  padding: t.space(12) t.$snippet-padding t.space(24);
+  background: t.$night;
+  color: t.$inverse;
+  max-width: 100%;
+}
+
+.snippet .file {
+  margin: 0 0 t.space(16);
+  padding-bottom: t.space(8);
+  border-bottom: t.$rule solid t.$inverse-border;
+}
+
+.snippet .file code {
+  line-height: t.$leading-compact;
+  overflow-wrap: anywhere;
+}
+
+.snippet pre {
+  padding-bottom: t.space(4);
+  scrollbar-width: thin;
+}
+
+.snippet pre:focus {
+  outline-color: t.$inverse-focus;
+}
+
+@include media.down(md) {
+  .snippet pre {
+    font-size: t.$size-small;
+  }
+
+  .snippet .file code {
+    font-size: t.$size-small;
+  }
+}

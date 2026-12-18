@@ -1,0 +1,8 @@
+$rows = json_decode(
+    (string) $response->getBody(),
+    associative: false,
+    flags: JSON_THROW_ON_ERROR
+);
+if (!is_array($rows)) {
+    throw new \UnexpectedValueException('Očekávám seznam knih.');
+}

@@ -1,0 +1,21 @@
+{
+    "name": "demo/catalog",
+    "type": "project",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/publications",
+            "options": {
+                "versions": { "demo/publications": "1.0.0" },
+                "symlink": false
+            }
+        }
+    ],
+    "require": {
+        "johnnyxlemonade/framework": "^1.0",
+        "demo/publications": "^1.0"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "app/" }
+    }
+}

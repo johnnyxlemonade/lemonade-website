@@ -1,0 +1,10 @@
+app/
+  Config/         Konfigurace a routy
+  Controllers/    Akce pro HTTP požadavky
+  Language/       Překlady
+  Providers/      Registrace služeb
+  Views/          Stránky, layouty a části šablon
+public/
+  index.php       Vstup do webové aplikace
+storage/          Cache, relace a logy
+vendor/           Závislosti Composeru

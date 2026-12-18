@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'heading' => 'Features',
+    'intro' => 'What happens when a connection drops halfway through an upload? Which headline should readers get if an editor changes it after publication? These are the kinds of questions I find most useful when explaining why I designed parts of Lemonade the way I did.',
+    'summary' => 'Practical examples of file uploads, data access, sign-in and running an application in production.',
+    'all' => 'All features',
+    'search' => 'Find a feature',
+    'empty' => 'No matching features.',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'documentation' => 'Documentation',
+    'examples' => 'Code examples',
+    'ecosystem' => 'Ecosystem',
+    'architecture' => 'Architecture',
+    'related' => 'Further reading',
+    'copy' => 'Copy code',
+    'demos' => [
+        'upload' => [
+            'upload_title' => 'Upload simulation',
+            'description' => 'Start the upload and try interrupting it. Everything runs in your browser. No file leaves your device.',
+            'upload_size' => 'File size',
+            'upload_action' => 'Start upload',
+            'upload_reset' => 'Reset upload',
+            'aria_label' => 'Data transferred',
+        ],
+        'limit' => [
+            'limit_title' => 'API request simulator',
+            'description' => 'Send individual requests or run a sequence. The sequence starts with an empty counter, exceeds the limit and retries the rejected request when the window expires.',
+            'limit_max' => 'Request limit',
+            'limit_seconds' => 'Time window',
+            'limit_series' => 'Run sequence',
+            'limit_action' => 'Send request',
+            'limit_reset' => 'Reset',
+            'aria_label' => 'Recent API responses',
+        ],
+        'errors' => [
+            'web_title' => 'A reader opens a book',
+            'web_html' => 'An unhandled controller exception returns an error page with status <code>HTTP 500</code>. With debugging off, readers see a generic message. The error log gives you the details.',
+            'api_title' => 'Another site fetches the catalogue through the API',
+            'api_html' => 'The endpoint returns <code>HTTP 500</code> with a body of type <code>application/problem+json</code>. Details of unexpected exceptions stay in the log even with debugging enabled. The client can use the status code and the Problem Details format.',
+            'cli_title' => 'Cron starts a catalogue import',
+            'cli_html' => 'If the exception reaches the console kernel, it logs the failure, writes to <code>stderr</code> and exits with <code>1</code>. The calling script can skip the export instead of publishing incomplete data.',
+            'queue_title' => 'A worker processes a batch of books',
+            'queue_html' => 'If the handler throws, the database queue marks the job as failed. The exception itself doesn’t schedule a retry.',
+            'aria_label' => 'Where the exception occurred',
+            'web' => 'Web',
+            'api' => 'API',
+            'cli' => 'CLI',
+            'queue' => 'Queue',
+            'queue_retry' => 'If the process stops before acknowledging the job, another worker can claim it after the lease expires, provided an attempt remains. Look up books by stable source ID so a second run won’t create duplicates.',
+        ],
+    ],
+];

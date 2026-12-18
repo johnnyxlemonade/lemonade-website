@@ -1,0 +1,5 @@
+$container->singletonTagged(
+    'app.page.template.landing',
+    new PageTemplateDefinition('landing', 'page_template.landing'),
+    PageTemplateDefinition::class,
+);

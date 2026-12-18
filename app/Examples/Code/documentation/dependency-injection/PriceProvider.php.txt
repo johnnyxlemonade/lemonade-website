@@ -1,0 +1,16 @@
+<?php
+namespace App\Providers;
+
+use App\Services\LocalPrices;
+use App\Services\PriceList;
+use Lemonade\Framework\Container\ContainerBuilderInterface;
+use Lemonade\Framework\Core\ServiceProviderInterface;
+
+final class PriceProvider implements ServiceProviderInterface
+{
+    public function register(ContainerBuilderInterface $builder): void
+    {
+        $builder->scoped(LocalPrices::class, LocalPrices::class);
+        $builder->alias(PriceList::class, LocalPrices::class);
+    }
+}

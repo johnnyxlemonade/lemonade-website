@@ -1,0 +1,6 @@
+module: api
+config:
+  enabled: true
+  prefix: /api
+  endpoint_providers:
+    - App\Api\PreviewEndpoints

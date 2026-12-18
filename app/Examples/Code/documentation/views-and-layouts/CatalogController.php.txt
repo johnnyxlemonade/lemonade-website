@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use Lemonade\Framework\View\ViewRendererInterface;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class CatalogController
+{
+    public function __construct(
+        private ViewRendererInterface $views,
+    ) {}
+
+    public function index(): ResponseInterface
+    {
+        return $this->views->render('pages.catalogue');
+    }
+
+    public function book(): ResponseInterface
+    {
+        return $this->views->render('pages.book', [
+            'title' => 'Atlas',
+            'backLabel' => 'Catalogue',
+        ]);
+    }
+}

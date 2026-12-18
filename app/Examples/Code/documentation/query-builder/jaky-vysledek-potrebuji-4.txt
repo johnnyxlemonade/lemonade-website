@@ -1,0 +1,3 @@
+foreach ($query->orderBy('id')->cursor() as $row) {
+    fputcsv($stream, [$row['id'], $row['title']], ',', '"', '');
+}

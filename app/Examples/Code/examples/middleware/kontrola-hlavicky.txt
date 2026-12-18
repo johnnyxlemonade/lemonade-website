@@ -1,0 +1,2 @@
+curl -i http://127.0.0.1:8000/nahled/42
+curl -i http://127.0.0.1:8000/clanky/42

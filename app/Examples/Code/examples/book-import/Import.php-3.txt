@@ -1,0 +1,4 @@
+$book = $books->firstOrCreate(
+    ['source_id' => 'A-42'],
+    ['title' => 'City on the Ellbe']
+);

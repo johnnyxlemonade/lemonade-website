@@ -1,0 +1,5 @@
+$result = $validator
+    ->field('email', 'E-mail')
+        ->required('Email is required.')
+        ->email('Enter a valid email address.')
+    ->validate($payload);

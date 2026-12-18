@@ -1,0 +1,4 @@
+$event = new InvoicePaid($invoiceId);
+$database->afterCommit(
+    static fn() => $dispatcher->dispatch($event)
+);

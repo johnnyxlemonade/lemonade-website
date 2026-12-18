@@ -1,0 +1,15 @@
+<?php
+namespace App\Listener;
+
+use App\Event\InvoicePaid;
+use App\Service\Receipts;
+
+final readonly class SendInvoiceReceipt
+{
+    public function __construct(private Receipts $receipts) {}
+
+    public function __invoke(InvoicePaid $event): void
+    {
+        $this->receipts->send($event->invoiceId);
+    }
+}

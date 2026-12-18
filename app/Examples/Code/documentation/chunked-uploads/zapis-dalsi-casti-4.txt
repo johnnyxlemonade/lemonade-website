@@ -1,0 +1,4 @@
+$state = $chunks->session($uploadId);
+if (($state->context['owner'] ?? null) !== $ownerId) {
+    return $this->responses->json(['error' => 'Access denied.'], 403);
+}

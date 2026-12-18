@@ -1,0 +1,1 @@
+$subject = $translator->get('mail.confirmation', [], $locale);

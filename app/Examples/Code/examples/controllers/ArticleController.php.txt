@@ -1,0 +1,2 @@
+$item = $this->articles->find(42);
+return $this->responses->json(['data' => $item]);

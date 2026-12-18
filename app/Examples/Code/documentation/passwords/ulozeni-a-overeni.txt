@@ -1,0 +1,3 @@
+use Lemonade\Framework\Security\BaseCrypt;
+
+$hash = BaseCrypt::encPassword($result->validated()['password']);

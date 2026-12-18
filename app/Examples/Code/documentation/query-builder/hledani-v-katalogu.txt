@@ -1,0 +1,5 @@
+$titles = $query->whereLike('title', 'Město', 'after')
+    ->whereBetween('year', 2010, 2025)
+    ->whereNotNull('publisher_id')
+    ->orderBy('title')
+    ->pluck('title');

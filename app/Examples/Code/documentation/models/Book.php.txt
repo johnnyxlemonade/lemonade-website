@@ -1,0 +1,13 @@
+<?php
+namespace App\Models;
+
+use Lemonade\Framework\Database\Model;
+
+final class Book extends Model
+{
+    protected string $table = 'books';
+    protected string $primaryKey = 'id';
+    protected array $allowedFields = [
+        'source_id', 'title', 'publisher_id', 'published',
+    ];
+}

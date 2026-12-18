@@ -1,0 +1,7 @@
+use Lemonade\Framework\Security\BaseCrypt;
+
+$prefix = str_repeat('a', 72);
+$hash = BaseCrypt::encPassword($prefix . 'x');
+
+assert(BaseCrypt::checkHash($hash, $prefix . 'x'));
+assert(!BaseCrypt::checkHash($hash, $prefix . 'y'));

@@ -1,0 +1,3 @@
+php -v
+composer check-platform-reqs
+vendor/bin/lemonade list

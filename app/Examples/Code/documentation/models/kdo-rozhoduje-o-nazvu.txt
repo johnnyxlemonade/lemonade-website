@@ -1,0 +1,2 @@
+$book = $books->firstOrCreate($key, $data);
+// Město na Labi

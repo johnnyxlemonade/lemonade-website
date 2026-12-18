@@ -1,0 +1,4 @@
+$result = $books->upsert([
+    'source_id' => 'A-42',
+    'title' => 'City on the Elbe',
+], 'source_id');

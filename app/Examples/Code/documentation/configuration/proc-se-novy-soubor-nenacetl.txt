@@ -1,0 +1,7 @@
+shared:
+  - Database.yaml
+  - Providers
+http:
+  - Cors
+cli:
+  - Commands

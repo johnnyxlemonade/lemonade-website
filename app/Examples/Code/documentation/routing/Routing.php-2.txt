@@ -1,0 +1,16 @@
+use App\Controllers\CatalogController;
+use Lemonade\Framework\Routing\ControllerAction;
+
+$id = 'catalog.index';
+$paths = [
+    'cs' => '/knihy',
+    'en' => '/en/books',
+];
+
+foreach ($paths as $lang => $path) {
+    $router->getNamed(
+        "$lang.$id",
+        $path,
+        ControllerAction::for(CatalogController::class, 'index'),
+    );
+}

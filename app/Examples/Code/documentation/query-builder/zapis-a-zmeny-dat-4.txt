@@ -1,0 +1,4 @@
+$ok = $database->table('books')->insert([
+    'source_id' => 'A-42',
+    'title' => 'City on the Elbe',
+]);

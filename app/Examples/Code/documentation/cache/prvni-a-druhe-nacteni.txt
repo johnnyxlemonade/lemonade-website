@@ -1,0 +1,4 @@
+$key = 'books.' . $locale . '.' . $page;
+$books = $cache->remember($key, 300,
+    fn() => $repository->published($locale, $page)
+);

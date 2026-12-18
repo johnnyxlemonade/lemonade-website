@@ -1,0 +1,8 @@
+use Lemonade\Framework\Security\Totp\TotpSecret;
+use Lemonade\Framework\Security\Totp\TotpConfiguration;
+
+$result = $verifier->verify(
+    TotpSecret::fromBase32($secret),
+    $submittedCode,
+    new TotpConfiguration()
+);

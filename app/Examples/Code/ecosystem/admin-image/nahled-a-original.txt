@@ -1,0 +1,2 @@
+$thumbnail = $imageUrls->url('card', 123);
+$original = $imageUrls->originalUrl(123);

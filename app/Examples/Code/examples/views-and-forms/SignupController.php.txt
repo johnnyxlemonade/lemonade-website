@@ -1,0 +1,4 @@
+$result = $this->validator
+    ->field('email', 'E-mail')
+    ->required()->email()->maxLength(150)
+    ->validate(['email' => 'jana@']);

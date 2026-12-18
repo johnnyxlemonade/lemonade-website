@@ -1,0 +1,6 @@
+public function register(ContainerBuilderInterface $container): void
+{
+    $container->when(ErrorHandlingMiddleware::class)
+        ->needs(ExceptionResponseResolverInterface::class)
+        ->give(NotFoundResolver::class);
+}

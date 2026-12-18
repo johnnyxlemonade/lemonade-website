@@ -1,0 +1,12 @@
+module: discovery
+config:
+  robots:
+    enabled: true
+    route: /robots.txt
+    sitemaps: [/sitemap.xml]
+  sitemap:
+    enabled: true
+    route: /sitemap.xml
+    mode: stream
+    base_url: https://katalog.example.org
+    routes: [home]

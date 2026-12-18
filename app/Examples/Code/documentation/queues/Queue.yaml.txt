@@ -1,0 +1,12 @@
+module: queue
+config:
+  default: database
+  transports:
+    - database
+  database:
+    table: system_queue_job
+    failed_table: system_queue_failed_job
+    lease_seconds: 300
+    max_attempts: 3
+  handlers:
+    App\Message\SendInvoice: App\Queue\SendInvoiceHandler

@@ -1,0 +1,3 @@
+<img src="<?= e($this->asset('assets/frontend/images/cover.webp')) ?>"
+     alt="<?= e($title) ?>">
+<a href="<?= e($this->url('catalog.index')) ?>"><?= e($backLabel) ?></a>

@@ -1,0 +1,6 @@
+$builder->scoped(CsvExport::class, CsvExport::class);
+$builder->tag(CsvExport::class, 'catalog.export');
+
+$builder->singletonTagged(
+    XmlExport::class, XmlExport::class, 'catalog.export'
+);

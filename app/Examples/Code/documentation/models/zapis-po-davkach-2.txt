@@ -1,0 +1,5 @@
+$rows = [
+    ['source_id' => 'A-42', 'title' => 'City on the Elbe'],
+    ['source_id' => 'B-10', 'title' => 'Across the River'],
+];
+$ok = $books->updateBatch($rows, 'source_id');

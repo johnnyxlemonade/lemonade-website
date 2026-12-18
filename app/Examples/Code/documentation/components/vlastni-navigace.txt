@@ -1,0 +1,4 @@
+use App\Component\NavigationComponent;
+
+$nav = $components->get('navigation', NavigationComponent::class);
+$items = $nav->items();

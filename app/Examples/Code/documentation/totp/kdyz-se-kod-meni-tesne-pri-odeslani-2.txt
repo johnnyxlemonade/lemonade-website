@@ -1,0 +1,5 @@
+$result = $verifier->verify($secret, $code, $config);
+
+if ($result->isValid()) {
+    $interval = $result->matchedTimeStep();
+}

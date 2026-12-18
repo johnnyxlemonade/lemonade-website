@@ -1,0 +1,3 @@
+$fromUrl = $input->query('sort');    // title
+$fromForm = $input->post('sort');    // year
+$selected = $input->input('sort');   // year

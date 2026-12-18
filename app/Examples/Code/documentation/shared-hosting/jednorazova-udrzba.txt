@@ -1,0 +1,1 @@
+15 * * * * cd /var/www/app && /usr/bin/php vendor/bin/lemonade upload:chunks:cleanup

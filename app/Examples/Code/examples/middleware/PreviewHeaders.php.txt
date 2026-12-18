@@ -1,0 +1,2 @@
+return $handler->handle($request)
+    ->withHeader('Cache-Control', 'no-store');

@@ -1,0 +1,3 @@
+$cover = $uploads->uploadImage('cover', 'cover');
+$width = $cover->width();
+$height = $cover->height();

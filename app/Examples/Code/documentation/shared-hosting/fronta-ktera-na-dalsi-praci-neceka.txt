@@ -1,0 +1,10 @@
+public function run(array $args): int
+{
+    for ($i = 0; $i < 5; $i++) {
+        if (!$this->queue->processNext('invoices', 'database')) {
+            break;
+        }
+    }
+
+    return 0;
+}

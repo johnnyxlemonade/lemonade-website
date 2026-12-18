@@ -1,0 +1,2 @@
+$book = $books->find(42);
+$imported = $books->first(['source_id' => 'A-42']);

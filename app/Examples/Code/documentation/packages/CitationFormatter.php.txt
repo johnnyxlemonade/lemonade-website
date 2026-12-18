@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace Demo\Publications;
+
+final class CitationFormatter
+{
+    public function format(string $title, int $year): string
+    {
+        return sprintf('%s (%d).', $title, $year);
+    }
+}

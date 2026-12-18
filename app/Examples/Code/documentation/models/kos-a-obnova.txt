@@ -1,0 +1,5 @@
+$books->delete(42);
+$hidden = $books->find(42);                // null
+$any = $books->withDeleted()->find(42);    // kniha v koši
+$trash = $books->onlyDeleted()->all();
+$books->restore(42);

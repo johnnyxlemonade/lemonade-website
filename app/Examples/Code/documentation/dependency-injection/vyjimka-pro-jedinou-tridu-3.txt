@@ -1,0 +1,3 @@
+$builder->when(CsvImporter::class)
+    ->parameter('config')
+    ->config(ImportConfig::class);

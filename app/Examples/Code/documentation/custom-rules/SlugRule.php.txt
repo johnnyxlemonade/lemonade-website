@@ -1,0 +1,15 @@
+<?php
+namespace App\Validation;
+
+use Lemonade\Framework\Validation\Rule\ValidationRuleInterface;
+
+final class SlugRule implements ValidationRuleInterface
+{
+    public function validate(mixed $value, ?string $param, array $data): bool
+    {
+        unset($param, $data);
+
+        return is_string($value)
+            && preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $value) === 1;
+    }
+}

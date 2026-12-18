@@ -1,0 +1,3 @@
+$database->afterCommit(
+    static fn() => $cache->forget('books.list')
+);

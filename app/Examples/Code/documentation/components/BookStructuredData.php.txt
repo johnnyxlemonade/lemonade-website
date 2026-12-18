@@ -1,0 +1,15 @@
+$items = [];
+
+foreach ($trail->items() as $position => $item) {
+    $items[] = [
+        '@type' => 'ListItem',
+        'position' => $position + 1,
+        'name' => $item->label(),
+        'item' => $item->url() === null ? $canonical : $origin . $item->url(),
+    ];
+}
+
+$page['breadcrumb'] = [
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => $items,
+];

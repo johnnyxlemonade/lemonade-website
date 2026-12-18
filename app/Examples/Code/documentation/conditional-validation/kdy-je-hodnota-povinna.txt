@@ -1,0 +1,8 @@
+$result = $validator
+    ->field('type', 'Typ účtu')
+        ->required()
+        ->inList(['person', 'company'])
+    ->field('name', 'Název firmy')
+        ->requiredIf('type', 'company')
+        ->maxLength(200)
+    ->validate($payload);

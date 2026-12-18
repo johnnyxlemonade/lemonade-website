@@ -1,0 +1,8 @@
+$match = $request->getAttribute(
+    \Lemonade\Framework\Routing\RouteRequestAttributes::MATCH
+);
+$name = $match?->name();
+
+return $handler->handle(
+    $request->withAttribute('page.route', $name)
+);

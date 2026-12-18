@@ -1,0 +1,5 @@
+$builder->transient(
+    CsvImporter::class,
+    static fn(\Lemonade\Framework\Container\ContainerInterface $c)
+        => new CsvImporter($c->get(ImportConfig::class), ';')
+);

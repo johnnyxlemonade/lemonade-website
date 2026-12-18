@@ -1,0 +1,5 @@
+return $this->responses->stream(
+    producer: $export,
+    contentType: 'text/plain; charset=UTF-8',
+    headers: ['Content-Disposition' => 'attachment; filename="knihy.txt"']
+);

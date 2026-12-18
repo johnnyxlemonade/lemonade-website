@@ -1,0 +1,8 @@
+use Lemonade\Profiler\ProfilerConfig;
+
+$container->singleton(ProfilerConfig::class, new ProfilerConfig(
+    maxProfiles: 250,
+    retentionSeconds: 7200,
+    maxQueries: 300,
+    slowQueryMs: 50.0,
+));

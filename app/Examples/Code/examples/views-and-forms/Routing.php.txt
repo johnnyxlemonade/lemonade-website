@@ -1,0 +1,4 @@
+$router->postNamed(
+    'signup.check', '/odber',
+    ControllerAction::for(SignupController::class, 'check')
+)->middleware(\Lemonade\Framework\Security\Csrf\CsrfMiddleware::class);

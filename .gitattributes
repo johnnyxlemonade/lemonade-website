@@ -1,0 +1,53 @@
+# Normalizuje textove soubory na LF napric vyvojovymi platformami.
+* text=auto eol=lf
+
+# Zachovava kompatibilni konce radku pro nativni Windows skripty.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Oznacuje obrazky jako binarni soubory.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.bmp binary
+
+# Oznacuje fonty jako binarni soubory.
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+
+# Oznacuje archivy a media jako binarni soubory.
+*.zip binary
+*.gz binary
+*.tgz binary
+*.tar binary
+*.rar binary
+*.7z binary
+*.pdf binary
+*.mp4 binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+
+# Normalizuje zdrojove a konfiguracni formaty explicitne.
+*.php text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.neon text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.env.example text eol=lf

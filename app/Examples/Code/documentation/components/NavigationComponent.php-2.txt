@@ -1,0 +1,10 @@
+<?php
+namespace App\Component;
+
+final class NavigationComponent
+{
+    public function items(): array
+    {
+        return [['label' => 'Catalog', 'url' => '/katalog']];
+    }
+}

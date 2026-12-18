@@ -1,0 +1,2 @@
+$titles = $books->scoped('published')
+    ->orderBy('title')->pluck('title');

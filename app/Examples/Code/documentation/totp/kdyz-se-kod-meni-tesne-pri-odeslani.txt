@@ -1,0 +1,6 @@
+$result = $verifier->verify(
+    $secret, $code, $config,
+    new \Lemonade\Framework\Security\Totp\VerificationWindow(
+        pastSteps: 0, futureSteps: 0
+    )
+);

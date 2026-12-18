@@ -1,0 +1,3 @@
+module: http_diagnostics
+config:
+  enabled: true

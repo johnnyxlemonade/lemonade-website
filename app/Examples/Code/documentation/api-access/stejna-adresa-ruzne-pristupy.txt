@@ -1,0 +1,4 @@
+url="$BASE_URL/api/app/private-status"
+curl -i "$url"
+curl -i -H "Authorization: Bearer $CATALOG_TOKEN" "$url"
+curl -i -H "Authorization: Bearer $ADMIN_TOKEN" "$url"

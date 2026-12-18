@@ -1,0 +1,10 @@
+$html = $emails
+    ->create(
+        locale: 'cs',
+        title: 'Potvrzení objednávky',
+        preheader: 'Objednávku č. 1208 jsme přijali.'
+    )
+    ->heading('Objednávka č. 1208')
+    ->text('Jakmile předáme zásilku dopravci, pošleme vám odkaz na sledování.')
+    ->button('Detail objednávky', 'https://example.com/objednavky/1208')
+    ->render();

@@ -1,0 +1,69 @@
+@use "sass:map";
+@use "../abstracts/tokens" as t;
+
+@import "bootstrap/scss/functions";
+
+$primary: t.$light-primary;
+$body-color: t.$light-ink;
+$body-bg: t.$light-paper;
+$border-color: t.$light-divider;
+$link-color: t.$light-link;
+$link-hover-color: t.$light-link-hover;
+$code-color: t.$light-inline-code;
+$font-family-sans-serif: t.$font-body;
+$font-family-monospace: t.$font-code;
+$headings-font-family: t.$font-heading;
+$headings-font-weight: t.$bold;
+$font-size-base: t.$size-body;
+$font-weight-normal: t.$regular;
+$font-weight-bold: t.$bold;
+$line-height-base: t.$leading-body;
+$spacer: t.space(16);
+$spacers: t.$spacers;
+$grid-breakpoints: t.$breakpoints;
+$container-max-widths: t.$containers;
+$grid-gutter-width: t.$gutter;
+$btn-padding-x: t.$button-x;
+$btn-padding-y: t.$button-y;
+$btn-font-weight: t.$bold;
+$btn-border-radius: t.$button-radius;
+$navbar-brand-font-size: t.$size-brand;
+$navbar-light-color: t.$light-ink;
+$navbar-light-hover-color: t.$light-primary;
+$navbar-light-active-color: t.$light-primary;
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+$display-utility: map.merge(map.get($utilities, "display"), (
+  "values": block flex inline-flex none
+));
+
+$utilities: (
+  "display": $display-utility,
+  "flex-direction": map.get($utilities, "flex-direction"),
+  "flex-wrap": map.get($utilities, "flex-wrap"),
+  "justify-content": map.get($utilities, "justify-content"),
+  "align-items": map.get($utilities, "align-items"),
+  "margin-bottom": map.get($utilities, "margin-bottom"),
+  "padding-y": map.get($utilities, "padding-y"),
+  "gap": map.get($utilities, "gap")
+);
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/forms/form-control";
+@import "bootstrap/scss/forms/form-select";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/helpers/visually-hidden";
+@import "bootstrap/scss/utilities/api";

@@ -1,0 +1,6 @@
+public function title(int $id): ?string
+{
+    $sql = 'SELECT title FROM articles WHERE id = :id';
+    $rows = $this->database->select($sql, ['id' => $id]);
+    return $rows[0]['title'] ?? null;
+}

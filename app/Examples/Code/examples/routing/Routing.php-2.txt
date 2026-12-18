@@ -1,0 +1,12 @@
+<?php
+use App\Controllers\ArticleController;
+use Lemonade\Framework\Routing\ControllerAction;
+use Lemonade\Framework\Routing\Router;
+
+return static function (Router $router): void {
+    $router->getNamed(
+        'article.show',
+        '/clanky/{id}',
+        ControllerAction::for(ArticleController::class, 'show')
+    );
+};

@@ -1,0 +1,3 @@
+$first = $scope->get(ImportState::class);
+$second = $scope->get(ImportState::class);
+assert($first === $second);

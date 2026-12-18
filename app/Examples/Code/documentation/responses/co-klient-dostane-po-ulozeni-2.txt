@@ -1,0 +1,3 @@
+return $this->responses
+    ->json(['id' => $id], \Lemonade\Framework\Http\HttpStatus::CREATED->value)
+    ->withHeader('Location', $detailUrl);

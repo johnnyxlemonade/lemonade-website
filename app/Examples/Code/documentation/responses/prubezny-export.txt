@@ -1,0 +1,6 @@
+return $this->responses->stream(function (): iterable {
+    $sql = 'SELECT title FROM books ORDER BY id';
+    foreach ($this->database->cursor($sql) as $row) {
+        yield $row['title'] . "\n";
+    }
+});

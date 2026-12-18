@@ -1,0 +1,3 @@
+$this->output->writeln(PHP_BINARY);
+$this->output->writeln(PHP_VERSION);
+$this->output->writeln((string) getcwd());

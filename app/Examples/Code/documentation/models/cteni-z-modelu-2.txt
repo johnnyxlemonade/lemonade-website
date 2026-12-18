@@ -1,0 +1,2 @@
+$selected = $books->findMany([42, 57, 91]);
+$published = $books->where(['published' => 1], 20);

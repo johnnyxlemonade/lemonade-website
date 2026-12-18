@@ -1,0 +1,6 @@
+use Lemonade\Framework\Support\Slug\Slugger;
+
+$slugger = new Slugger();
+$slug = $slugger->slug('Město na Labi', 80, 'cs');
+// mesto-na-labi
+$locales = $slugger->supportedLocales();

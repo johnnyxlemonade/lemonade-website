@@ -1,0 +1,3 @@
+$session->set('catalog.locale', 'cs');
+$flash->set('notice', 'Článek byl uložen.');
+return $responses->redirect($detailUrl, 303);

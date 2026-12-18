@@ -1,0 +1,10 @@
+$payload['current'] = $accountEmail;
+
+$result = $validator
+    ->field('email', 'Nový e-mail')
+        ->required()->email()
+        ->differs('current', 'Zadali jste původní adresu.')
+    ->field('confirm', 'Zopakujte e-mail')
+        ->required()
+        ->matches('email', 'Adresy se neshodují.')
+    ->validate($payload);

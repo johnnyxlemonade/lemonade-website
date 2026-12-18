@@ -1,0 +1,7 @@
+$rows = $database->cursor(
+    'SELECT id, title FROM books WHERE published = ? ORDER BY id',
+    [1]
+);
+foreach ($rows as $book) {
+    $export->write($book);
+}

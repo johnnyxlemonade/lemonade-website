@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+use App\Controllers\HomeController;
+use Lemonade\Framework\Routing\ControllerAction;
+use Lemonade\Framework\Routing\Router;
+
+return static function (Router $router): void {
+    $home = ControllerAction::for(HomeController::class, 'index');
+    $router->getNamed('home', '/', $home);
+};

@@ -1,0 +1,13 @@
+<?php
+namespace App\Services;
+
+final class LocalPrices implements PriceList
+{
+    public function amountInCents(string $sku): int
+    {
+        return match ($sku) {
+            'A-42' => 1250,
+            default => throw new \InvalidArgumentException($sku),
+        };
+    }
+}

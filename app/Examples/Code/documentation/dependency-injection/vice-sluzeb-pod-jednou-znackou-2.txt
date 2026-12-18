@@ -1,0 +1,8 @@
+use Lemonade\Framework\Container\TaggedServicesInterface;
+
+function exportCatalog(TaggedServicesInterface $services): void
+{
+    foreach ($services->tagged('catalog.export') as $export) {
+        $export->run();
+    }
+}

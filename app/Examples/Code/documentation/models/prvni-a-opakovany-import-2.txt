@@ -1,0 +1,3 @@
+$key = ['source_id' => 'A-42'];
+$data = ['title' => 'City on the Ellbe'];
+$book = $books->firstOrCreate($key, $data);

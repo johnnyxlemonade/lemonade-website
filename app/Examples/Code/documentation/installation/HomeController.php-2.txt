@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use Lemonade\Framework\Http\Response\Responses;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class HomeController
+{
+    public function __construct(private Responses $responses) {}
+
+    public function index(): ResponseInterface
+    {
+        return $this->responses->html('<h1>My first Lemonade page</h1>');
+    }
+}

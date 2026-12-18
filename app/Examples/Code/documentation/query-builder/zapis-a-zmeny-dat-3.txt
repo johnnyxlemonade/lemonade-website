@@ -1,0 +1,3 @@
+$ok = $database->table('books')
+    ->where('id', 42)
+    ->increment('downloads');

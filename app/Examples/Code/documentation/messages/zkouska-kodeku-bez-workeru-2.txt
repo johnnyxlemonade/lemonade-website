@@ -1,0 +1,10 @@
+$data = $registry->encode(new \App\Message\SendInvoice(42));
+$message = $registry->decode(
+    $data['type'],
+    $data['version'],
+    $data['payload'],
+);
+
+if ($message->id !== 42) {
+    throw new \RuntimeException('Invoice ID changed during conversion.');
+}

@@ -1,0 +1,3 @@
+module: html_minify
+config:
+  enabled: true

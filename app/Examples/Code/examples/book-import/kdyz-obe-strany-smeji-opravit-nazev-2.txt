@@ -1,0 +1,10 @@
+$book = $books->updateOrCreate(
+    ['source_id' => $row['code']],
+    ['source_title' => $row['name']]
+);
+
+if ($book === []) {
+    throw new RuntimeException('Could not save the book.');
+}
+
+$title = $book['editor_title'] ?? $book['source_title'];

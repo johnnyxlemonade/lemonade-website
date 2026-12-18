@@ -1,0 +1,4 @@
+public function subtotal(string $sku, int $count): int
+{
+    return $this->prices->amountInCents($sku) * $count;
+}

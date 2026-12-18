@@ -1,0 +1,3 @@
+$router->getNamed('article.new', '/clanky/novy', $newAction);
+$router->getNamed('article.show', '/clanky/{id}', $detailAction)
+    ->constrainParameterUsing('id', static fn(string $id): bool => ctype_digit($id));

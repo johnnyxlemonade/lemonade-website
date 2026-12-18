@@ -1,0 +1,5 @@
+$rule = new \App\Validation\SlugRule();
+
+assert($rule->validate('mesto-na-labi', null, []));
+assert(!$rule->validate('mesto--na-labi', null, []));
+assert(!$rule->validate('mesto-', null, []));

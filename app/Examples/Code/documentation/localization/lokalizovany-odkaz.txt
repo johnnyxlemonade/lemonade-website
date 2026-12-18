@@ -1,0 +1,3 @@
+<a href="<?= e($this->localizedUrl('home')) ?>">
+    <?= e($this->lang('messages.home')) ?>
+</a>

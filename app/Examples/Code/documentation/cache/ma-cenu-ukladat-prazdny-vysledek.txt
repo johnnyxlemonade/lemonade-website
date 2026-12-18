@@ -1,0 +1,4 @@
+$key = 'review.latest.' . $bookId;
+$review = $cache->remember($key, 300,
+    fn() => $reviews->latestFor($bookId)
+);

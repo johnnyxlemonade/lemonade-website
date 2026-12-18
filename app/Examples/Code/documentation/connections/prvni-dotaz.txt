@@ -1,0 +1,2 @@
+$rows = $database->select('SELECT 1 AS connected');
+$value = $rows[0]['connected'];

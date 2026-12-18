@@ -1,0 +1,9 @@
+$start = hrtime(true);
+try {
+    $response = $client->sendRequest($request);
+} finally {
+    $logger->info('Dotaz na dostupnost knihy', [
+        'book_id' => $bookId,
+        'duration_ms' => (hrtime(true) - $start) / 1_000_000,
+    ]);
+}

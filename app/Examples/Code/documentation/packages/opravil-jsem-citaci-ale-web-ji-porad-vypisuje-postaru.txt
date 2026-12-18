@@ -1,0 +1,3 @@
+php -r 'require "vendor/autoload.php";
+echo (new ReflectionClass(\Demo\Publications\CitationFormatter::class))
+    ->getFileName(), PHP_EOL;'

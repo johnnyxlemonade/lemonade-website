@@ -1,0 +1,9 @@
+use Lemonade\Framework\Routing\RouteMatch;
+use Lemonade\Framework\Routing\RouteRequestAttributes;
+
+$match = $request->getAttribute(RouteRequestAttributes::MATCH);
+if ($match instanceof RouteMatch) {
+    $controller = $match->controller();
+    $action = $match->action();
+    $params = $match->params();
+}

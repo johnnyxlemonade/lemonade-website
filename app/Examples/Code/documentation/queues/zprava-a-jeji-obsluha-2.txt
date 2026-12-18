@@ -1,0 +1,4 @@
+public function __invoke(\App\Message\SendInvoice $message): void
+{
+    $this->mailer->sendInvoice($message->id);
+}

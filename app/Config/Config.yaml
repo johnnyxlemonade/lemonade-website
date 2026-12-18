@@ -1,0 +1,9 @@
+shared:
+  - App
+  - Commands
+  - Localization
+  - Api
+  - Discovery
+  - Meta
+  - HtmlMinify
+  - Providers

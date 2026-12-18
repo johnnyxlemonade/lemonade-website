@@ -1,0 +1,1 @@
+function e(e,t){e.replaceChildren(),t.split(/(<\?php|\b(?:namespace|use|class|static|return|function|final|readonly|private|public|int|void|string|match|default|null|if|declare)\b|'[^']*'|"[^"]*"|\$\w+)/g).forEach((t,n)=>{if(n%2==0){e.append(t);return}let r=document.createElement(t[0]===`$`?`em`:/^['"]/.test(t)?`span`:`b`);r.textContent=t,e.append(r)})}export{e as t};

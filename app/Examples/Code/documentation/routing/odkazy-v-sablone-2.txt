@@ -1,0 +1,2 @@
+<?php $url = $this->url('article.show', ['id' => 42]); ?>
+<a href="<?= e($url) ?>">Read article</a>

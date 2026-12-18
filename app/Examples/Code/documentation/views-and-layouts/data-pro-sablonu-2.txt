@@ -1,0 +1,4 @@
+return $this->views->render('articles.detail', [
+    'title' => 'Timetable change',
+    'body'  => 'Starting Monday, the morning train leaves ten minutes earlier.',
+]);

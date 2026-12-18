@@ -1,0 +1,12 @@
+public function detail(
+    int $id,
+    \Psr\Http\Message\ServerRequestInterface $request
+): \Psr\Http\Message\ResponseInterface {
+    $query = $request->getQueryParams();
+    $preview = ($query['nahled'] ?? null) === '1';
+
+    return $this->responses->json([
+        'id' => $id,
+        'preview' => $preview,
+    ]);
+}

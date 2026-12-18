@@ -1,0 +1,177 @@
+{
+  "_dom-BPagW8u8.js": {
+    "file": "js/dom-BPagW8u8.js",
+    "name": "dom"
+  },
+  "_paint-DfUHG3si.js": {
+    "file": "js/paint-DfUHG3si.js",
+    "name": "paint"
+  },
+  "_segments-BcbW7jY_.js": {
+    "file": "js/segments-BcbW7jY_.js",
+    "name": "segments"
+  },
+  "source/frontend/fonts/dm-mono/DMMono_400Regular.woff2": {
+    "file": "fonts/dm-mono/DMMono_400Regular-DsKHI8t-.woff2",
+    "src": "source/frontend/fonts/dm-mono/DMMono_400Regular.woff2"
+  },
+  "source/frontend/fonts/dm-sans/DMSans_400Regular.woff2": {
+    "file": "fonts/dm-sans/DMSans_400Regular-C0Eqkl4R.woff2",
+    "src": "source/frontend/fonts/dm-sans/DMSans_400Regular.woff2"
+  },
+  "source/frontend/fonts/dm-sans/DMSans_700Bold.woff2": {
+    "file": "fonts/dm-sans/DMSans_700Bold-UMj9jw61.woff2",
+    "src": "source/frontend/fonts/dm-sans/DMSans_700Bold.woff2"
+  },
+  "source/frontend/fonts/space-grotesk/SpaceGrotesk_700Bold.woff2": {
+    "file": "fonts/space-grotesk/SpaceGrotesk_700Bold-CE44J8Lp.woff2",
+    "src": "source/frontend/fonts/space-grotesk/SpaceGrotesk_700Bold.woff2"
+  },
+  "source/frontend/js/components/clipboard.js": {
+    "file": "js/clipboard-QRMzMFho.js",
+    "name": "clipboard",
+    "src": "source/frontend/js/components/clipboard.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/code-paint.js": {
+    "file": "js/code-paint-D45nT2VJ.js",
+    "name": "code-paint",
+    "src": "source/frontend/js/components/code-paint.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_paint-DfUHG3si.js"
+    ]
+  },
+  "source/frontend/js/components/contact-project.js": {
+    "file": "js/contact-project-DGMyyaD-.js",
+    "name": "contact-project",
+    "src": "source/frontend/js/components/contact-project.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/documentation-search.js": {
+    "file": "js/documentation-search-DJtjH5Xk.js",
+    "name": "documentation-search",
+    "src": "source/frontend/js/components/documentation-search.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/file-tabs.js": {
+    "file": "js/file-tabs-DrtVxnMw.js",
+    "name": "file-tabs",
+    "src": "source/frontend/js/components/file-tabs.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/manual-toc.js": {
+    "file": "js/manual-toc-DBAqagHv.js",
+    "name": "manual-toc",
+    "src": "source/frontend/js/components/manual-toc.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/package-screens.js": {
+    "file": "js/package-screens-BuR4yb9G.js",
+    "name": "package-screens",
+    "src": "source/frontend/js/components/package-screens.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/runtime.js": {
+    "file": "js/runtime-DzBmhQmp.js",
+    "name": "runtime",
+    "src": "source/frontend/js/components/runtime.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/components/search.js": {
+    "file": "js/search-CxqJSaVO.js",
+    "name": "search",
+    "src": "source/frontend/js/components/search.js",
+    "isDynamicEntry": true
+  },
+  "source/frontend/js/demos/article-api.js": {
+    "file": "js/article-api-DzVxknTa.js",
+    "name": "article-api",
+    "src": "source/frontend/js/demos/article-api.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dom-BPagW8u8.js",
+      "_paint-DfUHG3si.js"
+    ]
+  },
+  "source/frontend/js/demos/publications.js": {
+    "file": "js/publications-omGi58u-.js",
+    "name": "publications",
+    "src": "source/frontend/js/demos/publications.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dom-BPagW8u8.js"
+    ]
+  },
+  "source/frontend/js/demos/rate-limit.js": {
+    "file": "js/rate-limit-CYRJRPje.js",
+    "name": "rate-limit",
+    "src": "source/frontend/js/demos/rate-limit.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dom-BPagW8u8.js",
+      "_segments-BcbW7jY_.js"
+    ]
+  },
+  "source/frontend/js/demos/upload.js": {
+    "file": "js/upload-DVrFxz-g.js",
+    "name": "upload",
+    "src": "source/frontend/js/demos/upload.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dom-BPagW8u8.js",
+      "_segments-BcbW7jY_.js"
+    ]
+  },
+  "source/frontend/js/entries/frontend.js": {
+    "file": "js/frontend-Bf43ZTmr.js",
+    "name": "frontend",
+    "src": "source/frontend/js/entries/frontend.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "source/frontend/js/components/clipboard.js",
+      "source/frontend/js/components/search.js",
+      "source/frontend/js/components/documentation-search.js",
+      "source/frontend/js/components/code-paint.js",
+      "source/frontend/js/components/file-tabs.js",
+      "source/frontend/js/components/manual-toc.js",
+      "source/frontend/js/components/runtime.js",
+      "source/frontend/js/components/contact-project.js",
+      "source/frontend/js/components/package-screens.js",
+      "source/frontend/js/demos/article-api.js",
+      "source/frontend/js/demos/publications.js",
+      "source/frontend/js/demos/upload.js",
+      "source/frontend/js/demos/rate-limit.js"
+    ]
+  },
+  "source/frontend/js/entries/theme.js": {
+    "file": "js/theme-D68xhMYH.js",
+    "name": "theme",
+    "src": "source/frontend/js/entries/theme.js",
+    "isEntry": true
+  },
+  "source/frontend/scss/entries/site.scss": {
+    "file": "css/site-Cbknxm5c.css",
+    "name": "site",
+    "names": [
+      "site.css"
+    ],
+    "src": "source/frontend/scss/entries/site.scss",
+    "isEntry": true,
+    "assets": [
+      "fonts/dm-sans/DMSans_400Regular-C0Eqkl4R.woff2",
+      "fonts/dm-sans/DMSans_700Bold-UMj9jw61.woff2",
+      "fonts/dm-mono/DMMono_400Regular-DsKHI8t-.woff2",
+      "fonts/space-grotesk/SpaceGrotesk_700Bold-CE44J8Lp.woff2"
+    ]
+  },
+  "source/frontend/scss/entries/vendor.scss": {
+    "file": "css/vendor-GSP_0ZVI.css",
+    "name": "vendor",
+    "names": [
+      "vendor.css"
+    ],
+    "src": "source/frontend/scss/entries/vendor.scss",
+    "isEntry": true
+  }
+}

@@ -1,0 +1,4 @@
+$view->share('title', 'Katalog');
+$view->shareOnce('title', 'Náhled');
+$html = $view->render('books.list');
+$next = $view->render('books.list');

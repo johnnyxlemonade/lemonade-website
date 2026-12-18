@@ -1,0 +1,12 @@
+$result = $validator
+    ->field('type', 'Typ účtu')->required()->inList(['person', 'company'])
+    ->field('name', 'Název firmy')
+        ->requiredIf('type', 'company')
+        ->skipUnless('type', 'company')
+        ->maxLength(200)
+    ->validate($payload);
+
+if ($result->isValid()) {
+    $data = $result->validated();
+    $companyName = $data['type'] === 'company' ? $data['name'] : null;
+}

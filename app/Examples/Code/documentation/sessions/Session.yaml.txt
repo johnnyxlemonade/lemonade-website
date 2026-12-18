@@ -1,0 +1,6 @@
+module: session
+config:
+  cookie:
+    name: LEMONADE_SESSION
+    same_site: lax # lax, strict or none
+    secure: auto # auto or always

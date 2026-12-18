@@ -1,0 +1,1 @@
+composer require johnnyxlemonade/framework:^1.0

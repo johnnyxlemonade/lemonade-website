@@ -1,0 +1,4 @@
+$article = $articles->firstOrCreate(
+    ['slug' => 'lemonade-framework'],
+    ['title' => 'Lemonade Framework']
+);

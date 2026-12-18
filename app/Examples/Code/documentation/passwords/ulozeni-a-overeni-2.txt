@@ -1,0 +1,6 @@
+use Lemonade\Framework\Security\BaseCrypt;
+
+$valid = BaseCrypt::checkHash($storedHash, $submittedPassword);
+if ($valid && BaseCrypt::needsRehash($storedHash)) {
+    $newHash = BaseCrypt::encPassword($submittedPassword);
+}

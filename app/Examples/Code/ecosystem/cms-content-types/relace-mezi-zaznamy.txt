@@ -1,0 +1,8 @@
+$authors = $records->related(
+    'publication', $bookId, 'authors', $locale
+);
+
+$books = $records->referencing(
+    'publication', 'authors', $authorId, $locale,
+    page: 1, perPage: 12
+);

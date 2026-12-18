@@ -1,0 +1,4 @@
+$logger->info('Catalog import complete.', [
+    'import_id' => $batchId,
+    'count' => $count,
+]);

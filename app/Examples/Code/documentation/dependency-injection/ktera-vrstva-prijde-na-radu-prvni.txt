@@ -1,0 +1,11 @@
+use Lemonade\Framework\Container\ServiceDecoratorInterface;
+use App\Services\CountingPrices;
+use App\Services\PriceList;
+
+final class CountPriceCalls implements ServiceDecoratorInterface
+{
+    public function decorate(mixed $inner): mixed
+    {
+        return new CountingPrices($inner);
+    }
+}

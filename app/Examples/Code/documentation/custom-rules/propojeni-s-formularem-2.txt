@@ -1,0 +1,5 @@
+$result = $validator
+    ->field('slug', 'URL slug')
+        ->required()
+        ->custom('slug', message: 'Slug může obsahovat jen malá písmena, čísla a pomlčky.')
+    ->validate($payload);

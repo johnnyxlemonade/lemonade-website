@@ -1,0 +1,6 @@
+CREATE TABLE framework_rate_limit (
+    key_hash BINARY(32) PRIMARY KEY,
+    scope VARCHAR(100) NOT NULL,
+    attempts INT UNSIGNED NOT NULL,
+    expires_at DATETIME NOT NULL
+);

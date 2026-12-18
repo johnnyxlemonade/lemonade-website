@@ -1,0 +1,90 @@
+# ----------------------------------------------------------------------
+# Lemonade Framework website - public web root
+# ----------------------------------------------------------------------
+
+AddDefaultCharset utf-8
+DirectoryIndex index.php
+Options -Indexes -MultiViews
+
+# ----------------------------------------------------------------------
+# Security
+# ----------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hidden files stay private except for the standard ACME directory
+    RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,END,NC]
+
+    # Uploaded data must never be dispatched as executable content
+    RewriteRule "^uploads(?:/|$).*\.(?:php[0-9]*|phtml|pht|phar|phps|cgi|pl|py|sh|bash|html?|svg|js)(?:/|$)" - [F,END,NC]
+</IfModule>
+
+<FilesMatch "(?:^|\.)(?:bak|config|dist|ini|log|sh|sql|swp)$|^(?:composer\.(?:json|lock)|phpunit\.xml(?:\.dist)?|phpstan\.neon(?:\.dist)?|\.env(?:\..*)?)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Download-Options "noopen"
+
+    # Stable static files may change without a new URL
+    <FilesMatch "\.(?:avif|gif|ico|jpe?g|png|svg|webp|woff|woff2)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # Vite puts a content hash into production asset filenames
+    <FilesMatch "-[A-Za-z0-9_-]{8}\.(?:avif|css|gif|ico|jpe?g|js|mjs|png|svg|webp|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    <FilesMatch "\.(?:eot|otf|ttc|ttf|woff|woff2)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+
+    Header unset ETag
+</IfModule>
+
+FileETag None
+
+# ----------------------------------------------------------------------
+# MIME types
+# ----------------------------------------------------------------------
+
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType font/woff .woff
+    AddType font/woff2 .woff2
+    AddType font/otf .otf
+    AddType image/avif .avif
+    AddType image/webp .webp
+    AddEncoding gzip .svgz
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Compression
+# ----------------------------------------------------------------------
+
+
+# ----------------------------------------------------------------------
+# Routing
+# ----------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve the conventional favicon from the Vite asset tree
+    RewriteRule ^favicon\.ico$ assets/frontend/favicon/favicon.ico [END]
+
+    # Existing public files and directories bypass the application
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [END]
+
+    # Application routes keep their registered trailing-slash policy
+    RewriteRule ^ index.php [END,QSA]
+</IfModule>

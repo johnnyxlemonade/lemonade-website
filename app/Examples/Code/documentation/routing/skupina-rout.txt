@@ -1,0 +1,3 @@
+$router->group('/admin', static function (Router $router): void {
+    $router->getNamed('dashboard', '/dashboard', ControllerAction::for(Admin\DashboardController::class, 'index'));
+});

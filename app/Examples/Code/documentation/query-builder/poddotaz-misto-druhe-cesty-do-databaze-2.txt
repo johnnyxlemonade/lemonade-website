@@ -1,0 +1,5 @@
+$list = $database->table('publishers AS p')
+    ->select(['p.name', 'c.total'])
+    ->joinSubqueryOn(
+        $counts, 'c', 'c.publisher_id', '=', 'p.id'
+    )->getArray();

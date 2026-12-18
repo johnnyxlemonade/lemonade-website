@@ -1,0 +1,17 @@
+use Lemonade\Framework\RateLimit\RateLimitPolicy;
+
+$key = 'mfa:' . $accountId;
+$policy = new RateLimitPolicy(attempts: 3, windowSeconds: 60);
+$status = $limiter->status($key, 'mfa', $policy);
+
+if (!$status->allowed()) {
+    return $this->responses->json(['error' => 'Try again later.'], 429)
+        ->withHeader('Retry-After', (string) $status->retryAfterSeconds());
+}
+
+if (!$verifyCode()) {
+    $limiter->hit($key, 'mfa', $policy);
+    return $this->responses->json(['error' => 'Invalid code.'], 401);
+}
+
+$limiter->clear($key);

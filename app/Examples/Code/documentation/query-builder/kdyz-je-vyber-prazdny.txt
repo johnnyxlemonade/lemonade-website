@@ -1,0 +1,4 @@
+$rows = $ids === [] ? [] : $query
+    ->whereIn('id', $ids)
+    ->orderBy('id')
+    ->getArray();

@@ -1,0 +1,8 @@
+$result = $validator
+    ->field('type', 'Account type')
+        ->required()
+        ->inList(['person', 'company'])
+    ->field('name', 'Company name')
+        ->requiredIf('type', 'company')
+        ->maxLength(200)
+    ->validate($payload);

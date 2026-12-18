@@ -1,0 +1,12 @@
+use Lemonade\Framework\Validation\ValidationSchema;
+
+$schema = ValidationSchema::create();
+$schema->field('email', 'E-mail')
+    ->required()->email()->maxLength(150);
+
+foreach ($rows as $line => $row) {
+    $result = $validator->validate($row, $schema);
+    if (!$result->isValid()) {
+        $errors[$line] = $result->error('email');
+    }
+}

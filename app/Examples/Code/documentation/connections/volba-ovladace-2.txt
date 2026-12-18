@@ -1,0 +1,12 @@
+module: database
+config:
+  default: default
+  connections:
+    default:
+      driver: pdo
+      dialect: mysql
+      dsn: mysql:host=127.0.0.1;port=3306;dbname=app;charset=utf8mb4
+      username: catalog
+      password:
+        $env: DB_PASSWORD
+        type: string

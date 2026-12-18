@@ -1,0 +1,177 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+#kontexty {
+  padding-bottom: 0;
+  scroll-margin-top: t.space(32);
+}
+
+.runtime-switch {
+  display: flex;
+  gap: t.space(36);
+}
+
+.runtime-switch button {
+  font-weight: t.$bold;
+  font-size: t.$size-item;
+  font-family: t.$font-heading;
+  padding: t.space(8) 0;
+  border-bottom: t.$rule-active solid transparent;
+}
+
+.runtime-switch button[aria-pressed=true] {
+  color: t.$primary;
+  border-color: currentColor;
+}
+
+.runtime-switch button:hover {
+  color: t.$primary;
+}
+
+.runtime-map {
+  width: 100%;
+  display: block;
+  margin-top: t.space(24);
+  font-size: t.$size-item;
+  font-family: t.$font-code;
+}
+
+.runtime-map path {
+  fill: none;
+  stroke: t.$diagram-line;
+  stroke-width: t.$diagram-stroke;
+}
+
+.runtime-map g {
+  fill: t.$quiet;
+}
+
+.runtime-map .on {
+  fill: t.$primary;
+}
+
+.runtime-map .on path {
+  stroke: currentColor;
+  color: t.$primary;
+  stroke-width: t.$diagram-active;
+}
+
+.prose > div > code {
+  display: block;
+  margin-bottom: t.space(20);
+  font-size: t.$size-body;
+}
+
+.arch-part {
+  margin-top: t.$profile-space;
+  padding-top: t.$profile-padding;
+  border-top: t.$rule solid t.$divider;
+  scroll-margin-top: t.space(16);
+}
+
+.essay-opening {
+  margin-top: t.space(12);
+  .introtext {
+    margin: 0 0 t.space(18);
+    color: t.$ink;
+    font-size: t.$size-profile-lead;
+    line-height: t.$leading-compact;
+    letter-spacing: t.$tracking-intro;
+    max-width: t.$measure-profile-lead;
+  }
+}
+
+.arch-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: t.space(8);
+  a {font-weight: t.$bold; text-decoration: none;}
+  a:hover {text-decoration: underline;}
+}
+
+.architecture {
+  .arch-part.row {margin-inline: 0;}
+  .arch-part h2 {text-wrap: balance;}
+  .prose p:last-child {margin-bottom: 0;}
+  .prose > a {font-weight: t.$bold;}
+  .prose > h3:not(:first-child) {margin-top: t.space(32);}
+  .snippet:first-child {margin-top: 0;}
+  .snippet:last-child {margin-bottom: 0;}
+  .runtime-example, .lifetime {
+    margin-top: t.space(24);
+    scroll-margin-top: t.space(20);
+  }
+  .controller-source summary {
+    color: t.$link;
+    font-weight: t.$bold;
+    width: fit-content;
+    padding-block: t.space(8);
+  }
+  .controller-source summary:hover {text-decoration: underline;}
+  @include media.up(lg) {
+    .arch-part.row > :first-child {padding: 0 t.space(40) 0 0;}
+    .arch-part.row > :last-child {padding-right: 0;}
+    #kontexty .row > :first-child {padding-right: t.space(40);}
+  }
+}
+
+.arch-table {
+  width: 100%;
+  color: t.$body;
+  font-size: t.$size-detail;
+  line-height: t.$leading-body;
+  th, td {
+    border-bottom: t.$rule solid t.$divider;
+    padding-block: t.space(12);
+    vertical-align: baseline;
+  }
+  th:first-child {padding-right: t.space(28); white-space: nowrap;}
+  thead th {color: t.$ink; padding-top: 0;}
+  tbody th {font: t.$regular t.$size-body t.$font-code; color: t.$inline-code;}
+  tr:last-child > * {border: none;}
+  thead tr:last-child th {border-bottom: t.$rule solid t.$divider;}
+}
+
+.essay-close {
+  margin: t.$section-space auto 0;
+  max-width: t.$measure-intro;
+  font-size: t.$size-profile-lead;
+  text-align: center;
+  blockquote {
+    margin-bottom: t.space(20);
+    line-height: t.$leading-compact;
+    letter-spacing: t.$tracking-intro;
+    text-wrap: balance;
+  }
+  figcaption {
+    font: t.$bold t.$size-item t.$font-heading;
+    letter-spacing: t.$tracking-item;
+  }
+  a {color: t.$ink; text-decoration: none;}
+  a:hover {color: t.$primary;}
+}
+
+@include media.down(lg) {
+  .architecture {
+    .arch-part {padding-top: t.space(20); margin-top: t.space(32);}
+    .arch-part.row > div {padding-inline: 0;}
+    .arch-part h2 {margin-bottom: t.space(12);}
+    .arch-part .snippet {margin-bottom: t.space(20);}
+    .arch-links {flex-flow: row wrap; gap: t.space(10) t.space(20);}
+    .runtime-example, .lifetime {margin-top: t.space(12);}
+  }
+  .runtime-map {max-width: t.$map-width; margin: t.space(18) 0 0;}
+}
+
+@include media.down(md) {
+  .runtime-map {font-size: t.$size-subtitle;}
+  .runtime-switch {gap: t.space(24);}
+  .essay-opening {margin-top: 0;}
+  .arch-table {
+    font-size: t.$size-body;
+    th:first-child {padding-right: t.space(12);}
+    tbody th {font-size: t.$size-small;}
+  }
+  .essay-close {text-align: left;}
+}
