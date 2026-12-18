@@ -1,6 +1,10 @@
 module: providers
 config:
   providers:
+    - Lemonade\EmailGenerator\EmailServiceProvider
     - App\Providers\AssetsServiceProvider
+    - App\Providers\ContentServiceProvider
+    - App\Providers\DocumentationServiceProvider
     - App\Providers\FrontendServiceProvider
+    - App\Providers\EmailDemoServiceProvider
     - App\Providers\DiscoveryServiceProvider

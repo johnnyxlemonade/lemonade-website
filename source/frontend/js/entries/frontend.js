@@ -84,4 +84,9 @@ void initializeComponents([
         selector: "#limit-demo",
         load: () => import("../demos/rate-limit.js"),
     },
+    {
+        name: "email-demo",
+        selector: "[data-email-demo]",
+        load: () => import("../components/email-demo.js"),
+    },
 ]);

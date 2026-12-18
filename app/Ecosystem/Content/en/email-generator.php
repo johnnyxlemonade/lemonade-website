@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\EmailDemo\EmailDemoBlock;
 use App\Examples\ExampleCodeLoader;
 use App\Frontend\SitePageUrls;
 
@@ -15,6 +16,10 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         ],
     ],
     'sections' => [
+        'try-the-generator' => [
+            'title' => 'Try the generator',
+            'blocks' => [new EmailDemoBlock()],
+        ],
         'potvrzeni-objednavky' => [
             'title' => 'Order confirmation',
             'blocks' => [

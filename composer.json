@@ -5,6 +5,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.3",
+        "johnnyxlemonade/email-generator": "^2.0",
         "johnnyxlemonade/framework": "^2.0"
     },
     "autoload": {

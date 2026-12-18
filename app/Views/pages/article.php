@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\EmailDemo\EmailDemoBlock;
 use App\Frontend\Page\Article;
 use App\Frontend\SiteNavigation;
 use Lemonade\Framework\View\View;
@@ -19,13 +20,26 @@ use Lemonade\Framework\View\View;
  * @var array<string, string> $filters
  * @var string $currentCategory
  * @var array<string, array{id: string, anchor: string, route: string, chapters: array<string, string>}> $chapters
+ * @var array<string, mixed>|null $emailDemo
  */
 
 $manual = $section === 'documentation';
 $packages = $section === 'ecosystem';
 $onPage = e($navigation->label('sections'));
 $heading = $packages ? $onPage : e($navigation->title($section));
-$toc = $this->partial('partials.toc', ['sections' => $article->getSections()]);
+$emailDemo = $emailDemo ?? null;
+$sections = $article->getSections();
+$emailDemoSection = null;
+foreach ($sections as $anchor => $part) {
+    foreach ($part->getBlocks() as $block) {
+        if ($block instanceof EmailDemoBlock) {
+            $emailDemoSection = ['anchor' => $anchor, 'title' => $part->getTitle()];
+            unset($sections[$anchor]);
+            break 2;
+        }
+    }
+}
+$toc = $this->partial('partials.toc', ['sections' => $sections]);
 ?>
 <main id="obsah" class="inside container reading<?= $manual ? ' manual' : '' ?>">
     <div class="row">
@@ -81,7 +95,7 @@ $toc = $this->partial('partials.toc', ['sections' => $article->getSections()]);
             <?php elseif ($article->getComparison() !== null): ?>
                 <?= $this->partial('partials.comparison', ['navigation' => $navigation, 'comparison' => $article->getComparison()]) ?>
             <?php endif; ?>
-            <?php foreach ($article->getSections() as $anchor => $part): ?>
+            <?php foreach ($sections as $anchor => $part): ?>
                 <h2 id="<?= e($anchor) ?>"><a href="#<?= e($anchor) ?>"><?= e($part->getTitle()) ?></a></h2>
                 <?= $this->partial('partials.blocks', ['navigation' => $navigation, 'blocks' => $part->getBlocks()]) ?>
             <?php endforeach; ?>
@@ -104,3 +118,23 @@ $toc = $this->partial('partials.toc', ['sections' => $article->getSections()]);
         <?php endif; ?>
     </div>
 </main>
+<?php if ($emailDemoSection !== null && is_array($emailDemo)): ?>
+    <?php
+    $demoHeading = $emailDemoSection['anchor'] . '-heading';
+    $demoLabels = is_array($emailDemo['labels'] ?? null) ? $emailDemo['labels'] : [];
+    $demoIntro = is_string($demoLabels['intro'] ?? null) ? $demoLabels['intro'] : '';
+    ?>
+    <section class="email-demo-section" id="<?= e($emailDemoSection['anchor']) ?>" aria-labelledby="<?= e($demoHeading) ?>">
+        <div class="container">
+            <div class="row gy-3 align-items-center head mb-0">
+                <div class="col-lg-5">
+                    <h2 id="<?= e($demoHeading) ?>"><?= e($emailDemoSection['title']) ?></h2>
+                </div>
+                <div class="col-lg-7 prose">
+                    <p class="mb-0"><?= e($demoIntro) ?></p>
+                </div>
+            </div>
+            <?= $this->partial('ecosystem.email-demo', ['demo' => $emailDemo]) ?>
+        </div>
+    </section>
+<?php endif; ?>

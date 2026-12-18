@@ -60,6 +60,12 @@
     "src": "source/frontend/js/components/documentation-search.js",
     "isDynamicEntry": true
   },
+  "source/frontend/js/components/email-demo.js": {
+    "file": "js/email-demo-C6b4fD1_.js",
+    "name": "email-demo",
+    "src": "source/frontend/js/components/email-demo.js",
+    "isDynamicEntry": true
+  },
   "source/frontend/js/components/file-tabs.js": {
     "file": "js/file-tabs-DrtVxnMw.js",
     "name": "file-tabs",
@@ -73,7 +79,7 @@
     "isDynamicEntry": true
   },
   "source/frontend/js/components/photo-gallery.js": {
-    "file": "js/photo-gallery-DFv_B0RI.js",
+    "file": "js/photo-gallery-CXrKGFRX.js",
     "name": "photo-gallery",
     "src": "source/frontend/js/components/photo-gallery.js",
     "isDynamicEntry": true,
@@ -139,7 +145,7 @@
     ]
   },
   "source/frontend/js/entries/frontend.js": {
-    "file": "js/frontend-Dic6CFn2.js",
+    "file": "js/frontend-h03f1xrc.js",
     "name": "frontend",
     "src": "source/frontend/js/entries/frontend.js",
     "isEntry": true,
@@ -156,7 +162,8 @@
       "source/frontend/js/demos/article-api.js",
       "source/frontend/js/demos/publications.js",
       "source/frontend/js/demos/upload.js",
-      "source/frontend/js/demos/rate-limit.js"
+      "source/frontend/js/demos/rate-limit.js",
+      "source/frontend/js/components/email-demo.js"
     ]
   },
   "source/frontend/js/entries/theme.js": {
@@ -166,7 +173,7 @@
     "isEntry": true
   },
   "source/frontend/scss/entries/site.scss": {
-    "file": "css/site-C27o5tDt.css",
+    "file": "css/site-LWAfzCtj.css",
     "name": "site",
     "names": [
       "site.css"

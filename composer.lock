@@ -4,8 +4,63 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "29d52577c7e9271bf124d2e47c5b2975",
+    "content-hash": "0e87353afc698c3055d48ea894b6b144",
     "packages": [
+        {
+            "name": "johnnyxlemonade/email-generator",
+            "version": "2.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/johnnyxlemonade/email-generator.git",
+                "reference": "d7e329e8abc10c6a32f102bbf8183a687063c22d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/johnnyxlemonade/email-generator/zipball/d7e329e8abc10c6a32f102bbf8183a687063c22d",
+                "reference": "d7e329e8abc10c6a32f102bbf8183a687063c22d",
+                "shasum": ""
+            },
+            "require": {
+                "johnnyxlemonade/framework": "^2.0",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.94",
+                "phpstan/phpstan": "2.4.0",
+                "phpstan/phpstan-strict-rules": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lemonade\\EmailGenerator\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Johnny X. Lemonade",
+                    "homepage": "https://github.com/johnnyxlemonade",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Honza Mudrak",
+                    "email": "honzamudrak@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Component-based, localized HTML email generation for Lemonade Framework applications.",
+            "support": {
+                "email": "honzamudrak@gmail.com",
+                "issues": "https://github.com/johnnyxlemonade/email-generator/issues",
+                "source": "https://github.com/johnnyxlemonade/email-generator"
+            },
+            "time": "2026-12-16T21:51:35+00:00",
+            "published-time": "2026-12-16T21:53:33+00:00"
+        },
         {
             "name": "johnnyxlemonade/framework",
             "version": "2.0.2",

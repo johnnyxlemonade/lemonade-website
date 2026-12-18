@@ -1,0 +1,53 @@
+@use "../abstracts/tokens" as t;
+@use "../abstracts/media";
+
+.email-demo {
+  margin: t.$profile-padding 0 0;
+  color: t.$ink;
+
+  button {font: inherit;}
+}
+
+.email-demo-section {background: t.$surface;}
+
+.email-demo-content {min-width: 0;}
+
+.email-demo-examples {display: flex; flex-direction: column;}
+.email-demo-example-section {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0;
+}
+.email-demo-example {
+  display: block;
+  width: fit-content;
+  min-height: 0;
+  padding: t.space(6) 0;
+  border: 0;
+  background: transparent;
+  color: t.$muted;
+  font-weight: t.$regular;
+  line-height: t.$leading-compact;
+  text-align: left;
+
+  span {color: inherit;}
+  &:hover {color: t.$link;}
+  &[aria-pressed="true"] {color: t.$primary;}
+}
+
+.email-demo-output {display: flex; min-width: 0; flex-direction: column;}
+
+.email-demo-preview {flex: 1 1 auto; min-height: 0;}
+.email-demo-document {display: block; width: 100%; min-width: 0;}
+
+.email-demo.is-updating .email-demo-preview {opacity: .72;}
+
+@include media.down(lg) {
+  .email-demo-controls {
+    margin-bottom: t.space(28);
+    padding-bottom: t.space(20);
+    border-bottom: t.$rule solid t.$divider;
+  }
+
+  .email-demo-controls .book {max-height: 24rem; overflow-y: auto; padding-right: t.space(12);}
+}

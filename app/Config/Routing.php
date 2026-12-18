@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Controllers\ArticleController;
+use App\Controllers\EmailGeneratorPageController;
 use App\Controllers\MetadataController;
 use App\Controllers\PageController;
 use App\Discovery\LocalizedSitemapController;
+use App\EmailDemo\EmailDemoController;
 use App\Frontend\SiteRouteMap;
 use Lemonade\Framework\Routing\ControllerAction;
 use Lemonade\Framework\Routing\Router;
@@ -15,11 +17,21 @@ return static function (Router $router): void {
         if ($id === 'missing') {
             continue; // Stav 404 vraci obsluha vyjimky.
         }
-        $target = SiteRouteMap::isArticle($id) ? ArticleController::class : PageController::class;
+        $target = match (true) {
+            $id === 'ecosystem.email-generator' => EmailGeneratorPageController::class,
+            SiteRouteMap::isArticle($id) => ArticleController::class,
+            default => PageController::class,
+        };
         foreach ($languages as $locale => $path) {
             $router->getNamed("$locale.$id", $path, ControllerAction::for($target, 'show'));
         }
     }
+
+    $router->getNamed(
+        'email-demo.render',
+        '/email-generator/render',
+        ControllerAction::for(EmailDemoController::class, 'render'),
+    );
 
     $files = ['manifest.webmanifest', 'llms.txt', 'humans.txt'];
     foreach (['cs' => '/', 'en' => '/en/'] as $lang => $prefix) {
