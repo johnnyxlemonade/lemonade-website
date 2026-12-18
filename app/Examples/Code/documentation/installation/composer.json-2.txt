@@ -2,7 +2,7 @@
     "name": "demo/first-app",
     "type": "project",
     "require": {
-        "johnnyxlemonade/framework": "^1.0"
+        "johnnyxlemonade/framework": "^2.0"
     },
     "autoload": {
         "psr-4": { "App\\": "app/" }

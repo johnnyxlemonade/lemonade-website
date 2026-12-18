@@ -1,1 +1,1 @@
-composer require johnnyxlemonade/admin-platform:^1.2
+composer require johnnyxlemonade/admin-platform:^2.0

@@ -35,7 +35,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'co-overi-health-check' => [
             'title' => 'Co ověří health check',
             'blocks' => [
-                '<p>Veřejný endpoint pro kontrolu dostupnosti může odpovědět dřív, než proběhne celé sestavení aplikace. Při nasazení proto zkouším i konkrétní stránku, která potřebuje data. <a href="' . e($urls->path('architecture')) . '#kontexty">Porovnat web, konzoli a frontu</a>.</p>',
+                '<p>Po nasazení se nejdřív podívám, co mi vrátí <code>/api/framework/health</code>. Požadavek projde přes middleware a router až ke controlleru. V odpovědi vidím i verzi frameworku, kterou má aplikace nainstalovanou.</p><p>Pak ještě otevřu katalog a vyhledám si knihu, o které vím, že tam je. Jestli se aplikace připojí k databázi a najde správný záznam, mi samotný health check neřekne. <a href="' . e($urls->path('architecture')) . '#kontexty">Porovnat web, konzoli a frontu</a>.</p>',
             ],
         ],
         'kdy-se-odpoved-odesle' => [

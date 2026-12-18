@@ -36,7 +36,7 @@ $text = $this->langGroup('home', $locale);
         </div>
         <div class="install d-flex flex-wrap justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-2">
-                <code id="composer">composer require johnnyxlemonade/framework:^1.0</code><button class="copy" data-target="composer" aria-label="<?= e($text['copy_command']) ?>" title="<?= e($text['copy_command']) ?>"></button>
+                <code id="composer">composer require johnnyxlemonade/framework:^2.0</code><button class="copy" data-target="composer" aria-label="<?= e($text['copy_command']) ?>" title="<?= e($text['copy_command']) ?>"></button>
             </div><span>PHP 8.3–8.6 &nbsp; · &nbsp; PSR-7 &nbsp; · &nbsp; PSR-15</span>
         </div>
     </div>

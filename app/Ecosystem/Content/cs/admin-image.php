@@ -42,7 +42,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'ulozeni-souboru-a-http-cache' => [
             'title' => 'Uložení souborů a HTTP cache',
             'blocks' => [
-                '<p>Originály jsou ve <code>storage/uploads/images/originals</code>, odvozené varianty ve <code>storage/cache/images</code>. Webový server nepotřebuje přímý přístup k těmto složkám. O dostupnosti souboru rozhoduje implementace <code>ImageAssetResolverInterface</code>.</p><p>Při opakovaném načtení může prohlížeč poslat <code>If-None-Match</code> nebo <code>If-Modified-Since</code>. Pokud má stále platnou kopii, endpoint vrátí <code>304</code> bez přenosu obrázku. Při souběhu obou hlaviček má přednost kontrola <code>ETag</code>.</p>',
+                '<p>Když stěhuju katalog, beru s sebou originály obálek. Náhledy klidně nechám na starém serveru. Jakmile někdo poprvé otevře výpis knih, Lemonade potřebné náhledy znovu vytvoří a uloží je do <code>storage/cache/images</code>.</p><p>Admin Platform najde originál podle cesty v <code>system_file.storage_path</code>. Ta se počítá od <code>storage/uploads</code>. Jestli má aplikace obrázek vydat, určuje implementace <code>ImageAssetResolverInterface</code>. Oba adresáře můžou zůstat mimo veřejnou část webu.</p><p>Když se čtenář vrátí do katalogu, prohlížeč může poslat <code>If-None-Match</code> s hodnotou <code>ETag</code> z minulé odpovědi. Pokud má pořád platný náhled, server vrátí <code>304</code> bez obrázku. Pošle-li prohlížeč i <code>If-Modified-Since</code>, přednost má <code>If-None-Match</code>.</p>',
             ],
         ],
         'instalace' => [

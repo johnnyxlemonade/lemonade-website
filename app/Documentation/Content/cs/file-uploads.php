@@ -48,7 +48,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'co-se-overuje' => [
             'title' => 'Co se ověřuje',
             'blocks' => [
-                '<p>Prohlížeč pomůže s výběrem souboru přes <code>accept</code>. Server ověří příponu i skutečný MIME typ, data přečte do soukromé pracovní kopie a při čtení počítá přijaté bajty. Do limitu <code>64MB</code> se podle konfigurace vejde 64 × 1 024 × 1 024 bajtů.</p>',
+                '<p>Když v prohlížeči vyberete PDF, <code>accept</code> vám pomůže s výběrem. Samotnou příponou se ale na serveru řídit nemůžu.</p><p>Lemonade zapisuje data rovnou do cílového adresáře pod pracovním názvem s příponou <code>.part</code>. Přitom počítá přijaté bajty. Soubor dostane konečné jméno až po kontrole velikosti, přípony a skutečného typu souboru (MIME). Limit <code>64MB</code> v ukázce odpovídá 64 × 1 024 × 1 024 bajtům.</p>',
             ],
         ],
         'kam-se-soubor-ulozil' => [

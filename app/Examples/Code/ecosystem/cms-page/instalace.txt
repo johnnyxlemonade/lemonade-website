@@ -1,1 +1,1 @@
-composer require johnnyxlemonade/admin-cms-page:^1.0
+composer require johnnyxlemonade/admin-cms-page:^2.0

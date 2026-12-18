@@ -35,7 +35,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'co-overi-health-check' => [
             'title' => 'What a health check proves',
             'blocks' => [
-                '<p>A health endpoint can respond before startup finishes. I also test a page that needs data after deploying. <a href="' . e($urls->path('architecture')) . '#kontexty">Compare web, console and queue</a>.</p>',
+                '<p>After a deployment, I start with <code>/api/framework/health</code>. The request goes through the middleware and router to the controller. The response also tells me which version of the framework the application is running.</p><p>Then I open the catalogue and look up a book I know is there. The health check alone can’t tell me whether the application can connect to the database and find that record. <a href="' . e($urls->path('architecture')) . '#kontexty">Compare web, console and queue</a>.</p>',
             ],
         ],
         'kdy-se-odpoved-odesle' => [

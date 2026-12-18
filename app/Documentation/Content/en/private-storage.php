@@ -35,7 +35,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'presun-na-jiny-server' => [
             'title' => 'Moving servers',
             'blocks' => [
-                '<p>Resolve stored relative paths against the new <code>storage</code> directory. Move the originals too. Files under <code>storage/writable/uploads/staging</code> are working copies used during validation.</p>',
+                '<p>When I move the catalogue to another server, I take the database and the originals in <code>storage/uploads</code> with me. The project can live in a different directory there. I resolve the path I saved from <code>storedRelativePath()</code> against the new <code>storage</code> directory. A link I sent a reader a year ago still takes them to the PDF.</p>',
             ],
         ],
         'vymena-pdf-u-vydane-knihy' => [

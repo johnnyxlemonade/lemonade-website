@@ -48,7 +48,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'co-se-overuje' => [
             'title' => 'Validation checks',
             'blocks' => [
-                '<p><code>accept</code> guides the browser’s file picker. The server verifies the extension and detected MIME type and counts bytes while creating a private staging copy. The <code>64MB</code> limit here means 64 × 1,024 × 1,024 bytes.</p>',
+                '<p>The <code>accept</code> attribute helps you pick a PDF in the browser. On the server I can’t rely on the extension alone.</p><p>Lemonade writes the data to a <code>.part</code> file in the destination directory, counting bytes as they arrive. The file gets its final name only after the size, extension and detected MIME type pass validation. In this example, <code>64MB</code> means 64 × 1,024 × 1,024 bytes.</p>',
             ],
         ],
         'kam-se-soubor-ulozil' => [

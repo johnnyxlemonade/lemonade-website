@@ -19,7 +19,7 @@ return [
             'title' => 'Obálka knihy a příloha ke stažení',
             'blocks' => [
                 '<p>U obálky potřebuju znát rozměry obrázku. U rukopisu v PDF mě zajímá, kdo si ho bude moct stáhnout. Pro každé pole proto volím vlastní profil s limitem velikosti, povolenými typy souborů a cílovým úložištěm.</p>',
-                '<p>Při zahájení přenosu se rezervuje místo v kvótě. Po přijetí poslední části služba zkontroluje celkovou velikost a předá soubor stejnému validátoru jako při běžném nahrání. Ten porovná zjištěný typ souboru s příponou. U obrázků může následovat kontrola rozměrů a nové zakódování. Soukromou přílohu ukládám mimo veřejný adresář a přístup k ní ověřím při stažení.</p>',
+                '<p>Při zahájení přenosu se rezervuje místo v kvótě. Každou část Lemonade připíše do stejného pracovního souboru. Při dokončení přenosu zkontroluje celkovou velikost a předá soubor stejnému validátoru jako při běžném nahrání. Ten porovná zjištěný typ souboru s příponou. U obrázků může následovat kontrola rozměrů a nové zakódování. Soukromou přílohu ukládám mimo veřejný adresář a přístup k ní ověřím při stažení.</p>',
                 '<p>Aplikace rozhoduje, kdo smí soubor připojit ke konkrétnímu záznamu. V Admin Platform už jsou připravené routy i ovládání přenosu v prohlížeči.</p>',
             ],
         ],

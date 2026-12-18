@@ -19,7 +19,7 @@ return [
             'title' => 'Book covers and downloadable files',
             'blocks' => [
                 '<p>For a cover I need to know the image dimensions. For a PDF manuscript I care about who can download it. I give each field its own upload profile with a size limit, allowed file types and a storage destination.</p>',
-                '<p>Space is reserved against the quota when the upload starts. After the last chunk arrives, the service checks the total size and passes the file to the regular upload validator. It compares the detected file type with the extension. Images can also be checked for dimensions and re-encoded. I keep private attachments outside the public directory and check access on download.</p>',
+                '<p>Space is reserved against the quota when the upload starts. Lemonade appends each chunk to the same working file. When you complete the upload, it checks the total size and passes the file to the regular upload validator. It compares the detected file type with the extension. Images can also be checked for dimensions and re-encoded. I keep private attachments outside the public directory and check access on download.</p>',
                 '<p>The application decides who may attach a file to a particular record. Admin Platform supplies the upload routes and browser controls.</p>',
             ],
         ],

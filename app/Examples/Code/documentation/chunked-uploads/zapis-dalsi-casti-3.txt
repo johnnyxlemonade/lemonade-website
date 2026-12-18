@@ -1,2 +1,5 @@
 $file = $chunks->complete($uploadId);
 $path = $file->storedRelativePath();
+
+$saveAttachment($uploadId, $path);
+$chunks->confirm($uploadId);

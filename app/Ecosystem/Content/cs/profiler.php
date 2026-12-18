@@ -59,7 +59,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples, SiteAssets $as
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/profiler/instalace.txt'),
                 ],
-                '<p>Balíček vyžaduje PHP 8.3 nebo novější a Lemonade Framework <code>^1.0</code>. Na konec seznamu v <code>app/Config/Providers.yaml</code> přidejte <code>Lemonade\\Profiler\\ProfilerServiceProvider</code>. Pokud máte vlastní <code>Config.yaml</code>, musí být <code>Providers</code> v části <code>shared</code>.</p>',
+                '<p>Balíček vyžaduje PHP 8.3 nebo novější a Lemonade Framework <code>^2.0</code>. Na konec seznamu v <code>app/Config/Providers.yaml</code> přidejte <code>Lemonade\\Profiler\\ProfilerServiceProvider</code>. Pokud máte vlastní <code>Config.yaml</code>, musí být <code>Providers</code> v části <code>shared</code>.</p>',
                 [
                     'file' => 'app/Config/Providers.yaml',
                     'id' => 'sample5-2',

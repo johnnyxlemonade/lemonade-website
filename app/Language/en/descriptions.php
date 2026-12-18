@@ -19,7 +19,7 @@ return [
     'documentation.project-structure' => 'Where to keep source files, what to expose through public/ and how to locate the same file from the web and the command line.',
     'documentation.configuration' => 'Added a YAML file and nothing changed? The manifest determines which settings load for web requests, console commands or both.',
     'documentation.environment' => 'The console picks up a new value while the website still uses the old one. Before clearing the cache, I check where each process got its value.',
-    'documentation.lifecycle' => 'How much of the application has started by the time the health check responds? What does a failed request leave behind?',
+    'documentation.lifecycle' => 'What does a health check tell me after deployment, and why do I still open the catalogue? What does a failed request leave behind?',
     'documentation.service-providers' => 'A package needs a service from another provider during registration. Where to declare that dependency and what happens if the provider is missing.',
     'documentation.dependency-injection' => 'Keep the usual price list for the basket and give the export a different one. Count calls with a decorator and group services with tags.',
     'documentation.service-lifetimes' => 'One worker processes two batches in a row. Which service instances can still hold data from the first batch when the second starts?',

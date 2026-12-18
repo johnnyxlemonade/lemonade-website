@@ -24,7 +24,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
                     'id' => 'sample0-1',
                     'code' => $examples->load('documentation/chunked-uploads/zahajeni-prenosu.txt'),
                 ],
-                '<p>Před prvním zápisem se rezervuje deklarovaná velikost. Soubor, který se nevejde do profilu, služba odmítne ještě před vytvořením dočasných dat.</p>',
+                '<p>Nejdřív se zkontroluje, jestli se PDF vejde do limitu profilu. Pro přenos se v kvótě rezervuje celá ohlášená velikost. Jednotlivé části pak Lemonade připisuje do jediného souboru <code>.part</code> v cílovém adresáři. Po poslední části už není co spojovat.</p>',
             ],
         ],
         'zapis-dalsi-casti' => [
@@ -71,13 +71,13 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'dokonceni-nebo-zruseni' => [
             'title' => 'Dokončení nebo zrušení',
             'blocks' => [
-                '<p>Až se velikosti shodují, zavolejte <code>complete()</code>. Proběhne stejná kontrola jako při běžném uploadu. Úspěšné dokončení uzavře relaci, opakované volání už původní výsledek nevrátí. Pro zrušení rozpracovaného přenosu použijte <code>abort($uploadId)</code>.</p>',
+                '<p>Jakmile server potvrdí poslední část, zavolejte <code>complete($uploadId)</code>. Lemonade zkontroluje celý soubor stejně jako při běžném nahrání.</p><p>Na kartě Dokončení je <code>$saveAttachment</code> funkce vaší aplikace. Uloží cestu k PDF k dané publikaci a vrátí se až po potvrzení databázové transakce. Při chybě vyhodí výjimku, takže se <code>confirm()</code> nezavolá. Podle <code>$uploadId</code> pozná, že už příloha existuje, a při opakovaném požadavku ji nevytvoří podruhé. Pokud chcete rozpracovaný přenos zrušit, použijte <code>$chunks-&gt;abort($uploadId)</code>.</p>',
             ],
         ],
         'vychozi-limity' => [
             'title' => 'Výchozí limity',
             'blocks' => [
-                '<p>Hodnoty určuje <code>ChunkUploadConfig</code>. Klient má respektovat údaj z <code>chunkBytes()</code>. Pro pravidelný úklid prošlých přenosů je k dispozici příkaz konzole.</p><dl class="field-types"><dt><code>2 MiB</code></dt><dd>Největší povolená část.</dd><dt><code>3 600 s</code></dt><dd>Platnost přenosu.</dd><dt><code>128</code></dt><dd>Počet současně aktivních přenosů.</dd><dt><code>512 MiB</code></dt><dd>Společná rezervovaná kapacita.</dd><dt><code>1 024</code></dt><dd>Nejvyšší počet částí jednoho souboru.</dd></dl>',
+                '<p>Výchozí limity najdete v <code>ChunkUploadConfig</code>. V prohlížeči se řiďte hodnotou <code>chunkBytes()</code>. Úklid prošlých přenosů a opuštěných pracovních souborů naplánujte jako pravidelnou úlohu. Při nahrávání dalšího souboru se sám nespustí.</p><dl class="field-types"><dt><code>2 MiB</code></dt><dd>Největší povolená část.</dd><dt><code>3 600 s</code></dt><dd>Platnost přenosu.</dd><dt><code>128</code></dt><dd>Počet současně aktivních přenosů.</dd><dt><code>512 MiB</code></dt><dd>Společná rezervovaná kapacita.</dd><dt><code>1 024</code></dt><dd>Nejvyšší počet částí jednoho souboru.</dd></dl>',
                 [
                     'file' => 'Terminál',
                     'id' => 'sample5-2',
@@ -88,13 +88,13 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'dve-karty-jeden-prenos' => [
             'title' => 'Dvě karty, jeden přenos',
             'blocks' => [
-                '<p>Obě karty mají potvrzené 4 MiB a obě odešlou další část. Zápisy pro jednu relaci se provedou postupně. První posune začátek další části na 6 MiB, druhá už s původním číslem neuspěje. Stejná data se tak na konec souboru nepřipíšou dvakrát.</p><p>Po takové chybě má smysl znovu přečíst pozici na serveru. Posílat části téhož souboru souběžně by u tohoto způsobu zápisu vedlo k dalším kolizím.</p>',
+                '<p>Ve dvou kartách mám otevřenou stejnou publikaci. Obě karty se pokusí pokračovat od čtvrtého MiB téhož přenosu. Než se druhá dostane na řadu, může už mít server uloženo 6 MiB. Stejnou část podruhé nepřipíše.</p><p>V takové chvíli si znovu zjistěte, kolik dat server potvrdil. Další části téhož souboru posílejte po jedné.</p>',
             ],
         ],
         'kdy-lze-dokonceni-zopakovat' => [
             'title' => 'Kdy lze dokončení zopakovat',
             'blocks' => [
-                '<p>Pokud kontrola při <code>complete()</code> odhalí neplatný formát obrázku, relace končí. Autor musí vybrat jiný soubor. Při výpadku úložiště může rozpracovaný přenos zůstat k dispozici. Před opakováním proto zjistěte, zda už aplikace k danému přenosu eviduje hotovou přílohu a zda relace ještě existuje.</p>',
+                '<p>Co když se odpověď ztratí až ve chvíli, kdy už je všech 25 MiB na serveru? Kvůli tomu bych nerad posílal celé PDF znovu.</p><p>Dokud relace nevyprší, můžete po ověření oprávnění zopakovat <code>complete($uploadId)</code>. Po úspěšném dokončení dostanete zpátky původní výsledek. Než založíte přílohu, ověřte, jestli ji aplikace při prvním pokusu už neuložila.</p><p>Jiná situace nastane, když kontrola odmítne třeba obrázek v nepovoleném formátu. Tím relace končí a je potřeba vybrat jiný soubor.</p>',
             ],
         ],
     ],

@@ -35,7 +35,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'presun-na-jiny-server' => [
             'title' => 'Přesun na jiný server',
             'blocks' => [
-                '<p>Relativní cestu uloženou u záznamu vyhodnoťte vůči novému adresáři <code>storage</code>. Nezapomeňte přenést i samotné originály. Pracovní kopie ve <code>storage/writable/uploads/staging</code> slouží jen během ověřování.</p>',
+                '<p>Když stěhuju katalog na jiný server, přenesu s databází i originály ze <code>storage/uploads</code>. Projekt tam klidně může ležet v jiném adresáři. Cestu, kterou jsem si u PDF uložil z <code>storedRelativePath()</code>, stačí připojit k nové cestě do <code>storage</code>. Čtenáři přitom dál funguje i odkaz, který jsem mu poslal před rokem.</p>',
             ],
         ],
         'vymena-pdf-u-vydane-knihy' => [

@@ -19,7 +19,7 @@ return [
     'documentation.project-structure' => 'Kam uložit zdrojové soubory, co zpřístupnit přes public/ a jak najít stejný soubor z webu i z konzole.',
     'documentation.configuration' => 'Přidali jste soubor YAML a nic se nezměnilo? Manifest určuje, co se načte pro web, co pro konzoli a co oba sdílejí.',
     'documentation.environment' => 'V konzoli už vidím novou hodnotu, web pořád používá původní. Než smažu cache, ověřím, odkud ji každý proces dostal.',
-    'documentation.lifecycle' => 'Co už v aplikaci běží, když odpoví kontrola dostupnosti? A co po sobě zanechá požadavek, který skončil výjimkou?',
+    'documentation.lifecycle' => 'Co při nasazení ověřím přes health check a proč si pak ještě otevřu katalog? A co po sobě zanechá požadavek, který skončil výjimkou?',
     'documentation.service-providers' => 'Balíček potřebuje při registraci službu z jiného provideru. Kde tuhle závislost uvést a co se stane, když provider chybí.',
     'documentation.dependency-injection' => 'Košíku nechám běžný ceník, exportu předám jiný. Ukážu i to, jak spočítat volání služby přes dekorátor a seskupit služby pomocí tagů.',
     'documentation.service-lifetimes' => 'Jeden worker zpracuje dvě dávky po sobě. Které služby se pro druhou dávku vytvoří znovu a které si ještě mohou pamatovat data z té první?',

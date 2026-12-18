@@ -59,7 +59,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples, SiteAssets $as
                     'id' => 'pkg',
                     'code' => $examples->load('ecosystem/profiler/instalace.txt'),
                 ],
-                '<p>Requires PHP 8.3 or later and Lemonade Framework <code>^1.0</code>. At the end of <code>app/Config/Providers.yaml</code> add <code>Lemonade\\Profiler\\ProfilerServiceProvider</code>. With a custom <code>Config.yaml</code> include <code>Providers</code> under <code>shared</code>.</p>',
+                '<p>Requires PHP 8.3 or later and Lemonade Framework <code>^2.0</code>. At the end of <code>app/Config/Providers.yaml</code> add <code>Lemonade\\Profiler\\ProfilerServiceProvider</code>. With a custom <code>Config.yaml</code> include <code>Providers</code> under <code>shared</code>.</p>',
                 [
                     'file' => 'app/Config/Providers.yaml',
                     'id' => 'sample5-2',

@@ -12,7 +12,7 @@
         }
     ],
     "require": {
-        "johnnyxlemonade/framework": "^1.0",
+        "johnnyxlemonade/framework": "^2.0",
         "demo/publications": "^1.0"
     },
     "autoload": {

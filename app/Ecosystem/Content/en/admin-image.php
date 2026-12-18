@@ -42,7 +42,7 @@ return static fn(SitePageUrls $urls, ExampleCodeLoader $examples): array => [
         'ulozeni-souboru-a-http-cache' => [
             'title' => 'Storage and HTTP caching',
             'blocks' => [
-                '<p>Originals live in <code>storage/uploads/images/originals</code> and derivatives in <code>storage/cache/images</code>. The web server needs no direct access to either. The <code>ImageAssetResolverInterface</code> implementation decides file availability.</p><p>A returning browser can send <code>If-None-Match</code> or <code>If-Modified-Since</code>. A valid cached copy gets <code>304</code> without the image body. When both headers are present, <code>ETag</code> takes precedence.</p>',
+                '<p>When I move the catalogue, I take the original covers with me. I can leave the thumbnails on the old server. The first time someone opens the book list, Lemonade generates the thumbnails it needs and saves them in <code>storage/cache/images</code>.</p><p>Admin Platform looks up the original using <code>system_file.storage_path</code>, a path relative to <code>storage/uploads</code>. The <code>ImageAssetResolverInterface</code> implementation decides whether the application can serve the image. Both directories can stay outside the public web root.</p><p>When a reader returns to the catalogue, the browser can send the previous <code>ETag</code> in <code>If-None-Match</code>. If the cached thumbnail is still valid, the server returns <code>304</code> without the image body. If the browser also sends <code>If-Modified-Since</code>, <code>If-None-Match</code> takes precedence.</p>',
             ],
         ],
         'instalace' => [
