@@ -18,5 +18,6 @@ final class SiteSettings
     public const string PACKAGIST = 'https://packagist.org/users/johnnyxlemonade/';
     public const string PIXELEAF = 'https://pixeleafjs.lemonadeframework.cz/';
     public const string API_REFERENCE = 'https://docs.lemonadeframework.cz/';
+    public const string GOOGLE_SITE_VERIFICATION = '1nxwzRoUQG153W1JByyI4GsKNmF1GFvgOScIXGyKHww';
     public const string COLOR = '#2348f7';
 }

@@ -75,6 +75,7 @@ final readonly class PageMetadata
             imageAlt: $navigation->label('image'),
             custom: [
                 'application-name' => SiteSettings::NAME,
+                'google-site-verification' => $error ? null : SiteSettings::GOOGLE_SITE_VERIFICATION,
                 'theme-color' => SiteSettings::COLOR,
                 'color-scheme' => 'light dark',
                 'referrer' => 'strict-origin-when-cross-origin',
