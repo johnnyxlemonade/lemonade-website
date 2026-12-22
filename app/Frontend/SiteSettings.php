@@ -16,6 +16,7 @@ final class SiteSettings
     public const string GITHUB = 'https://github.com/johnnyxlemonade';
     public const string GITHUB_REPOSITORY = self::GITHUB . '/framework';
     public const string PACKAGIST = 'https://packagist.org/users/johnnyxlemonade/';
+    public const string PIXELEAF = 'https://pixeleafjs.lemonadeframework.cz/';
     public const string API_REFERENCE = 'https://docs.lemonadeframework.cz/';
     public const string COLOR = '#2348f7';
 }

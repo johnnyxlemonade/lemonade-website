@@ -51,6 +51,8 @@ final readonly class AssetsServiceFactory
             entries: $entries,
             images: $this->staticAssets($manifest, [
                 'brand-mark' => 'images/brand/mark.svg',
+                'pixeleaf-light' => 'images/brand/pixeleaf-light.svg',
+                'pixeleaf-dark' => 'images/brand/pixeleaf-dark.svg',
                 'illustration-type' => 'images/illustrations/type.svg',
                 'illustration-decin' => 'images/illustrations/decin.svg',
                 'illustration-404' => 'images/illustrations/404.svg',

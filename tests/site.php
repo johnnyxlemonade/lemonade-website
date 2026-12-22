@@ -90,16 +90,23 @@ foreach ($routes as $id => $pair) {
         check(substr_count($html, '<footer class="site-footer">') === 1, "Footer count at $path");
         $footer = readFooter($html, $path);
         check(substr_count($footer, 'data-footer-group=') === 3, "Footer groups at $path");
-        check(substr_count($footer, 'data-footer-link') === 12, "Footer links at $path");
+        check(substr_count($footer, 'data-footer-link') === 13, "Footer links at $path");
         check(substr_count($footer, 'data-language-switch') === 1, "Footer language switch at $path");
         check(substr_count($footer, 'aria-current="true"') === 1, "Footer current language at $path");
         check(substr_count($footer, 'href="https://github.com/johnnyxlemonade/framework"') === 1, "Footer GitHub at $path");
         check(substr_count($footer, 'href="https://packagist.org/users/johnnyxlemonade/"') === 1, "Footer Packagist at $path");
+        $pixeleafLink = 'href="https://pixeleafjs.lemonadeframework.cz/"';
+        check(substr_count($footer, $pixeleafLink) === 1, "Footer Pixeleaf at $path");
+        check(substr_count($html, $pixeleafLink) === ($id === 'ecosystem' ? 2 : 1), "Pixeleaf link placement at $path");
+        if ($id === 'ecosystem') {
+            check(str_contains($html, 'pixeleaf-light.svg') && str_contains($html, 'pixeleaf-dark.svg'), "Pixeleaf logos at $path");
+            check(str_contains($html, $lang === 'cs' ? 'Navštívit projekt' : 'Visit project'), "Pixeleaf link label at $path");
+        }
         check(str_contains($footer, 'href="mailto:honzamudrak@gmail.com"'), "Footer email at $path");
         check(str_contains($footer, '© ' . date('Y') . ' Johnny X. Lemonade'), "Footer year at $path");
         preg_match_all('~<details class="footer-group" data-footer-group="([^"]+)"[^>]*>(.*?)</details>~s', $footer, $footerGroups, PREG_SET_ORDER);
         check(array_column($footerGroups, 1) === ['footerFramework', 'footerDevelopers', 'footerProject'], "Footer group order at $path");
-        foreach ([3, 4, 5] as $groupIndex => $linkCount) {
+        foreach ([4, 4, 5] as $groupIndex => $linkCount) {
             check(substr_count($footerGroups[$groupIndex][2], 'data-footer-link') === $linkCount, "Footer group size at $path");
         }
         check(!str_contains($html, 'Lemonade CMS ['), "Wrong generator at $path");

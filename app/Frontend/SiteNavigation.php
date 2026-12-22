@@ -17,7 +17,7 @@ final readonly class SiteNavigation
     ];
 
     public const array FOOTER = [
-        'footerFramework' => ['features', 'architecture', 'ecosystem'],
+        'footerFramework' => ['features', 'architecture', 'ecosystem', 'pixeleaf'],
         'footerDevelopers' => ['getting-started', 'documentation', 'examples', 'api'],
         'footerProject' => ['about', 'github', 'packagist', 'contact', 'email'],
     ];
@@ -29,6 +29,7 @@ final readonly class SiteNavigation
     ];
 
     private const array FOOTER_URLS = [
+        'pixeleaf' => SiteSettings::PIXELEAF,
         'api' => SiteSettings::API_REFERENCE,
         'github' => SiteSettings::GITHUB_REPOSITORY,
         'packagist' => SiteSettings::PACKAGIST,
@@ -36,6 +37,7 @@ final readonly class SiteNavigation
     ];
 
     private const array FOOTER_EXTERNAL_ITEMS = [
+        'pixeleaf' => true,
         'api' => true,
         'github' => true,
         'packagist' => true,
@@ -86,6 +88,10 @@ final readonly class SiteNavigation
 
         if ($id === 'packagist') {
             return 'Packagist';
+        }
+
+        if ($id === 'pixeleaf') {
+            return 'Pixeleaf';
         }
 
         if ($id === 'email') {

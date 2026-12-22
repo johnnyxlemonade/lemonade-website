@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Assets\SiteAssets;
 use App\Documentation\DocumentationCategory;
 use App\Frontend\SiteNavigation;
+use App\Frontend\SiteSettings;
 use Lemonade\Framework\View\View;
 
 /**
  * @var View $this
+ * @var SiteAssets $siteAssets
  * @var SiteNavigation $navigation
  * @var string $locale
  * @var string $id
@@ -18,7 +21,7 @@ use Lemonade\Framework\View\View;
  */
 
 $manual = $id === 'documentation';
-$search = e($navigation->label($manual ? 'searchChapters' : 'searchPackages'));
+$search = e($navigation->label($manual ? 'searchChapters' : 'searchEcosystem'));
 ?>
 <main id="obsah" class="inside container catalog <?= $manual ? 'manual-list' : 'packages' ?>"<?php if ($manual): ?> data-documentation-search
       data-search-endpoint="<?= e($this->url('documentation.search')) ?>"
@@ -56,6 +59,18 @@ $search = e($navigation->label($manual ? 'searchChapters' : 'searchPackages'));
         </div>
     <?php else: ?>
         <?= $this->partial('partials.packages', compact('navigation', 'packages', 'tags')) ?>
+        <section class="catalog-project" data-find="Pixeleaf">
+            <h2>
+                <span class="visually-hidden">Pixeleaf</span>
+                <?php foreach (['light', 'dark'] as $theme): ?>
+                    <img class="project-logo-<?= $theme ?>" src="<?= e($siteAssets->getImage('pixeleaf-' . $theme)) ?>" width="182" height="38" alt="" loading="lazy">
+                <?php endforeach; ?>
+            </h2>
+            <div>
+                <p><?= e($navigation->label('pixeleafDescription')) ?></p>
+                <a href="<?= e(SiteSettings::PIXELEAF) ?>"><?= e($navigation->label('visitProject')) ?> <span class="visually-hidden">Pixeleaf</span> <span class="external-arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </section>
     <?php endif; ?>
     <div id="empty" hidden>
         <span role="status"><?= e($navigation->label('empty')) ?></span> <button type="button"><?= e($navigation->label('clear')) ?></button>

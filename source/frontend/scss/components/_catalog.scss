@@ -117,6 +117,34 @@
   letter-spacing: t.$tracking-heading;
 }
 
+.catalog-project {
+  display: grid;
+  grid-template-columns: t.$catalog-label minmax(0, 1fr);
+  gap: t.space(16);
+  border-top: t.$rule solid t.$divider;
+  padding-block: t.space(32) 0;
+
+  h2 {
+    margin: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  p {
+    color: t.$muted;
+    font-size: t.$size-detail;
+    max-width: t.$measure-article;
+  }
+}
+
+:root:not([data-bs-theme="dark"]) .project-logo-dark,
+[data-bs-theme="dark"] .project-logo-light {
+  display: none;
+}
+
 @include media.down(lg) {
   .page-head {
     flex-direction: column;
@@ -148,6 +176,12 @@
     padding: t.space(20) 0;
   }
 
+  .catalog-project {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: t.space(20);
+  }
+
+  .catalog-project p,
   .catalog-item span {
     font-size: t.$size-body;
   }
